@@ -987,12 +987,105 @@ export function kit({ frame, text, rect, path, media, row, icon, adjustment }, b
     return node;
   };
 
+  /** A lit ground for a scene, drawn by the engine every frame: a wall or a studio with light falling on it, the light
+   *  drifting slowly over the scene's life, the edges in soft shade. The first child of k.scene, under everything:
+   *    k.scene([k.backdrop({ look: "window", dur: D }), ...], { w: W, h: H, dur: D })
+   *  look: "window" (dark warm plaster, a window's light with its mullions), "studio" (light seamless paper, a floor
+   *  and a soft spot), "stage" (dark, a pool of light on the floor), "night" (near black, a glow of the light colour).
+   *  color: the wall, floor: the floor (studio, stage), light: the light's colour (night: the accent by default).
+   *  light at: { x, y } as shares of the frame, where the light falls (behind what the scene shows); drift: how far
+   *  it travels over the scene, a share of the short side. dur: the scene's length. x, y, w, h: the frame by default. */
+  const backdrop = (o = {}) => {
+    const look = BACKDROPS[o.look ?? "window"];
+    if (!look) throw new Error(`kit: k.backdrop knows the looks ${Object.keys(BACKDROPS).join(", ")}; not "${o.look}"`);
+    const w = o.w ?? B.frame?.w, h = o.h ?? B.frame?.h;
+    if (!w || !h) throw new Error("kit: k.backdrop needs its size: give w and h, or the frame to kit(ctx, { frame: { w: W, h: H } })");
+    if (!(o.dur > 0)) throw new Error("kit: k.backdrop needs dur, the scene's length, for its light to drift over it");
+    const L = { ...look, ...(o.lightAt ? { cx: o.lightAt.x ?? look.cx, cy: o.lightAt.y ?? look.cy } : {}), drift: o.drift ?? look.drift };
+    const wall = o.color ?? look.wall, floor = o.floor ?? look.floor ?? wall, light = o.light ?? look.light ?? B.accent;
+    const glsl = backdropGlsl(L, rgb(wall, "color"), rgb(floor, "floor"), rgb(light, "light"));
+    return rect({ x: o.x ?? 0, y: o.y ?? 0, width: w, height: h, fill: wall, name: o.name ?? "backdrop",
+      effects: [{ kind: "shader", params: { glsl, drift: 0 } }],
+      animate: [{ property: "effectParam", effectIndex: 0, effectParam: "drift", from: 0, to: 1, at: 0, duration: o.dur, easing: [0.45, 0, 0.55, 1] }] });
+  };
+
   /** The root of a scene: a full frame with a background and a slow push, so nothing is ever static. */
   const scene = (children, o) => (children = withoutGone(children), endCarets(children, o.dur), frame({ width: o.w, height: o.h, layout: "none", origin: "center", background: o.bg || "#ffffff",
     animate: [{ property: "scale", from: 1, to: o.push ?? 1.04, at: 0, duration: o.dur, easing: "ease-in-out" }] }, children));
 
-  return { T, rise, type, count, draw, underline, pop, slide, wipe, pill, status, card, item, slider, check, picture, cursor, morph, turn, shapes, icons, points, outro, grade, scene, width, fit, size };
+  return { T, rise, type, count, draw, underline, pop, slide, wipe, pill, status, card, item, slider, check, picture, cursor, morph, turn, shapes, icons, points, outro, grade, backdrop, scene, width, fit, size };
 }
+
+/** The looks of k.backdrop: colours, where the light falls and how it is shaped. Places are shares of the frame,
+ *  sizes shares of its short side. cx, cy: the light's centre; hw, hh: its half width and height; soft: its edge;
+ *  round: 1 for a soft round light, 0 for a window's box; lean: how it slants (light coming from the left);
+ *  bars: a window's mullions in it; gain: how bright it is;
+ *  ambient: how lit the wall is away from it; edge: how dark the frame's edges go; horizon: where a floor meets the
+ *  wall (0 for none), pool: a pool of light on the floor; mottle: the grain of plaster or paper; drift: how far the
+ *  light travels over the scene. */
+const BACKDROPS = {
+  window: { wall: "#2a211b", light: "#e9c9a0", cx: 0.66, cy: 0.42, hw: 0.26, hh: 0.32, soft: 0.1, round: 0, lean: 0.16, bars: 1, gain: 0.38, ambient: 0.4, edge: 0.9, horizon: 0, pool: 0, mottle: 0.07, drift: 0.08 },
+  studio: { wall: "#e6e2dc", floor: "#d6d0c6", light: "#ffffff", cx: 0.5, cy: 0.38, hw: 0.55, hh: 0.4, soft: 0.45, round: 1, lean: 0, bars: 0, gain: 0.1, ambient: 0.8, edge: 0.5, horizon: 0.74, pool: 0.08, mottle: 0.012, drift: 0.06 },
+  stage: { wall: "#141312", floor: "#1f1d1b", light: "#f3e6d2", cx: 0.5, cy: 0.38, hw: 0.42, hh: 0.36, soft: 0.4, round: 1, lean: 0, bars: 0, gain: 0.12, ambient: 0.35, edge: 1, horizon: 0.7, pool: 0.45, mottle: 0.03, drift: 0.05 },
+  night: { wall: "#0b0b12", light: null, cx: 0.5, cy: 0.45, hw: 0.5, hh: 0.42, soft: 0.5, round: 1, lean: 0, bars: 0, gain: 0.32, ambient: 0.5, edge: 1, horizon: 0, pool: 0, mottle: 0.025, drift: 0.1 },
+};
+
+/** A #rrggbb colour as a GLSL vec3. */
+const rgb = (hex, what) => {
+  const m = /^#?([0-9a-f]{6})$/i.exec(String(hex).trim());
+  if (!m) throw new Error(`kit: k.backdrop's ${what} must be a colour "#rrggbb", got "${hex}"`);
+  const v = parseInt(m[1], 16), n = (c) => ((c & 255) / 255).toFixed(4);
+  return `vec3(${n(v >> 16)}, ${n(v >> 8)}, ${n(v)})`;
+};
+const f = (v) => Number(v).toFixed(4);
+
+/** The fragment of k.backdrop: one look baked in, the drift (0 to 1 over the scene) its one parameter. The noise
+ *  hashes without sin, so every machine draws the same plaster. */
+const backdropGlsl = (L, wall, floor, light) => `
+float hash(vec2 p) { vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+float vnoise(vec2 p) {
+  vec2 i = floor(p), g = fract(p), u = g * g * (3.0 - 2.0 * g);
+  return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x), u.y);
+}
+float sq(float x) { return x * x; }
+vec4 pixel(vec2 uv) {
+  vec2 res = u_resolution;
+  float S = min(res.x, res.y);
+  vec2 px = uv * res;
+  // where the light falls: a soft slanted box, travelling as the scene goes on
+  vec2 c = vec2(${f(L.cx)} * res.x + (u_drift - 0.5) * ${f(L.drift)} * S, ${f(L.cy)} * res.y);
+  vec2 q = px - c;
+  q.x -= q.y * ${f(L.lean)};
+  vec2 hw = vec2(${f(L.hw)}, ${f(L.hh)}) * S;
+  vec2 d2 = abs(q) - hw;
+  float box = mix(length(max(d2, 0.0)) + min(max(d2.x, d2.y), 0.0), (length(q / hw) - 1.0) * min(hw.x, hw.y), ${f(L.round)});
+  float soft = ${f(L.soft)} * S;
+  float lit = 1.0 - smoothstep(-soft, soft, box);
+  float bars = exp(-sq((q.x + hw.x * 0.08) / (0.03 * S))) * 0.32 + exp(-sq((q.y + hw.y * 0.24) / (0.026 * S))) * 0.26;
+  lit *= 1.0 - ${f(L.bars)} * bars * smoothstep(0.0, 0.6, lit);
+  lit *= 0.86 + 0.14 * smoothstep(hw.x, -hw.x, q.x);
+  // the wall: lit near the light, in shade toward the frame's edges
+  float far = length((px - mix(res * 0.5, c, 0.5)) / (0.5 * max(res.x, res.y)));
+  float shade = mix(1.0, 1.0 - smoothstep(0.35, 1.25, far), ${f(L.edge)});
+  vec3 col = ${wall} * mix(${f(L.ambient)}, 1.0, shade);
+  // a floor meeting the wall in a soft fold, with a pool of light under the light
+  float hz = ${f(L.horizon)};
+  if (hz > 0.0) {
+    float on = smoothstep(hz * res.y - 0.06 * S, hz * res.y + 0.1 * S, px.y);
+    vec2 pq = vec2((px.x - c.x) / (0.55 * S), (px.y - hz * res.y - 0.12 * S) / (0.16 * S));
+    float pool = exp(-dot(pq, pq)) * ${f(L.pool)};
+    vec3 ground = ${floor} * mix(${f(L.ambient)}, 1.0, shade) + ${light} * pool;
+    col = mix(col, ground, on);
+    lit *= 1.0 - on;
+  }
+  col += ${light} * lit * ${f(L.gain)};
+  // plaster or paper: a slow mottle and a fine grain, and a dither so the gradients never band
+  float m = vnoise(px / (0.09 * S)) * 0.75 + vnoise(px / (0.018 * S)) * 0.25;
+  col *= 1.0 + (m - 0.5) * ${f(L.mottle)} * 2.0;
+  col += (hash(px) - 0.5) / 255.0;
+  return vec4(clamp(col, 0.0, 1.0), 1.0);
+}
+`;
 
 /** A CSS colour of `hex` at `alpha`: the kit's muted ink. */
 const fade = (hex, alpha) => {
