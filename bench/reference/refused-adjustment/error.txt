@@ -1,0 +1,1 @@
+Error: compose: "nodes[1].effects" cannot carry "shader" — it runs on decoded media frames, and on an adjustment layer it would silently grade nothing — got null

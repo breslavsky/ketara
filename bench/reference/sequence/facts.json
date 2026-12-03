@@ -1,0 +1,29 @@
+{
+ "assets": [],
+ "audio": false,
+ "duration": 5.5,
+ "fps": 30,
+ "grid": null,
+ "height": 360,
+ "mended": [],
+ "moments": [
+  {
+   "dur": 5.5,
+   "kind": "scene",
+   "label": "cuts",
+   "lands": 0,
+   "scene": "cuts",
+   "t": 0
+  }
+ ],
+ "scenes": [
+  {
+   "at": 0,
+   "dur": 5.5,
+   "name": "cuts",
+   "words": []
+  }
+ ],
+ "texts": [],
+ "width": 640
+}

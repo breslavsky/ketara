@@ -1,0 +1,50 @@
+{
+ "assets": [
+  {
+   "kind": "video",
+   "name": "clip.mp4"
+  },
+  {
+   "kind": "font",
+   "name": "manrope-all-normal.woff2"
+  }
+ ],
+ "audio": false,
+ "duration": 2,
+ "fps": 30,
+ "grid": null,
+ "height": 720,
+ "mended": [],
+ "moments": [
+  {
+   "dur": 2,
+   "kind": "scene",
+   "label": "video moves",
+   "lands": 0,
+   "scene": "video moves",
+   "t": 0
+  }
+ ],
+ "scenes": [
+  {
+   "at": 0,
+   "dur": 2,
+   "name": "video moves",
+   "words": [
+    "Video that moves"
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "bottom": 547,
+   "left": 60,
+   "right": 609,
+   "scene": "video moves",
+   "size": 64,
+   "text": "Video that moves",
+   "top": 470
+  }
+ ],
+ "width": 1280
+}

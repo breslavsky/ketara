@@ -1,0 +1,1 @@
+Error: compose: "nodes[0].children[0].motion.enter" opacity would require clipping; opacity must stay in 0..1, scale must stay nonnegative, all values must stay finite — got 1.0051142578125

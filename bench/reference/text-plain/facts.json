@@ -1,0 +1,88 @@
+{
+ "assets": [],
+ "audio": false,
+ "duration": 1.5,
+ "fps": 30,
+ "grid": null,
+ "height": 720,
+ "mended": [],
+ "moments": [
+  {
+   "dur": 1.5,
+   "kind": "scene",
+   "label": "row",
+   "lands": 0,
+   "scene": "row",
+   "t": 0
+  },
+  {
+   "dur": 1.5,
+   "kind": "scene",
+   "label": "plain text",
+   "lands": 0,
+   "scene": "plain text",
+   "t": 0
+  }
+ ],
+ "scenes": [
+  {
+   "at": 0,
+   "dur": 1.5,
+   "name": "plain text",
+   "words": [
+    "Plain sans, left",
+    "Centred serif that wraps into more than one line of words",
+    "Mono right, spaced",
+    "Outlined",
+    "Letters come one by one",
+    "Words rise each in its turn"
+   ]
+  },
+  {
+   "at": 0,
+   "dur": 1.5,
+   "name": "row",
+   "words": [
+    "a row measures it too"
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "scene": "plain text",
+   "size": 56,
+   "text": "Plain sans, left"
+  },
+  {
+   "scene": "plain text",
+   "size": 40,
+   "text": "Centred serif that wraps into more than ..."
+  },
+  {
+   "scene": "plain text",
+   "size": 36,
+   "text": "Mono right, spaced"
+  },
+  {
+   "scene": "plain text",
+   "size": 90,
+   "text": "Outlined"
+  },
+  {
+   "scene": "plain text",
+   "size": 44,
+   "text": "Letters come one by one"
+  },
+  {
+   "scene": "plain text",
+   "size": 44,
+   "text": "Words rise each in its turn"
+  },
+  {
+   "scene": "row",
+   "size": 40,
+   "text": "a row measures it too"
+  }
+ ],
+ "width": 1280
+}

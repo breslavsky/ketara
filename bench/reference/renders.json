@@ -1,0 +1,182 @@
+{
+ "effects/final": {
+  "video": {
+   "codec_name": "h264",
+   "color_primaries": "bt709",
+   "color_range": "tv",
+   "color_space": "bt709",
+   "color_transfer": "bt709",
+   "height": 720,
+   "nb_read_frames": "45",
+   "pix_fmt": "yuv420p",
+   "profile": "High",
+   "r_frame_rate": "30/1",
+   "width": 1280
+  }
+ },
+ "effects/ten-hevc": {
+  "video": {
+   "codec_name": "hevc",
+   "color_primaries": "bt709",
+   "color_range": "tv",
+   "color_space": "bt709",
+   "color_transfer": "bt709",
+   "height": 720,
+   "nb_read_frames": "45",
+   "pix_fmt": "yuv420p10le",
+   "profile": "Main 10",
+   "r_frame_rate": "30/1",
+   "width": 1280
+  }
+ },
+ "media/final": {
+  "audio": {
+   "channels": 2,
+   "codec_name": "aac",
+   "nb_read_frames": "94",
+   "sample_rate": "48000"
+  },
+  "video": {
+   "codec_name": "h264",
+   "color_primaries": "bt709",
+   "color_range": "tv",
+   "color_space": "bt709",
+   "color_transfer": "bt709",
+   "height": 720,
+   "nb_read_frames": "60",
+   "pix_fmt": "yuv420p",
+   "profile": "High",
+   "r_frame_rate": "30/1",
+   "width": 1280
+  }
+ },
+ "media/ten-av1": {
+  "audio": {
+   "channels": 2,
+   "codec_name": "aac",
+   "nb_read_frames": "94",
+   "sample_rate": "48000"
+  },
+  "video": {
+   "codec_name": "av1",
+   "color_primaries": "bt709",
+   "color_range": "tv",
+   "color_space": "bt709",
+   "color_transfer": "bt709",
+   "height": 720,
+   "nb_read_frames": "60",
+   "pix_fmt": "yuv420p10le",
+   "profile": "Main",
+   "r_frame_rate": "30/1",
+   "width": 1280
+  }
+ },
+ "media/ten-hevc": {
+  "audio": {
+   "channels": 2,
+   "codec_name": "aac",
+   "nb_read_frames": "94",
+   "sample_rate": "48000"
+  },
+  "video": {
+   "codec_name": "hevc",
+   "color_primaries": "bt709",
+   "color_range": "tv",
+   "color_space": "bt709",
+   "color_transfer": "bt709",
+   "height": 720,
+   "nb_read_frames": "60",
+   "pix_fmt": "yuv420p10le",
+   "profile": "Main 10",
+   "r_frame_rate": "30/1",
+   "width": 1280
+  }
+ },
+ "sequence/final": {
+  "video": {
+   "codec_name": "h264",
+   "color_primaries": "bt709",
+   "color_range": "tv",
+   "color_space": "bt709",
+   "color_transfer": "bt709",
+   "height": 360,
+   "nb_read_frames": "165",
+   "pix_fmt": "yuv420p",
+   "profile": "High",
+   "r_frame_rate": "30/1",
+   "width": 640
+  }
+ },
+ "starter/draft": {
+  "audio": {
+   "channels": 2,
+   "codec_name": "aac",
+   "nb_read_frames": "415",
+   "sample_rate": "48000"
+  },
+  "video": {
+   "codec_name": "h264",
+   "color_primaries": "bt709",
+   "color_range": "tv",
+   "color_space": "bt709",
+   "color_transfer": "bt709",
+   "height": 540,
+   "nb_read_frames": "266",
+   "pix_fmt": "yuv420p",
+   "profile": "High",
+   "r_frame_rate": "30/1",
+   "width": 960
+  }
+ },
+ "starter/final": {
+  "audio": {
+   "channels": 2,
+   "codec_name": "aac",
+   "nb_read_frames": "415",
+   "sample_rate": "48000"
+  },
+  "video": {
+   "codec_name": "h264",
+   "color_primaries": "bt709",
+   "color_range": "tv",
+   "color_space": "bt709",
+   "color_transfer": "bt709",
+   "height": 1080,
+   "nb_read_frames": "266",
+   "pix_fmt": "yuv420p",
+   "profile": "High",
+   "r_frame_rate": "30/1",
+   "width": 1920
+  }
+ },
+ "video-moves/final": {
+  "video": {
+   "codec_name": "h264",
+   "color_primaries": "bt709",
+   "color_range": "tv",
+   "color_space": "bt709",
+   "color_transfer": "bt709",
+   "height": 720,
+   "nb_read_frames": "60",
+   "pix_fmt": "yuv420p",
+   "profile": "High",
+   "r_frame_rate": "30/1",
+   "width": 1280
+  }
+ },
+ "video-moves/ten-hevc": {
+  "video": {
+   "codec_name": "hevc",
+   "color_primaries": "bt709",
+   "color_range": "tv",
+   "color_space": "bt709",
+   "color_transfer": "bt709",
+   "height": 720,
+   "nb_read_frames": "60",
+   "pix_fmt": "yuv420p10le",
+   "profile": "Main 10",
+   "r_frame_rate": "30/1",
+   "width": 1280
+  }
+ }
+}

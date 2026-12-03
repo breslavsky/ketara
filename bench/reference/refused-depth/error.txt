@@ -1,0 +1,3 @@
+Error: compose: 2 problems — all of them, so one pass fixes one build:
+- compose: "nodes[0].z" is not a frame field — got null
+- compose: "nodes[1].z" is not a frame field — got null

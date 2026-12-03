@@ -1,0 +1,282 @@
+{
+ "assets": [
+  {
+   "kind": "font",
+   "name": "manrope-all-normal.woff2"
+  }
+ ],
+ "audio": false,
+ "duration": 4.5,
+ "fps": 30,
+ "grid": null,
+ "height": 720,
+ "mended": [],
+ "moments": [
+  {
+   "dur": 4.5,
+   "kind": "scene",
+   "label": "kit-morph",
+   "lands": 0,
+   "scene": "kit-morph",
+   "t": 0
+  },
+  {
+   "kind": "pop",
+   "label": "Bold vertical intro, 9:16",
+   "lands": 0.45,
+   "scene": "kit-morph",
+   "t": 0.2
+  },
+  {
+   "kind": "turn",
+   "label": "Reading your brief",
+   "lands": 1.4,
+   "scene": "kit-morph",
+   "t": 1
+  },
+  {
+   "kind": "pill",
+   "label": "Reading your brief",
+   "lands": 1.28,
+   "scene": "kit-morph",
+   "t": 1
+  },
+  {
+   "kind": "turn",
+   "label": "Your shot plan",
+   "lands": 2.4,
+   "scene": "kit-morph",
+   "t": 2
+  },
+  {
+   "kind": "pill",
+   "label": "Build film",
+   "lands": 2.28,
+   "scene": "kit-morph",
+   "t": 2
+  },
+  {
+   "kind": "move",
+   "label": null,
+   "lands": 2.84,
+   "scene": "kit-morph",
+   "t": 2.252
+  },
+  {
+   "kind": "click",
+   "label": null,
+   "lands": 2.9,
+   "scene": "kit-morph",
+   "t": 2.83
+  },
+  {
+   "kind": "press",
+   "label": "Build film",
+   "lands": 2.9,
+   "scene": "kit-morph",
+   "t": 2.84
+  },
+  {
+   "kind": "turn",
+   "label": "Your film is ready",
+   "lands": 3.9,
+   "scene": "kit-morph",
+   "t": 3.6
+  },
+  {
+   "kind": "pill",
+   "label": "Your film is ready",
+   "lands": 3.88,
+   "scene": "kit-morph",
+   "t": 3.6
+  }
+ ],
+ "scenes": [
+  {
+   "at": 0,
+   "dur": 4.5,
+   "name": "kit-morph",
+   "words": [
+    "Bold vertical intro, 9:16",
+    "Reading your brief",
+    "Your shot plan",
+    "Kinetic type",
+    "Onest",
+    "Build film",
+    "Your film is ready"
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "bottom": 370,
+   "card": [
+    320,
+    325,
+    960,
+    395
+   ],
+   "cards": [
+    "320,325,960,395"
+   ],
+   "grown": 1.04,
+   "inCard": true,
+   "left": 330,
+   "pivot": [
+    640,
+    360
+   ],
+   "right": 526,
+   "scene": "kit-morph",
+   "size": 20,
+   "text": "Bold vertical intro, 9:16",
+   "top": 346
+  },
+  {
+   "bottom": 370,
+   "card": [
+    529,
+    335,
+    751,
+    385
+   ],
+   "cards": [
+    "529,335,751,385"
+   ],
+   "grown": 1.04,
+   "inCard": true,
+   "left": 554,
+   "pivot": [
+    640,
+    360
+   ],
+   "right": 720,
+   "scene": "kit-morph",
+   "size": 20,
+   "text": "Reading your brief",
+   "top": 346
+  },
+  {
+   "bottom": 324,
+   "card": [
+    340,
+    272,
+    940,
+    448
+   ],
+   "cards": [
+    "340,272,940,448"
+   ],
+   "grown": 1.04,
+   "inCard": true,
+   "left": 351,
+   "pivot": [
+    640,
+    360
+   ],
+   "right": 534,
+   "scene": "kit-morph",
+   "size": 28,
+   "text": "Your shot plan",
+   "top": 291
+  },
+  {
+   "bottom": 360,
+   "card": [
+    340,
+    272,
+    940,
+    448
+   ],
+   "cards": [
+    "340,272,940,448"
+   ],
+   "grown": 1.04,
+   "inCard": true,
+   "left": 351,
+   "pivot": [
+    640,
+    360
+   ],
+   "right": 431,
+   "scene": "kit-morph",
+   "size": 15,
+   "text": "Kinetic type",
+   "top": 343
+  },
+  {
+   "bottom": 363,
+   "card": [
+    340,
+    272,
+    940,
+    448
+   ],
+   "cards": [
+    "340,272,940,448"
+   ],
+   "grown": 1.04,
+   "inCard": true,
+   "left": 870,
+   "pivot": [
+    640,
+    360
+   ],
+   "right": 924,
+   "scene": "kit-morph",
+   "size": 20,
+   "text": "Onest",
+   "top": 340
+  },
+  {
+   "bottom": 413,
+   "card": [
+    362,
+    376,
+    502,
+    426
+   ],
+   "cards": [
+    "340,272,940,448",
+    "362,376,502,426"
+   ],
+   "grown": 1.04,
+   "inCard": true,
+   "left": 380,
+   "pivot": [
+    640,
+    360
+   ],
+   "right": 462,
+   "scene": "kit-morph",
+   "size": 20,
+   "text": "Build film",
+   "top": 390
+  },
+  {
+   "bottom": 370,
+   "card": [
+    536,
+    335,
+    745,
+    385
+   ],
+   "cards": [
+    "536,335,745,385"
+   ],
+   "grown": 1.04,
+   "inCard": true,
+   "left": 561,
+   "pivot": [
+    640,
+    360
+   ],
+   "right": 714,
+   "scene": "kit-morph",
+   "size": 20,
+   "text": "Your film is ready",
+   "top": 346
+  }
+ ],
+ "width": 1280
+}

@@ -1,0 +1,29 @@
+{
+ "assets": [],
+ "audio": false,
+ "duration": 2,
+ "fps": 30,
+ "grid": null,
+ "height": 720,
+ "mended": [],
+ "moments": [
+  {
+   "dur": 2,
+   "kind": "scene",
+   "label": "depth",
+   "lands": 0,
+   "scene": "depth",
+   "t": 0
+  }
+ ],
+ "scenes": [
+  {
+   "at": 0,
+   "dur": 2,
+   "name": "depth",
+   "words": []
+  }
+ ],
+ "texts": [],
+ "width": 1280
+}

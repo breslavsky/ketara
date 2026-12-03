@@ -1,0 +1,250 @@
+{
+ "assets": [
+  {
+   "kind": "font",
+   "name": "manrope-all-normal.woff2"
+  }
+ ],
+ "audio": false,
+ "duration": 2,
+ "fps": 30,
+ "grid": null,
+ "height": 720,
+ "mended": [],
+ "moments": [
+  {
+   "dur": 2,
+   "kind": "scene",
+   "label": "kit-turn",
+   "lands": 0,
+   "scene": "kit-turn",
+   "t": 0
+  },
+  {
+   "kind": "turn",
+   "label": "Ideas in motion",
+   "lands": 1.5,
+   "scene": "kit-turn",
+   "t": 1
+  },
+  {
+   "kind": "turn",
+   "label": "Launch reel",
+   "lands": 1.5,
+   "scene": "kit-turn",
+   "t": 1
+  }
+ ],
+ "scenes": [
+  {
+   "at": 0,
+   "dur": 2,
+   "name": "kit-turn",
+   "words": [
+    "Reading your brief",
+    "Ideas in motion",
+    "Reading your brief",
+    "Launch reel",
+    "Format",
+    "1080 x 1080",
+    "Length",
+    "16 s"
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "bottom": 113,
+   "card": [
+    60,
+    60,
+    560,
+    150
+   ],
+   "cards": [
+    "60,60,560,150"
+   ],
+   "grown": 1.04,
+   "inCard": true,
+   "left": 99,
+   "pivot": [
+    640,
+    360
+   ],
+   "right": 404,
+   "scene": "kit-turn",
+   "size": 36,
+   "text": "Reading your brief",
+   "top": 71
+  },
+  {
+   "bottom": 155,
+   "card": [
+    60,
+    60,
+    620,
+    220
+   ],
+   "cards": [
+    "60,60,620,220"
+   ],
+   "grown": 1.04,
+   "inCard": true,
+   "left": 78,
+   "pivot": [
+    640,
+    360
+   ],
+   "right": 474,
+   "scene": "kit-turn",
+   "size": 56,
+   "text": "Ideas in motion",
+   "top": 90
+  },
+  {
+   "bottom": 365,
+   "card": [
+    680,
+    320,
+    884,
+    390
+   ],
+   "cards": [
+    "680,320,884,390"
+   ],
+   "grown": 1.04,
+   "inCard": true,
+   "left": 704,
+   "pivot": [
+    640,
+    360
+   ],
+   "right": 864,
+   "scene": "kit-turn",
+   "size": 20,
+   "text": "Reading your brief",
+   "top": 341
+  },
+  {
+   "bottom": 311,
+   "card": [
+    640,
+    260,
+    1200,
+    412
+   ],
+   "cards": [
+    "640,260,1200,412"
+   ],
+   "grown": 1.04,
+   "inCard": true,
+   "left": 663,
+   "pivot": [
+    640,
+    360
+   ],
+   "right": 812,
+   "scene": "kit-turn",
+   "size": 28,
+   "text": "Launch reel",
+   "top": 279
+  },
+  {
+   "bottom": 348,
+   "card": [
+    640,
+    260,
+    1200,
+    412
+   ],
+   "cards": [
+    "640,260,1200,412"
+   ],
+   "grown": 1.04,
+   "inCard": true,
+   "left": 663,
+   "pivot": [
+    640,
+    360
+   ],
+   "right": 711,
+   "scene": "kit-turn",
+   "size": 15,
+   "text": "Format",
+   "top": 331
+  },
+  {
+   "bottom": 350,
+   "card": [
+    640,
+    260,
+    1200,
+    412
+   ],
+   "cards": [
+    "640,260,1200,412"
+   ],
+   "grown": 1.04,
+   "inCard": true,
+   "left": 1093,
+   "pivot": [
+    640,
+    360
+   ],
+   "right": 1195,
+   "scene": "kit-turn",
+   "size": 20,
+   "text": "1080 x 1080",
+   "top": 327
+  },
+  {
+   "bottom": 385,
+   "card": [
+    640,
+    260,
+    1200,
+    412
+   ],
+   "cards": [
+    "640,260,1200,412"
+   ],
+   "grown": 1.04,
+   "inCard": true,
+   "left": 663,
+   "pivot": [
+    640,
+    360
+   ],
+   "right": 711,
+   "scene": "kit-turn",
+   "size": 15,
+   "text": "Length",
+   "top": 368
+  },
+  {
+   "bottom": 388,
+   "card": [
+    640,
+    260,
+    1200,
+    412
+   ],
+   "cards": [
+    "640,260,1200,412"
+   ],
+   "grown": 1.04,
+   "inCard": true,
+   "left": 1163,
+   "pivot": [
+    640,
+    360
+   ],
+   "right": 1196,
+   "scene": "kit-turn",
+   "size": 20,
+   "text": "16 s",
+   "top": 365
+  }
+ ],
+ "width": 1280
+}

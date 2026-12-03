@@ -1,0 +1,34 @@
+{
+ "assets": [
+  {
+   "kind": "image",
+   "name": "picture.png"
+  }
+ ],
+ "audio": false,
+ "duration": 1.5,
+ "fps": 30,
+ "grid": null,
+ "height": 720,
+ "mended": [],
+ "moments": [
+  {
+   "dur": 1.5,
+   "kind": "scene",
+   "label": "effects",
+   "lands": 0,
+   "scene": "effects",
+   "t": 0
+  }
+ ],
+ "scenes": [
+  {
+   "at": 0,
+   "dur": 1.5,
+   "name": "effects",
+   "words": []
+  }
+ ],
+ "texts": [],
+ "width": 1280
+}

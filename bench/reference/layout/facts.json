@@ -1,0 +1,86 @@
+{
+ "assets": [
+  {
+   "kind": "font",
+   "name": "manrope-all-normal.woff2"
+  }
+ ],
+ "audio": false,
+ "duration": 1,
+ "fps": 30,
+ "grid": null,
+ "height": 720,
+ "mended": [],
+ "moments": [
+  {
+   "dur": 1,
+   "kind": "scene",
+   "label": "layout",
+   "lands": 0,
+   "scene": "layout",
+   "t": 0
+  }
+ ],
+ "scenes": [
+  {
+   "at": 0,
+   "dur": 1,
+   "name": "layout",
+   "words": [
+    "A measured column",
+    "its second line",
+    "left",
+    "middle",
+    "right"
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "bottom": 698,
+   "left": 52,
+   "right": 389,
+   "scene": "layout",
+   "size": 36,
+   "text": "A measured column",
+   "top": 612
+  },
+  {
+   "bottom": 721,
+   "left": 52,
+   "right": 217,
+   "scene": "layout",
+   "size": 24,
+   "text": "its second line",
+   "top": 663
+  },
+  {
+   "bottom": 670,
+   "left": 480,
+   "right": 540,
+   "scene": "layout",
+   "size": 36,
+   "text": "left",
+   "top": 627
+  },
+  {
+   "bottom": 678,
+   "left": 741,
+   "right": 896,
+   "scene": "layout",
+   "size": 48,
+   "text": "middle",
+   "top": 620
+  },
+  {
+   "bottom": 670,
+   "left": 1097,
+   "right": 1180,
+   "scene": "layout",
+   "size": 36,
+   "text": "right",
+   "top": 627
+  }
+ ],
+ "width": 1280
+}

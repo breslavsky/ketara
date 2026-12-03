@@ -1,0 +1,1 @@
+Error: compose: "nodes[0].children[0].animate" has two positionX animations — two tracks on one property fight; offsetX tracks stack, so animate offsetX instead — got "positionX"

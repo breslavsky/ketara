@@ -1,0 +1,181 @@
+{
+ "assets": [
+  {
+   "kind": "font",
+   "name": "manrope-all-normal.woff2"
+  }
+ ],
+ "audio": false,
+ "duration": 4,
+ "fps": 30,
+ "grid": null,
+ "height": 720,
+ "mended": [],
+ "moments": [
+  {
+   "dur": 4,
+   "kind": "scene",
+   "label": "kit-shapes",
+   "lands": 0,
+   "scene": "kit-shapes",
+   "t": 0
+  },
+  {
+   "kind": "pop",
+   "label": "grid",
+   "lands": 0.5,
+   "scene": "kit-shapes",
+   "t": 0.1
+  },
+  {
+   "kind": "pop",
+   "label": "circle",
+   "lands": 0.5,
+   "scene": "kit-shapes",
+   "t": 0.2
+  },
+  {
+   "kind": "turn",
+   "label": "wave",
+   "lands": 1.1,
+   "scene": "kit-shapes",
+   "t": 0.7
+  },
+  {
+   "kind": "turn",
+   "label": "square",
+   "lands": 1.2,
+   "scene": "kit-shapes",
+   "t": 0.8
+  },
+  {
+   "kind": "turn",
+   "label": "sphere",
+   "lands": 1.7,
+   "scene": "kit-shapes",
+   "t": 1.3
+  },
+  {
+   "kind": "turn",
+   "label": "triangle",
+   "lands": 1.8,
+   "scene": "kit-shapes",
+   "t": 1.4
+  },
+  {
+   "kind": "turn",
+   "label": "torus",
+   "lands": 2.3,
+   "scene": "kit-shapes",
+   "t": 1.9
+  },
+  {
+   "kind": "turn",
+   "label": "flower",
+   "lands": 2.4,
+   "scene": "kit-shapes",
+   "t": 2
+  },
+  {
+   "kind": "turn",
+   "label": "cube",
+   "lands": 2.9,
+   "scene": "kit-shapes",
+   "t": 2.5
+  },
+  {
+   "kind": "turn",
+   "label": "star",
+   "lands": 3,
+   "scene": "kit-shapes",
+   "t": 2.6
+  }
+ ],
+ "scenes": [
+  {
+   "at": 0,
+   "dur": 4,
+   "name": "kit-shapes",
+   "words": [
+    "01 / CIRCLE",
+    "02 / SQUARE",
+    "03 / TRIANGLE",
+    "04 / FLOWER",
+    "05 / STAR"
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "bottom": 244,
+   "grown": 1.04,
+   "left": 520,
+   "pivot": [
+    640,
+    360
+   ],
+   "right": 641,
+   "scene": "kit-shapes",
+   "size": 24,
+   "text": "01 / CIRCLE",
+   "top": 216
+  },
+  {
+   "bottom": 244,
+   "grown": 1.04,
+   "left": 520,
+   "pivot": [
+    640,
+    360
+   ],
+   "right": 658,
+   "scene": "kit-shapes",
+   "size": 24,
+   "text": "02 / SQUARE",
+   "top": 216
+  },
+  {
+   "bottom": 244,
+   "grown": 1.04,
+   "left": 520,
+   "pivot": [
+    640,
+    360
+   ],
+   "right": 673,
+   "scene": "kit-shapes",
+   "size": 24,
+   "text": "03 / TRIANGLE",
+   "top": 216
+  },
+  {
+   "bottom": 244,
+   "grown": 1.04,
+   "left": 520,
+   "pivot": [
+    640,
+    360
+   ],
+   "right": 658,
+   "scene": "kit-shapes",
+   "size": 24,
+   "text": "04 / FLOWER",
+   "top": 216
+  },
+  {
+   "bottom": 244,
+   "grown": 1.04,
+   "left": 520,
+   "pivot": [
+    640,
+    360
+   ],
+   "right": 624,
+   "scene": "kit-shapes",
+   "size": 24,
+   "text": "05 / STAR",
+   "top": 216
+  }
+ ],
+ "width": 1280
+}

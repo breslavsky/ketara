@@ -1,0 +1,126 @@
+{
+ "assets": [
+  {
+   "kind": "font",
+   "name": "manrope-all-normal.woff2"
+  }
+ ],
+ "audio": false,
+ "duration": 3,
+ "fps": 30,
+ "grid": null,
+ "height": 720,
+ "mended": [],
+ "moments": [
+  {
+   "dur": 3,
+   "kind": "scene",
+   "label": "kit-cursor",
+   "lands": 0,
+   "scene": "kit-cursor",
+   "t": 0
+  },
+  {
+   "kind": "pop",
+   "label": "Analyze",
+   "lands": 0.28,
+   "scene": "kit-cursor",
+   "t": 0
+  },
+  {
+   "kind": "pop",
+   "label": null,
+   "lands": 0.28,
+   "scene": "kit-cursor",
+   "t": 0
+  },
+  {
+   "kind": "move",
+   "label": null,
+   "lands": 0.94,
+   "scene": "kit-cursor",
+   "t": 0.558
+  },
+  {
+   "kind": "click",
+   "label": null,
+   "lands": 1,
+   "scene": "kit-cursor",
+   "t": 0.93
+  },
+  {
+   "kind": "move",
+   "label": null,
+   "lands": 1.74,
+   "scene": "kit-cursor",
+   "t": 1.151
+  },
+  {
+   "kind": "click",
+   "label": null,
+   "lands": 1.8,
+   "scene": "kit-cursor",
+   "t": 1.73
+  },
+  {
+   "keys": 11,
+   "kind": "type",
+   "label": "skinpal.app",
+   "lands": 2.585,
+   "scene": "kit-cursor",
+   "t": 1.98
+  }
+ ],
+ "scenes": [
+  {
+   "at": 0,
+   "dur": 3,
+   "name": "kit-cursor",
+   "words": [
+    "Analyze",
+    "skinpal.app"
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "bottom": 596,
+   "card": [
+    820,
+    520,
+    1100,
+    620
+   ],
+   "cards": [
+    "820,520,1100,620"
+   ],
+   "grown": 1.04,
+   "inCard": true,
+   "left": 869,
+   "pivot": [
+    640,
+    360
+   ],
+   "right": 1017,
+   "scene": "kit-cursor",
+   "size": 40,
+   "text": "Analyze",
+   "top": 549
+  },
+  {
+   "bottom": 370,
+   "grown": 1.04,
+   "left": 182,
+   "pivot": [
+    640,
+    360
+   ],
+   "right": 396,
+   "scene": "kit-cursor",
+   "size": 42,
+   "text": "skinpal.app",
+   "top": 321
+  }
+ ],
+ "width": 1280
+}

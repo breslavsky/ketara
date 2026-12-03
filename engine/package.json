@@ -1,0 +1,22 @@
+{
+  "name": "ketara",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Ketara: a motion-graphics engine. A film is one script of native nodes; every frame is drawn with Skia from Node, no browser. Its open libraries come from npm: npm ci in this folder.",
+  "dependencies": {
+    "@napi-rs/canvas": "0.1.100",
+    "bidi-js": "1.0.3",
+    "harfbuzzjs": "1.6.0",
+    "linebreak": "1.1.0",
+    "native-gles": "0.6.1",
+    "wawoff2": "2.0.1",
+    "webgl-node": "1.5.1",
+    "yoga-layout": "3.2.1"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/breslavsky/ketara.git"
+  }
+}

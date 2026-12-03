@@ -1,0 +1,301 @@
+{
+ "assets": [
+  {
+   "kind": "font",
+   "name": "manrope-all-normal.woff2"
+  },
+  {
+   "kind": "image",
+   "name": "picture.png"
+  }
+ ],
+ "audio": false,
+ "duration": 3,
+ "fps": 30,
+ "grid": null,
+ "height": 720,
+ "mended": [],
+ "moments": [
+  {
+   "dur": 3,
+   "kind": "scene",
+   "label": "kit-type",
+   "lands": 0,
+   "scene": "kit-type",
+   "t": 0
+  },
+  {
+   "kind": "rise",
+   "label": "A line that rises",
+   "lands": 0.6,
+   "scene": "kit-type",
+   "t": 0.1
+  },
+  {
+   "kind": "pop",
+   "label": "pop",
+   "lands": 0.48,
+   "scene": "kit-type",
+   "t": 0.2
+  },
+  {
+   "keys": 42,
+   "kind": "type",
+   "label": "Typed letter by letter, on two lines when it is long",
+   "lands": 1.45,
+   "scene": "kit-type",
+   "t": 0.25
+  },
+  {
+   "kind": "rise",
+   "label": "Two lines rise, one after the other",
+   "lands": 0.92,
+   "scene": "kit-type",
+   "t": 0.3
+  },
+  {
+   "kind": "slide",
+   "label": "slide",
+   "lands": 0.9,
+   "scene": "kit-type",
+   "t": 0.4
+  },
+  {
+   "kind": "draw",
+   "label": null,
+   "lands": 0.9,
+   "scene": "kit-type",
+   "t": 0.6
+  },
+  {
+   "kind": "wipe",
+   "label": "wipe",
+   "lands": 1,
+   "scene": "kit-type",
+   "t": 0.6
+  },
+  {
+   "kind": "pill",
+   "label": "A pill",
+   "lands": 1.08,
+   "scene": "kit-type",
+   "t": 0.8
+  },
+  {
+   "kind": "check",
+   "label": null,
+   "lands": 1.28,
+   "scene": "kit-type",
+   "t": 1
+  },
+  {
+   "kind": "picture",
+   "label": null,
+   "lands": 1.48,
+   "scene": "kit-type",
+   "t": 1.2
+  }
+ ],
+ "scenes": [
+  {
+   "at": 0,
+   "dur": 3,
+   "name": "kit-type",
+   "words": [
+    "A line that stands",
+    "A line that rises",
+    "Two lines rise,",
+    "one after the other",
+    "Typed letter by letter, on two lines when it is long",
+    "fitted",
+    "pop",
+    "slide",
+    "wipe",
+    "A pill"
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "bottom": 91,
+   "grown": 1.04,
+   "left": 37,
+   "pivot": [
+    640,
+    360
+   ],
+   "right": 552,
+   "scene": "kit-type",
+   "size": 64,
+   "text": "A line that stands",
+   "top": 17
+  },
+  {
+   "bottom": 185,
+   "grown": 1.04,
+   "left": 37,
+   "pivot": [
+    640,
+    360
+   ],
+   "right": 490,
+   "scene": "kit-type",
+   "size": 64,
+   "text": "A line that rises",
+   "top": 110
+  },
+  {
+   "bottom": 260,
+   "grown": 1.04,
+   "left": 37,
+   "pivot": [
+    640,
+    360
+   ],
+   "right": 350,
+   "scene": "kit-type",
+   "size": 48,
+   "text": "Two lines rise,",
+   "top": 204
+  },
+  {
+   "bottom": 316,
+   "grown": 1.04,
+   "left": 37,
+   "pivot": [
+    640,
+    360
+   ],
+   "right": 457,
+   "scene": "kit-type",
+   "size": 48,
+   "text": "one after the other",
+   "top": 260
+  },
+  {
+   "bottom": 432,
+   "grown": 1.04,
+   "left": 37,
+   "pivot": [
+    640,
+    360
+   ],
+   "right": 619,
+   "scene": "kit-type",
+   "size": 40,
+   "text": "Typed letter by letter, on two lines whe...",
+   "top": 339
+  },
+  {
+   "bottom": 623,
+   "grown": 1.04,
+   "left": 37,
+   "pivot": [
+    640,
+    360
+   ],
+   "right": 347,
+   "scene": "kit-type",
+   "size": 119,
+   "text": "fitted",
+   "top": 485
+  },
+  {
+   "bottom": 113,
+   "card": [
+    700,
+    30,
+    940,
+    160
+   ],
+   "cards": [
+    "700,30,940,160"
+   ],
+   "grown": 1.04,
+   "inCard": true,
+   "left": 734,
+   "pivot": [
+    640,
+    360
+   ],
+   "right": 834,
+   "scene": "kit-type",
+   "size": 56,
+   "text": "pop",
+   "top": 48
+  },
+  {
+   "bottom": 113,
+   "card": [
+    980,
+    30,
+    1220,
+    160
+   ],
+   "cards": [
+    "980,30,1220,160"
+   ],
+   "grown": 1.04,
+   "inCard": true,
+   "left": 1025,
+   "pivot": [
+    640,
+    360
+   ],
+   "right": 1148,
+   "scene": "kit-type",
+   "size": 56,
+   "text": "slide",
+   "top": 48
+  },
+  {
+   "bottom": 290,
+   "card": [
+    700,
+    200,
+    940,
+    330
+   ],
+   "cards": [
+    "700,200,940,330"
+   ],
+   "grown": 1.04,
+   "inCard": true,
+   "left": 734,
+   "pivot": [
+    640,
+    360
+   ],
+   "right": 858,
+   "scene": "kit-type",
+   "size": 56,
+   "text": "wipe",
+   "top": 225
+  },
+  {
+   "bottom": 286,
+   "card": [
+    980,
+    220,
+    1177,
+    320
+   ],
+   "cards": [
+    "980,220,1177,320"
+   ],
+   "grown": 1.04,
+   "inCard": true,
+   "left": 1052,
+   "pivot": [
+    640,
+    360
+   ],
+   "right": 1136,
+   "scene": "kit-type",
+   "size": 40,
+   "text": "A pill",
+   "top": 239
+  }
+ ],
+ "width": 1280
+}

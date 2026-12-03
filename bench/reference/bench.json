@@ -1,0 +1,466 @@
+{
+ "made": {
+  "engine": "ketara",
+  "version": "1.0.0",
+  "date": "2026-12-03"
+ },
+ "films": {
+  "camera": {
+   "ok": true,
+   "times": [
+    0.0,
+    0.4,
+    0.8,
+    1.2,
+    1.6,
+    1.95
+   ],
+   "duration": 2
+  },
+  "effects": {
+   "ok": true,
+   "times": [
+    0.0,
+    0.3,
+    0.6,
+    0.9,
+    1.2,
+    1.45
+   ],
+   "duration": 1.5
+  },
+  "effects-ready": {
+   "ok": true,
+   "times": [
+    0.0,
+    0.5,
+    1.0,
+    1.45
+   ],
+   "duration": 1.5
+  },
+  "fallback": {
+   "ok": true,
+   "times": [
+    0.0,
+    0.5
+   ],
+   "duration": 1
+  },
+  "frame-motion": {
+   "ok": true,
+   "times": [
+    0.0,
+    0.15,
+    0.3,
+    0.5,
+    0.7,
+    0.9,
+    1.1,
+    1.3,
+    1.6,
+    1.8,
+    1.95
+   ],
+   "duration": 2
+  },
+  "keyframes": {
+   "ok": true,
+   "times": [
+    0.0,
+    0.1,
+    0.25,
+    0.4,
+    0.5,
+    0.65,
+    0.8,
+    1.0,
+    1.25,
+    1.5,
+    1.75,
+    1.95
+   ],
+   "duration": 2
+  },
+  "keyframes-more": {
+   "ok": true,
+   "times": [
+    0.0,
+    0.3,
+    0.6,
+    0.9,
+    1.2,
+    1.45
+   ],
+   "duration": 1.5
+  },
+  "kit-cursor": {
+   "ok": true,
+   "times": [
+    0.0,
+    0.6,
+    1.0,
+    1.2,
+    1.8,
+    2.2,
+    2.6,
+    2.95
+   ],
+   "duration": 3
+  },
+  "kit-looks": {
+   "ok": true,
+   "times": [
+    0.2,
+    0.9,
+    1.3,
+    2.1,
+    2.9
+   ],
+   "duration": 3
+  },
+  "kit-morph": {
+   "ok": true,
+   "times": [
+    0.2,
+    0.5,
+    0.9,
+    1.1,
+    1.5,
+    2.0,
+    2.2,
+    2.6,
+    2.9,
+    3.2,
+    3.6,
+    3.8,
+    4.2,
+    4.4
+   ],
+   "duration": 4.5
+  },
+  "kit-outro": {
+   "ok": true,
+   "times": [
+    0.0,
+    0.5,
+    1.0,
+    1.2,
+    1.5,
+    2.0,
+    2.9
+   ],
+   "duration": 3
+  },
+  "kit-shapes": {
+   "ok": true,
+   "times": [
+    0.2,
+    0.5,
+    0.8,
+    1.1,
+    1.4,
+    1.7,
+    2.0,
+    2.3,
+    2.6,
+    2.9,
+    3.3,
+    3.9
+   ],
+   "duration": 4
+  },
+  "kit-turn": {
+   "ok": true,
+   "times": [
+    0.0,
+    0.9,
+    1.0,
+    1.1,
+    1.25,
+    1.4,
+    1.5,
+    1.9
+   ],
+   "duration": 2
+  },
+  "kit-type": {
+   "ok": true,
+   "times": [
+    0.0,
+    0.2,
+    0.4,
+    0.6,
+    0.9,
+    1.2,
+    1.6,
+    2.0,
+    2.9
+   ],
+   "duration": 3
+  },
+  "kit-ui": {
+   "ok": true,
+   "times": [
+    0.0,
+    0.3,
+    0.5,
+    0.7,
+    0.9,
+    1.1,
+    1.3,
+    1.5,
+    1.9
+   ],
+   "duration": 2
+  },
+  "languages": {
+   "ok": true,
+   "times": [
+    0.3,
+    0.8,
+    2.5
+   ],
+   "duration": 3
+  },
+  "layout": {
+   "ok": true,
+   "times": [
+    0.0
+   ],
+   "duration": 1
+  },
+  "looks": {
+   "ok": true,
+   "times": [
+    0.0,
+    0.5,
+    0.95
+   ],
+   "duration": 1
+  },
+  "masks": {
+   "ok": true,
+   "times": [
+    0.0,
+    0.3,
+    0.6,
+    0.9,
+    1.2,
+    1.45
+   ],
+   "duration": 1.5
+  },
+  "media": {
+   "ok": true,
+   "times": [
+    0.0,
+    0.5,
+    1.0,
+    1.5,
+    1.9
+   ],
+   "duration": 2
+  },
+  "mended-late": {
+   "ok": true,
+   "times": [
+    0.0,
+    0.2333,
+    0.4667,
+    0.7333,
+    0.9667
+   ],
+   "duration": 1
+  },
+  "mended-outside": {
+   "ok": true,
+   "times": [
+    0.0,
+    0.2333,
+    0.4667,
+    0.7333,
+    0.9667
+   ],
+   "duration": 1
+  },
+  "morphs": {
+   "ok": true,
+   "times": [
+    0.0,
+    0.4,
+    0.8,
+    1.2,
+    1.6,
+    1.95
+   ],
+   "duration": 2
+  },
+  "moves": {
+   "ok": true,
+   "times": [
+    0.3,
+    0.6,
+    1.0,
+    1.15,
+    1.5,
+    1.9,
+    2.5,
+    3.0,
+    3.3,
+    3.5,
+    3.9,
+    4.5,
+    5.0,
+    5.2,
+    5.45
+   ],
+   "duration": 5.5
+  },
+  "paths": {
+   "ok": true,
+   "times": [
+    0.0,
+    0.5,
+    0.7,
+    1.2,
+    1.4
+   ],
+   "duration": 1.5
+  },
+  "rects": {
+   "ok": true,
+   "times": [
+    0.0
+   ],
+   "duration": 1
+  },
+  "refused-adjustment": {
+   "ok": true,
+   "refused": true
+  },
+  "refused-depth": {
+   "ok": true,
+   "refused": true
+  },
+  "refused-fight": {
+   "ok": true,
+   "refused": true
+  },
+  "refused-mask": {
+   "ok": true,
+   "refused": true
+  },
+  "refused-overshoot": {
+   "ok": true,
+   "refused": true
+  },
+  "refused-property": {
+   "ok": true,
+   "refused": true
+  },
+  "refused-script": {
+   "ok": true,
+   "refused": true
+  },
+  "refused-spring": {
+   "ok": true,
+   "refused": true
+  },
+  "sequence": {
+   "ok": true,
+   "times": [
+    0.2,
+    0.45,
+    0.5,
+    0.55,
+    0.95,
+    1.0,
+    1.05,
+    1.45,
+    1.5,
+    1.55,
+    1.95,
+    2.0,
+    2.05,
+    2.5,
+    2.55,
+    3.0,
+    3.05,
+    3.5,
+    3.55,
+    4.0,
+    4.05,
+    4.5,
+    4.55,
+    5.2
+   ],
+   "duration": 5.5
+  },
+  "starter": {
+   "ok": true,
+   "times": [
+    0.0,
+    0.8,
+    1.6,
+    2.4,
+    3.2,
+    4.0,
+    4.8,
+    5.6,
+    6.4,
+    7.2,
+    8.0333,
+    8.8333
+   ],
+   "duration": 8.852
+  },
+  "text": {
+   "ok": true,
+   "times": [
+    0.0,
+    0.5,
+    1.0,
+    1.4
+   ],
+   "duration": 1.5
+  },
+  "text-motion": {
+   "ok": true,
+   "times": [
+    0.0,
+    0.2,
+    0.4,
+    0.6,
+    0.9,
+    1.2,
+    1.9
+   ],
+   "duration": 2
+  },
+  "text-plain": {
+   "ok": true,
+   "times": [
+    0.0,
+    0.3,
+    0.6,
+    0.9,
+    1.2,
+    1.45
+   ],
+   "duration": 1.5
+  },
+  "video-moves": {
+   "ok": true,
+   "times": [
+    0.0,
+    0.4,
+    0.8,
+    1.2,
+    1.6,
+    1.95
+   ],
+   "duration": 2
+  }
+ }
+}

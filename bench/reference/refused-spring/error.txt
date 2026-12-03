@@ -1,0 +1,1 @@
+Error: compose: "nodes[0].children[0].motion.enter.easing" spring has not settled: endpoint error 0.054298260870895065, normalized endpoint velocity 0.5037587396235353; increase duration or adjust damping — got null

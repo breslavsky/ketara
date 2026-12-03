@@ -1,0 +1,472 @@
+{
+ "assets": [
+  {
+   "kind": "font",
+   "name": "manrope-all-normal.woff2"
+  }
+ ],
+ "audio": false,
+ "duration": 2,
+ "fps": 30,
+ "grid": null,
+ "height": 720,
+ "mended": [],
+ "moments": [
+  {
+   "dur": 2,
+   "kind": "scene",
+   "label": "choreography",
+   "lands": 0,
+   "scene": "choreography",
+   "t": 0
+  }
+ ],
+ "scenes": [
+  {
+   "at": 0,
+   "dur": 2,
+   "name": "choreography",
+   "words": [
+    "0.0%",
+    "6.2%",
+    "12.3%",
+    "18.3%",
+    "24.2%",
+    "29.8%",
+    "35.2%",
+    "40.4%",
+    "45.2%",
+    "49.8%",
+    "54.0%",
+    "57.9%",
+    "61.5%",
+    "64.9%",
+    "67.9%",
+    "70.8%",
+    "73.4%",
+    "75.7%",
+    "77.9%",
+    "79.9%",
+    "81.8%",
+    "83.5%",
+    "85.0%",
+    "86.5%",
+    "87.8%",
+    "88.9%",
+    "90.0%",
+    "91.0%",
+    "91.9%",
+    "92.7%",
+    "93.5%",
+    "94.1%",
+    "94.7%",
+    "95.3%",
+    "95.8%",
+    "96.2%",
+    "96.6%",
+    "96.9%",
+    "97.2%",
+    "97.4%"
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "bottom": 664,
+   "left": 60,
+   "right": 368,
+   "scene": "choreography",
+   "size": 120,
+   "text": "0.0%",
+   "top": 520
+  },
+  {
+   "bottom": 664,
+   "left": 60,
+   "right": 354,
+   "scene": "choreography",
+   "size": 120,
+   "text": "6.2%",
+   "top": 520
+  },
+  {
+   "bottom": 664,
+   "left": 60,
+   "right": 404,
+   "scene": "choreography",
+   "size": 120,
+   "text": "12.3%",
+   "top": 520
+  },
+  {
+   "bottom": 664,
+   "left": 60,
+   "right": 407,
+   "scene": "choreography",
+   "size": 120,
+   "text": "18.3%",
+   "top": 520
+  },
+  {
+   "bottom": 664,
+   "left": 60,
+   "right": 425,
+   "scene": "choreography",
+   "size": 120,
+   "text": "24.2%",
+   "top": 520
+  },
+  {
+   "bottom": 664,
+   "left": 60,
+   "right": 428,
+   "scene": "choreography",
+   "size": 120,
+   "text": "29.8%",
+   "top": 520
+  },
+  {
+   "bottom": 664,
+   "left": 60,
+   "right": 420,
+   "scene": "choreography",
+   "size": 120,
+   "text": "35.2%",
+   "top": 520
+  },
+  {
+   "bottom": 664,
+   "left": 60,
+   "right": 435,
+   "scene": "choreography",
+   "size": 120,
+   "text": "40.4%",
+   "top": 520
+  },
+  {
+   "bottom": 664,
+   "left": 60,
+   "right": 423,
+   "scene": "choreography",
+   "size": 120,
+   "text": "45.2%",
+   "top": 520
+  },
+  {
+   "bottom": 664,
+   "left": 60,
+   "right": 430,
+   "scene": "choreography",
+   "size": 120,
+   "text": "49.8%",
+   "top": 520
+  },
+  {
+   "bottom": 664,
+   "left": 60,
+   "right": 432,
+   "scene": "choreography",
+   "size": 120,
+   "text": "54.0%",
+   "top": 520
+  },
+  {
+   "bottom": 664,
+   "left": 60,
+   "right": 417,
+   "scene": "choreography",
+   "size": 120,
+   "text": "57.9%",
+   "top": 520
+  },
+  {
+   "bottom": 664,
+   "left": 60,
+   "right": 406,
+   "scene": "choreography",
+   "size": 120,
+   "text": "61.5%",
+   "top": 520
+  },
+  {
+   "bottom": 664,
+   "left": 60,
+   "right": 429,
+   "scene": "choreography",
+   "size": 120,
+   "text": "64.9%",
+   "top": 520
+  },
+  {
+   "bottom": 664,
+   "left": 60,
+   "right": 421,
+   "scene": "choreography",
+   "size": 120,
+   "text": "67.9%",
+   "top": 520
+  },
+  {
+   "bottom": 664,
+   "left": 60,
+   "right": 427,
+   "scene": "choreography",
+   "size": 120,
+   "text": "70.8%",
+   "top": 520
+  },
+  {
+   "bottom": 664,
+   "left": 60,
+   "right": 416,
+   "scene": "choreography",
+   "size": 120,
+   "text": "73.4%",
+   "top": 520
+  },
+  {
+   "bottom": 664,
+   "left": 60,
+   "right": 408,
+   "scene": "choreography",
+   "size": 120,
+   "text": "75.7%",
+   "top": 520
+  },
+  {
+   "bottom": 664,
+   "left": 60,
+   "right": 412,
+   "scene": "choreography",
+   "size": 120,
+   "text": "77.9%",
+   "top": 520
+  },
+  {
+   "bottom": 664,
+   "left": 60,
+   "right": 421,
+   "scene": "choreography",
+   "size": 120,
+   "text": "79.9%",
+   "top": 520
+  },
+  {
+   "bottom": 664,
+   "left": 60,
+   "right": 410,
+   "scene": "choreography",
+   "size": 120,
+   "text": "81.8%",
+   "top": 520
+  },
+  {
+   "bottom": 664,
+   "left": 60,
+   "right": 423,
+   "scene": "choreography",
+   "size": 120,
+   "text": "83.5%",
+   "top": 520
+  },
+  {
+   "bottom": 664,
+   "left": 60,
+   "right": 433,
+   "scene": "choreography",
+   "size": 120,
+   "text": "85.0%",
+   "top": 520
+  },
+  {
+   "bottom": 664,
+   "left": 60,
+   "right": 426,
+   "scene": "choreography",
+   "size": 120,
+   "text": "86.5%",
+   "top": 520
+  },
+  {
+   "bottom": 664,
+   "left": 60,
+   "right": 421,
+   "scene": "choreography",
+   "size": 120,
+   "text": "87.8%",
+   "top": 520
+  },
+  {
+   "bottom": 664,
+   "left": 60,
+   "right": 431,
+   "scene": "choreography",
+   "size": 120,
+   "text": "88.9%",
+   "top": 520
+  },
+  {
+   "bottom": 664,
+   "left": 60,
+   "right": 443,
+   "scene": "choreography",
+   "size": 120,
+   "text": "90.0%",
+   "top": 520
+  },
+  {
+   "bottom": 664,
+   "left": 60,
+   "right": 416,
+   "scene": "choreography",
+   "size": 120,
+   "text": "91.0%",
+   "top": 520
+  },
+  {
+   "bottom": 664,
+   "left": 60,
+   "right": 410,
+   "scene": "choreography",
+   "size": 120,
+   "text": "91.9%",
+   "top": 520
+  },
+  {
+   "bottom": 664,
+   "left": 60,
+   "right": 419,
+   "scene": "choreography",
+   "size": 120,
+   "text": "92.7%",
+   "top": 520
+  },
+  {
+   "bottom": 664,
+   "left": 60,
+   "right": 423,
+   "scene": "choreography",
+   "size": 120,
+   "text": "93.5%",
+   "top": 520
+  },
+  {
+   "bottom": 664,
+   "left": 60,
+   "right": 409,
+   "scene": "choreography",
+   "size": 120,
+   "text": "94.1%",
+   "top": 520
+  },
+  {
+   "bottom": 664,
+   "left": 60,
+   "right": 420,
+   "scene": "choreography",
+   "size": 120,
+   "text": "94.7%",
+   "top": 520
+  },
+  {
+   "bottom": 664,
+   "left": 60,
+   "right": 423,
+   "scene": "choreography",
+   "size": 120,
+   "text": "95.3%",
+   "top": 520
+  },
+  {
+   "bottom": 664,
+   "left": 60,
+   "right": 426,
+   "scene": "choreography",
+   "size": 120,
+   "text": "95.8%",
+   "top": 520
+  },
+  {
+   "bottom": 664,
+   "left": 60,
+   "right": 428,
+   "scene": "choreography",
+   "size": 120,
+   "text": "96.2%",
+   "top": 520
+  },
+  {
+   "bottom": 664,
+   "left": 60,
+   "right": 430,
+   "scene": "choreography",
+   "size": 120,
+   "text": "96.6%",
+   "top": 520
+  },
+  {
+   "bottom": 664,
+   "left": 60,
+   "right": 430,
+   "scene": "choreography",
+   "size": 120,
+   "text": "96.9%",
+   "top": 520
+  },
+  {
+   "bottom": 664,
+   "left": 60,
+   "right": 419,
+   "scene": "choreography",
+   "size": 120,
+   "text": "97.2%",
+   "top": 520
+  },
+  {
+   "bottom": 664,
+   "left": 60,
+   "right": 420,
+   "scene": "choreography",
+   "size": 120,
+   "text": "97.4%",
+   "top": 520
+  },
+  {
+   "bottom": 664,
+   "left": 60,
+   "right": 421,
+   "scene": "choreography",
+   "size": 120,
+   "text": "97.6%",
+   "top": 520
+  },
+  {
+   "bottom": 664,
+   "left": 60,
+   "right": 412,
+   "scene": "choreography",
+   "size": 120,
+   "text": "97.7%",
+   "top": 520
+  },
+  {
+   "bottom": 664,
+   "left": 60,
+   "right": 421,
+   "scene": "choreography",
+   "size": 120,
+   "text": "97.9%",
+   "top": 520
+  },
+  {
+   "bottom": 664,
+   "left": 60,
+   "right": 437,
+   "scene": "choreography",
+   "size": 120,
+   "text": "98.0%",
+   "top": 520
+  }
+ ],
+ "width": 1280
+}

@@ -1,0 +1,101 @@
+{
+ "assets": [
+  {
+   "kind": "font",
+   "name": "anton-all-normal-400.woff2"
+  },
+  {
+   "kind": "font",
+   "name": "cairo-all-normal.woff2"
+  },
+  {
+   "kind": "font",
+   "name": "manrope-all-normal.woff2"
+  }
+ ],
+ "audio": false,
+ "duration": 1,
+ "fps": 30,
+ "grid": null,
+ "height": 720,
+ "mended": [],
+ "moments": [
+  {
+   "dur": 1,
+   "kind": "scene",
+   "label": "row",
+   "lands": 0,
+   "scene": "row",
+   "t": 0
+  },
+  {
+   "dur": 1,
+   "kind": "scene",
+   "label": "fallback",
+   "lands": 0,
+   "scene": "fallback",
+   "t": 0
+  }
+ ],
+ "scenes": [
+  {
+   "at": 0,
+   "dur": 1,
+   "name": "fallback",
+   "words": [
+    "ANTON и кириллица рядом",
+    "Motion Fab مرحبا بالعالم",
+    "مرحبا Motion Fab بالعالم",
+    "Wraps too: слово за словом переносится на новую строку как один текст"
+   ]
+  },
+  {
+   "at": 0,
+   "dur": 1,
+   "name": "row",
+   "words": [
+    "в ряду: тоже measured"
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "bottom": 116,
+   "left": 60,
+   "right": 929,
+   "scene": "fallback",
+   "size": 72,
+   "text": "ANTON и кириллица рядом",
+   "top": 30
+  },
+  {
+   "scene": "fallback",
+   "size": 72,
+   "text": "Motion Fab مرحبا بالعالم"
+  },
+  {
+   "scene": "fallback",
+   "size": 72,
+   "text": "مرحبا Motion Fab بالعالم"
+  },
+  {
+   "bottom": 563,
+   "left": 60,
+   "right": 760,
+   "scene": "fallback",
+   "size": 48,
+   "text": "Wraps too: слово за словом переносится н...",
+   "top": 390
+  },
+  {
+   "bottom": 696,
+   "left": 120,
+   "right": 515,
+   "scene": "row",
+   "size": 40,
+   "text": "в ряду: тоже measured",
+   "top": 600
+  }
+ ],
+ "width": 1280
+}

@@ -1,0 +1,1 @@
+Error: the text "สวัสดีชาวโลก": the font file manrope-all-normal.woff2 has no "ส" (U+0E2A). Take a family that has it (`harness fonts list`, `harness fonts add <family>`), or write the text without it

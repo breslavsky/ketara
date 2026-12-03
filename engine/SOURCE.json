@@ -1,0 +1,96 @@
+{
+  "note": "Ketara's code is ours, written in JavaScript on the open libraries below, which are not in the repository: they are pinned in package.json and installed by npm ci here. Its film-script API and the document it keeps were shaped so that the films of Motion Fab's Pure Motion template run on it unchanged. Four small algorithms are ported from ultrafast, and the icon catalogue is the open lucide set.",
+  "sources": [
+    {
+      "name": "lucide",
+      "url": "https://github.com/lucide-icons/lucide",
+      "version": "1.34.0",
+      "path": "icons/lucide.json",
+      "license": "ISC",
+      "taken": "copied",
+      "date": "2026-12-02",
+      "note": "Every icon of lucide-static as one path of its 24 px grid."
+    },
+    {
+      "name": "ultrafast",
+      "url": "https://github.com/ultrafastmov/ultrafast",
+      "ref": "f83d3c99904c62268c20f19bfc8f8f4f7a310a1e",
+      "license": "Apache-2.0 OR MIT",
+      "taken": "ported",
+      "date": "2026-12-02",
+      "note": "Four small things written again in JavaScript, none of its Rust: src/morph.mjs, the morph between any two paths (crates/ultrafast-geom/src/geom.rs: contours paired by size, sampled alike, wound and turned to meet); src/looks.mjs, the ready looks as single-pass shaders (crates/ultrafast-ops/src/builtins.rs); src/review.mjs, the review of a film on its pixels (crates/ultrafast-render/src/review.rs: texts never seen, read too briefly, on each other, flashing by WCAG 2.3.1); src/fallback.mjs, a line split into stretches by the font that has each character (the same file as the morph)."
+    },
+    {
+      "name": "@napi-rs/canvas",
+      "url": "https://github.com/Brooooooklyn/canvas",
+      "version": "0.1.100",
+      "license": "MIT",
+      "taken": "dependency",
+      "date": "2026-12-02",
+      "note": "Skia for Node: every frame is painted with it; package.json."
+    },
+    {
+      "name": "yoga-layout",
+      "url": "https://github.com/facebook/yoga",
+      "version": "3.2.1",
+      "license": "MIT",
+      "taken": "dependency",
+      "date": "2026-12-02",
+      "note": "Flex layout: rows, columns and frames that lay their children out; package.json."
+    },
+    {
+      "name": "harfbuzzjs",
+      "url": "https://github.com/harfbuzz/harfbuzzjs",
+      "version": "1.6.0",
+      "license": "MIT",
+      "taken": "dependency",
+      "date": "2026-12-02",
+      "note": "HarfBuzz as WebAssembly: text shaping and glyph outlines; package.json."
+    },
+    {
+      "name": "bidi-js",
+      "url": "https://github.com/lojjic/bidi-js",
+      "version": "1.0.3",
+      "license": "MIT",
+      "taken": "dependency",
+      "date": "2026-12-02",
+      "note": "The Unicode bidirectional algorithm, for lines of two directions; package.json."
+    },
+    {
+      "name": "linebreak",
+      "url": "https://github.com/foliojs/linebreak",
+      "version": "1.1.0",
+      "license": "MIT",
+      "taken": "dependency",
+      "date": "2026-12-02",
+      "note": "The Unicode line breaking algorithm; package.json."
+    },
+    {
+      "name": "wawoff2",
+      "url": "https://github.com/fontello/wawoff2",
+      "version": "2.0.1",
+      "license": "MIT",
+      "taken": "dependency",
+      "date": "2026-12-02",
+      "note": "Google's WOFF2 decoder as WebAssembly: the font library's files are WOFF2; package.json."
+    },
+    {
+      "name": "native-gles",
+      "url": "https://github.com/monteslu/native-gles",
+      "version": "0.6.1",
+      "license": "MIT",
+      "taken": "dependency",
+      "date": "2026-12-02",
+      "note": "OpenGL ES for Node (ANGLE on macOS), for GLSL effects; package.json."
+    },
+    {
+      "name": "webgl-node",
+      "url": "https://github.com/monteslu/webgl-node",
+      "version": "1.5.1",
+      "license": "MIT",
+      "taken": "dependency",
+      "date": "2026-12-02",
+      "note": "WebGL2 on top of native-gles; package.json."
+    }
+  ]
+}

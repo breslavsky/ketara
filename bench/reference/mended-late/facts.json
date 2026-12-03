@@ -1,0 +1,36 @@
+{
+ "assets": [],
+ "audio": false,
+ "duration": 1,
+ "fps": 30,
+ "grid": null,
+ "height": 360,
+ "mended": [
+  {
+   "scene": "",
+   "what": [
+    "opacity ran past the end of its node: cut where the node ends"
+   ]
+  }
+ ],
+ "moments": [
+  {
+   "dur": 1,
+   "kind": "scene",
+   "label": null,
+   "lands": 0,
+   "scene": "",
+   "t": 0
+  }
+ ],
+ "scenes": [
+  {
+   "at": 0,
+   "dur": 1,
+   "name": "overlay-01",
+   "words": []
+  }
+ ],
+ "texts": [],
+ "width": 640
+}

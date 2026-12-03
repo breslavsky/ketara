@@ -1,0 +1,66 @@
+{
+ "assets": [
+  {
+   "kind": "image",
+   "name": "picture.png"
+  },
+  {
+   "kind": "font",
+   "name": "manrope-all-normal.woff2"
+  }
+ ],
+ "audio": false,
+ "duration": 1,
+ "fps": 30,
+ "grid": null,
+ "height": 720,
+ "mended": [],
+ "moments": [
+  {
+   "dur": 1,
+   "kind": "scene",
+   "label": "grade",
+   "lands": 0,
+   "scene": "grade",
+   "t": 0
+  },
+  {
+   "dur": 1,
+   "kind": "scene",
+   "label": "looks",
+   "lands": 0,
+   "scene": "looks",
+   "t": 0
+  }
+ ],
+ "scenes": [
+  {
+   "at": 0,
+   "dur": 1,
+   "name": "looks",
+   "words": [
+    "LED MATRIX",
+    "GLOW"
+   ]
+  },
+  {
+   "at": 0,
+   "dur": 1,
+   "name": "grade",
+   "words": []
+  }
+ ],
+ "texts": [
+  {
+   "scene": "looks",
+   "size": 84,
+   "text": "LED MATRIX"
+  },
+  {
+   "scene": "looks",
+   "size": 96,
+   "text": "GLOW"
+  }
+ ],
+ "width": 1280
+}

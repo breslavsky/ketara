@@ -1,0 +1,176 @@
+{
+ "assets": [
+  {
+   "kind": "font",
+   "name": "manrope-all-normal.woff2"
+  }
+ ],
+ "audio": false,
+ "duration": 1.5,
+ "fps": 30,
+ "grid": null,
+ "height": 720,
+ "mended": [],
+ "moments": [
+  {
+   "dur": 1.5,
+   "kind": "scene",
+   "label": "type",
+   "lands": 0,
+   "scene": "type",
+   "t": 0
+  }
+ ],
+ "scenes": [
+  {
+   "at": 0,
+   "dur": 1.5,
+   "name": "type",
+   "words": [
+    "Light 300",
+    "Regular 400",
+    "Bold 700 italic",
+    "A paragraph that wraps inside its box, at the words, on three or more lines.",
+    "centred\nwith a hard break",
+    "to the right",
+    "W I D E",
+    "tight letters",
+    "Outline",
+    "Manrope 200",
+    "Manrope 800",
+    "a line on a wave",
+    "thin to heavy",
+    "Drawn"
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "bottom": 83,
+   "left": 40,
+   "right": 225,
+   "scene": "type",
+   "size": 44,
+   "text": "Light 300",
+   "top": 30
+  },
+  {
+   "bottom": 143,
+   "left": 40,
+   "right": 285,
+   "scene": "type",
+   "size": 44,
+   "text": "Regular 400",
+   "top": 90
+  },
+  {
+   "bottom": 203,
+   "left": 40,
+   "right": 340,
+   "scene": "type",
+   "size": 44,
+   "text": "Bold 700 italic",
+   "top": 150
+  },
+  {
+   "bottom": 164,
+   "left": 460,
+   "right": 840,
+   "scene": "type",
+   "size": 32,
+   "text": "A paragraph that wraps inside its box, a...",
+   "top": 30
+  },
+  {
+   "bottom": 107,
+   "left": 925,
+   "right": 1175,
+   "scene": "type",
+   "size": 32,
+   "text": "centred\nwith a hard break",
+   "top": 30
+  },
+  {
+   "bottom": 188,
+   "left": 1075,
+   "right": 1240,
+   "scene": "type",
+   "size": 32,
+   "text": "to the right",
+   "top": 150
+  },
+  {
+   "bottom": 327,
+   "left": 40,
+   "right": 328,
+   "scene": "type",
+   "size": 64,
+   "text": "W I D E",
+   "top": 250
+  },
+  {
+   "bottom": 327,
+   "left": 660,
+   "right": 961,
+   "scene": "type",
+   "size": 64,
+   "text": "tight letters",
+   "top": 250
+  },
+  {
+   "bottom": 492,
+   "left": 40,
+   "right": 444,
+   "scene": "type",
+   "size": 110,
+   "text": "Outline",
+   "top": 360
+  },
+  {
+   "bottom": 422,
+   "left": 580,
+   "right": 887,
+   "scene": "type",
+   "size": 52,
+   "text": "Manrope 200",
+   "top": 360
+  },
+  {
+   "bottom": 492,
+   "left": 580,
+   "right": 919,
+   "scene": "type",
+   "size": 52,
+   "text": "Manrope 800",
+   "top": 430
+  },
+  {
+   "bottom": 602,
+   "left": 40,
+   "right": 484,
+   "scene": "type",
+   "size": 60,
+   "text": "a line on a wave",
+   "top": 530
+  },
+  {
+   "bottom": 703,
+   "left": 40,
+   "right": 255,
+   "scene": "type",
+   "size": 36,
+   "text": "thin to heavy",
+   "top": 660
+  },
+  {
+   "bottom": 664,
+   "left": 700,
+   "right": 1079,
+   "scene": "type",
+   "size": 120,
+   "text": "Drawn",
+   "top": 520
+  }
+ ],
+ "width": 1280
+}

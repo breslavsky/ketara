@@ -1,0 +1,333 @@
+{
+ "assets": [
+  {
+   "kind": "font",
+   "name": "manrope-all-normal.woff2"
+  }
+ ],
+ "audio": false,
+ "duration": 2,
+ "fps": 30,
+ "grid": null,
+ "height": 720,
+ "mended": [],
+ "moments": [
+  {
+   "dur": 2,
+   "kind": "scene",
+   "label": "kit-ui",
+   "lands": 0,
+   "scene": "kit-ui",
+   "t": 0
+  },
+  {
+   "kind": "pill",
+   "label": "Exported · 1080 × 1080",
+   "lands": 0.28,
+   "scene": "kit-ui",
+   "t": 0
+  },
+  {
+   "kind": "move",
+   "label": null,
+   "lands": 0.54,
+   "scene": "kit-ui",
+   "t": 0.11
+  },
+  {
+   "kind": "pill",
+   "label": "Export video",
+   "lands": 0.48,
+   "scene": "kit-ui",
+   "t": 0.2
+  },
+  {
+   "kind": "click",
+   "label": null,
+   "lands": 0.6,
+   "scene": "kit-ui",
+   "t": 0.53
+  },
+  {
+   "kind": "drag",
+   "label": null,
+   "lands": 1,
+   "scene": "kit-ui",
+   "t": 0.6
+  },
+  {
+   "kind": "drag",
+   "label": null,
+   "lands": 1,
+   "scene": "kit-ui",
+   "t": 0.67
+  },
+  {
+   "kind": "pill",
+   "label": "Best",
+   "lands": 1.28,
+   "scene": "kit-ui",
+   "t": 1
+  },
+  {
+   "kind": "move",
+   "label": null,
+   "lands": 1.34,
+   "scene": "kit-ui",
+   "t": 1.14
+  },
+  {
+   "kind": "click",
+   "label": null,
+   "lands": 1.4,
+   "scene": "kit-ui",
+   "t": 1.33
+  },
+  {
+   "kind": "press",
+   "label": "Export video",
+   "lands": 1.4,
+   "scene": "kit-ui",
+   "t": 1.34
+  }
+ ],
+ "scenes": [
+  {
+   "at": 0,
+   "dur": 2,
+   "name": "kit-ui",
+   "words": [
+    "Export",
+    "Format",
+    "Reels · 9:16",
+    "720",
+    "1080",
+    "1440",
+    "Best",
+    "Export video",
+    "Exported · 1080 × 1080"
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "bottom": 124,
+   "card": [
+    100,
+    80,
+    620,
+    354
+   ],
+   "cards": [
+    "100,80,620,354"
+   ],
+   "grown": 1.04,
+   "inCard": true,
+   "left": 101,
+   "pivot": [
+    640,
+    360
+   ],
+   "right": 186,
+   "scene": "kit-ui",
+   "size": 28,
+   "text": "Export",
+   "top": 92
+  },
+  {
+   "bottom": 161,
+   "card": [
+    100,
+    80,
+    620,
+    354
+   ],
+   "cards": [
+    "100,80,620,354"
+   ],
+   "grown": 1.04,
+   "inCard": true,
+   "left": 101,
+   "pivot": [
+    640,
+    360
+   ],
+   "right": 149,
+   "scene": "kit-ui",
+   "size": 15,
+   "text": "Format",
+   "top": 143
+  },
+  {
+   "bottom": 163,
+   "card": [
+    100,
+    80,
+    620,
+    354
+   ],
+   "cards": [
+    "100,80,620,354"
+   ],
+   "grown": 1.04,
+   "inCard": true,
+   "left": 495,
+   "pivot": [
+    640,
+    360
+   ],
+   "right": 592,
+   "scene": "kit-ui",
+   "size": 20,
+   "text": "Reels · 9:16",
+   "top": 140
+  },
+  {
+   "bottom": 266,
+   "card": [
+    100,
+    80,
+    620,
+    354
+   ],
+   "cards": [
+    "100,80,620,354"
+   ],
+   "grown": 1.04,
+   "inCard": true,
+   "left": 101,
+   "pivot": [
+    640,
+    360
+   ],
+   "right": 126,
+   "scene": "kit-ui",
+   "size": 15,
+   "text": "720",
+   "top": 248
+  },
+  {
+   "bottom": 266,
+   "card": [
+    100,
+    80,
+    620,
+    354
+   ],
+   "cards": [
+    "100,80,620,354"
+   ],
+   "grown": 1.04,
+   "inCard": true,
+   "left": 322,
+   "pivot": [
+    640,
+    360
+   ],
+   "right": 354,
+   "scene": "kit-ui",
+   "size": 15,
+   "text": "1080",
+   "top": 248
+  },
+  {
+   "bottom": 266,
+   "card": [
+    100,
+    80,
+    620,
+    354
+   ],
+   "cards": [
+    "100,80,620,354"
+   ],
+   "grown": 1.04,
+   "inCard": true,
+   "left": 543,
+   "pivot": [
+    640,
+    360
+   ],
+   "right": 575,
+   "scene": "kit-ui",
+   "size": 15,
+   "text": "1440",
+   "top": 248
+  },
+  {
+   "bottom": 204,
+   "card": [
+    221,
+    184,
+    297,
+    222
+   ],
+   "cards": [
+    "100,80,620,354",
+    "221,184,297,222"
+   ],
+   "grown": 1.04,
+   "inCard": true,
+   "left": 226,
+   "pivot": [
+    640,
+    360
+   ],
+   "right": 257,
+   "scene": "kit-ui",
+   "size": 15,
+   "text": "Best",
+   "top": 187
+  },
+  {
+   "bottom": 315,
+   "card": [
+    122,
+    282,
+    324,
+    332
+   ],
+   "cards": [
+    "100,80,620,354",
+    "122,282,324,332"
+   ],
+   "grown": 1.04,
+   "inCard": true,
+   "left": 163,
+   "pivot": [
+    640,
+    360
+   ],
+   "right": 277,
+   "scene": "kit-ui",
+   "size": 20,
+   "text": "Export video",
+   "top": 292
+  },
+  {
+   "bottom": 146,
+   "card": [
+    700,
+    120,
+    986,
+    170
+   ],
+   "cards": [
+    "700,120,986,170"
+   ],
+   "grown": 1.04,
+   "inCard": true,
+   "left": 764,
+   "pivot": [
+    640,
+    360
+   ],
+   "right": 964,
+   "scene": "kit-ui",
+   "size": 20,
+   "text": "Exported · 1080 × 1080",
+   "top": 123
+  }
+ ],
+ "width": 1280
+}

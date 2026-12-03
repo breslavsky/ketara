@@ -1,0 +1,36 @@
+{
+ "assets": [],
+ "audio": false,
+ "duration": 1,
+ "fps": 30,
+ "grid": null,
+ "height": 360,
+ "mended": [
+  {
+   "scene": "",
+   "what": [
+    "a rect lasted past the end of the box it is in: it ends where the box ends"
+   ]
+  }
+ ],
+ "moments": [
+  {
+   "dur": 1,
+   "kind": "scene",
+   "label": null,
+   "lands": 0,
+   "scene": "",
+   "t": 0
+  }
+ ],
+ "scenes": [
+  {
+   "at": 0,
+   "dur": 1,
+   "name": "overlay-01",
+   "words": []
+  }
+ ],
+ "texts": [],
+ "width": 640
+}

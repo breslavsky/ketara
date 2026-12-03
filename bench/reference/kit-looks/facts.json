@@ -1,0 +1,204 @@
+{
+ "assets": [
+  {
+   "kind": "font",
+   "name": "anton-all-normal-400.woff2"
+  },
+  {
+   "kind": "font",
+   "name": "manrope-all-normal.woff2"
+  },
+  {
+   "kind": "image",
+   "name": "picture.png"
+  }
+ ],
+ "audio": false,
+ "duration": 3,
+ "fps": 30,
+ "grid": null,
+ "height": 720,
+ "mended": [
+  {
+   "scene": "looks",
+   "what": [
+    "a path lasted past the end of the box it is in: it ends where the box ends",
+    "morphProgress ran past the end of its node: cut where the node ends",
+    "a path started when its box had ended: left out"
+   ]
+  }
+ ],
+ "moments": [
+  {
+   "dur": 3,
+   "kind": "scene",
+   "label": "grade",
+   "lands": 0,
+   "scene": "grade",
+   "t": 0
+  },
+  {
+   "dur": 3,
+   "kind": "scene",
+   "label": "looks",
+   "lands": 0,
+   "scene": "looks",
+   "t": 0
+  },
+  {
+   "kind": "rise",
+   "label": "LAUNCH DAY: запуск",
+   "lands": 0.9,
+   "scene": "looks",
+   "t": 0.1
+  },
+  {
+   "kind": "pop",
+   "label": "search",
+   "lands": 0.5,
+   "scene": "looks",
+   "t": 0.2
+  },
+  {
+   "kind": "pill",
+   "label": "Смотреть demo",
+   "lands": 0.58,
+   "scene": "looks",
+   "t": 0.3
+  },
+  {
+   "kind": "pop",
+   "label": "bell",
+   "lands": 0.7,
+   "scene": "looks",
+   "t": 0.4
+  },
+  {
+   "kind": "picture",
+   "label": null,
+   "lands": 0.78,
+   "scene": "looks",
+   "t": 0.5
+  },
+  {
+   "kind": "turn",
+   "label": "check",
+   "lands": 1.45,
+   "scene": "looks",
+   "t": 1
+  },
+  {
+   "kind": "turn",
+   "label": "sparkles",
+   "lands": 2.05,
+   "scene": "looks",
+   "t": 1.6
+  },
+  {
+   "kind": "turn",
+   "label": "heart",
+   "lands": 2.25,
+   "scene": "looks",
+   "t": 1.8
+  },
+  {
+   "kind": "turn",
+   "label": "play",
+   "lands": 3.05,
+   "scene": "looks",
+   "t": 2.6
+  }
+ ],
+ "scenes": [
+  {
+   "at": 0,
+   "dur": 3,
+   "name": "looks",
+   "words": [
+    "LAUNCH DAY: ",
+    "запуск",
+    "Готово за 2 дня, 98% ",
+    "done",
+    "Смотреть ",
+    "demo"
+   ]
+  },
+  {
+   "at": 0,
+   "dur": 3,
+   "name": "grade",
+   "words": []
+  }
+ ],
+ "texts": [
+  {
+   "bottom": 144,
+   "grown": 1.04,
+   "left": 37,
+   "pivot": [
+    640,
+    360
+   ],
+   "right": 461,
+   "scene": "looks",
+   "size": 91,
+   "text": "LAUNCH DAY: ",
+   "top": 38
+  },
+  {
+   "bottom": 144,
+   "grown": 1.04,
+   "left": 459,
+   "pivot": [
+    640,
+    360
+   ],
+   "right": 777,
+   "scene": "looks",
+   "size": 91,
+   "text": "запуск",
+   "top": 38
+  },
+  {
+   "bottom": 245,
+   "grown": 1.04,
+   "left": 37,
+   "pivot": [
+    640,
+    360
+   ],
+   "right": 481,
+   "scene": "looks",
+   "size": 44,
+   "text": "Готово за 2 дня, 98% ",
+   "top": 194
+  },
+  {
+   "bottom": 245,
+   "grown": 1.04,
+   "left": 465,
+   "pivot": [
+    640,
+    360
+   ],
+   "right": 549,
+   "scene": "looks",
+   "size": 44,
+   "text": "done",
+   "top": 194
+  },
+  {
+   "inCard": true,
+   "scene": "looks",
+   "size": 34,
+   "text": "Смотреть "
+  },
+  {
+   "inCard": true,
+   "scene": "looks",
+   "size": 34,
+   "text": "demo"
+  }
+ ],
+ "width": 1280
+}

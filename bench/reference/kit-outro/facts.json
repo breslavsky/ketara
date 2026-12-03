@@ -1,0 +1,126 @@
+{
+ "assets": [
+  {
+   "kind": "font",
+   "name": "manrope-all-normal.woff2"
+  },
+  {
+   "byteSize": 0,
+   "hash": "<drawn>",
+   "kind": "image",
+   "name": "mark-0721855bc3.png",
+   "uri": "fs:media/<drawn>.png"
+  }
+ ],
+ "audio": false,
+ "duration": 3,
+ "fps": 30,
+ "grid": null,
+ "height": 720,
+ "mended": [],
+ "moments": [
+  {
+   "dur": 3,
+   "kind": "scene",
+   "label": "kit-outro",
+   "lands": 0,
+   "scene": "kit-outro",
+   "t": 0
+  },
+  {
+   "kind": "outro",
+   "label": "example.com your film in motion",
+   "lands": 1.6,
+   "scene": "kit-outro",
+   "t": 1.2
+  },
+  {
+   "kind": "pop",
+   "label": null,
+   "lands": 1.6,
+   "scene": "kit-outro",
+   "t": 1.2
+  },
+  {
+   "kind": "rise",
+   "label": "example.com",
+   "lands": 1.95,
+   "scene": "kit-outro",
+   "t": 1.45
+  },
+  {
+   "kind": "rise",
+   "label": "your film in motion",
+   "lands": 2.1,
+   "scene": "kit-outro",
+   "t": 1.6
+  }
+ ],
+ "scenes": [
+  {
+   "at": 0,
+   "dur": 3,
+   "name": "kit-outro",
+   "words": [
+    "Exported",
+    "example.com",
+    "your film in motion"
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "bottom": 332,
+   "card": [
+    440,
+    280,
+    626,
+    360
+   ],
+   "cards": [
+    "440,280,626,360"
+   ],
+   "grown": 1.04,
+   "inCard": true,
+   "left": 455,
+   "pivot": [
+    640,
+    360
+   ],
+   "right": 572,
+   "scene": "kit-outro",
+   "size": 28,
+   "text": "Exported",
+   "top": 300
+  },
+  {
+   "bottom": 532,
+   "grown": 1.04,
+   "left": 488,
+   "pivot": [
+    640,
+    360
+   ],
+   "right": 786,
+   "scene": "kit-outro",
+   "size": 48,
+   "text": "example.com",
+   "top": 476
+  },
+  {
+   "bottom": 589,
+   "grown": 1.04,
+   "left": 537,
+   "pivot": [
+    640,
+    360
+   ],
+   "right": 733,
+   "scene": "kit-outro",
+   "size": 24,
+   "text": "your film in motion",
+   "top": 561
+  }
+ ],
+ "width": 1280
+}

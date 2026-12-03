@@ -1,0 +1,198 @@
+{
+ "assets": [
+  {
+   "kind": "font",
+   "name": "rubik-all-normal.woff2"
+  }
+ ],
+ "audio": false,
+ "duration": 3,
+ "fps": 30,
+ "grid": null,
+ "height": 720,
+ "mended": [],
+ "moments": [
+  {
+   "dur": 3,
+   "kind": "scene",
+   "label": "languages",
+   "lands": 0,
+   "scene": "languages",
+   "t": 0
+  },
+  {
+   "kind": "pill",
+   "label": "Создать отчёт ОКК",
+   "lands": 0.38,
+   "scene": "languages",
+   "t": 0.1
+  },
+  {
+   "keys": 45,
+   "kind": "type",
+   "label": "Привет, как дела? Отчёт за 2024 год готов, проверьте.",
+   "lands": 1.15,
+   "scene": "languages",
+   "t": 0.15
+  },
+  {
+   "kind": "rise",
+   "label": "OKKwork быстро: 98%, за 2 дня.",
+   "lands": 1.4,
+   "scene": "languages",
+   "t": 0.2
+  },
+  {
+   "kind": "rise",
+   "label": "مرحبا بالعالم",
+   "lands": 0.8,
+   "scene": "languages",
+   "t": 0.3
+  }
+ ],
+ "scenes": [
+  {
+   "at": 0,
+   "dur": 3,
+   "name": "languages",
+   "words": [
+    "Таблицы. 98%",
+    "OKKwork ",
+    "быстро: 98%, за 2 дня.",
+    "Привет, как дела? Отчёт за 2024 год готов, проверьте.",
+    "Größe, Straße, Übung · Ça coûte déjà · ¿Qué año?",
+    " سريع 2024.",
+    "OKKwork",
+    "تطبيق ",
+    "مرحبا بالعالم",
+    "Создать отчёт ОКК"
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "bottom": 81,
+   "grown": 1.04,
+   "left": 37,
+   "pivot": [
+    640,
+    360
+   ],
+   "right": 487,
+   "scene": "languages",
+   "size": 64,
+   "text": "Таблицы. 98%",
+   "top": 6
+  },
+  {
+   "bottom": 161,
+   "grown": 1.04,
+   "left": 37,
+   "pivot": [
+    640,
+    360
+   ],
+   "right": 277,
+   "scene": "languages",
+   "size": 52,
+   "text": "OKKwork ",
+   "top": 100
+  },
+  {
+   "bottom": 161,
+   "grown": 1.04,
+   "left": 273,
+   "pivot": [
+    640,
+    360
+   ],
+   "right": 842,
+   "scene": "languages",
+   "size": 52,
+   "text": "быстро: 98%, за 2 дня.",
+   "top": 100
+  },
+  {
+   "bottom": 276,
+   "grown": 1.04,
+   "left": 37,
+   "pivot": [
+    640,
+    360
+   ],
+   "right": 765,
+   "scene": "languages",
+   "size": 40,
+   "text": "Привет, как дела? Отчёт за 2024 год гото...",
+   "top": 183
+  },
+  {
+   "bottom": 365,
+   "grown": 1.04,
+   "left": 37,
+   "pivot": [
+    640,
+    360
+   ],
+   "right": 965,
+   "scene": "languages",
+   "size": 40,
+   "text": "Größe, Straße, Übung · Ça coûte déjà · ¿...",
+   "top": 318
+  },
+  {
+   "scene": "languages",
+   "size": 72,
+   "text": " سريع 2024."
+  },
+  {
+   "bottom": 485,
+   "grown": 1.04,
+   "left": 742,
+   "pivot": [
+    640,
+    360
+   ],
+   "right": 1063,
+   "scene": "languages",
+   "size": 72,
+   "text": "OKKwork",
+   "top": 402
+  },
+  {
+   "scene": "languages",
+   "size": 72,
+   "text": "تطبيق "
+  },
+  {
+   "scene": "languages",
+   "size": 72,
+   "text": "مرحبا بالعالم"
+  },
+  {
+   "bottom": 681,
+   "card": [
+    60,
+    600,
+    535,
+    700
+   ],
+   "cards": [
+    "60,600,535,700"
+   ],
+   "grown": 1.04,
+   "inCard": true,
+   "left": 95,
+   "pivot": [
+    640,
+    360
+   ],
+   "right": 462,
+   "scene": "languages",
+   "size": 40,
+   "text": "Создать отчёт ОКК",
+   "top": 635
+  }
+ ],
+ "width": 1280
+}

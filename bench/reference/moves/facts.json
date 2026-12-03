@@ -1,0 +1,285 @@
+{
+ "assets": [
+  {
+   "kind": "font",
+   "name": "manrope-all-normal.woff2"
+  }
+ ],
+ "audio": false,
+ "duration": 5.5,
+ "fps": 30,
+ "grid": null,
+ "height": 960,
+ "mended": [],
+ "moments": [
+  {
+   "dur": 1.2,
+   "kind": "scene",
+   "label": null,
+   "lands": 0,
+   "scene": "",
+   "t": 0
+  },
+  {
+   "kind": "hit",
+   "label": "ECHO",
+   "lands": 0.4,
+   "scene": "",
+   "strength": 1,
+   "t": 0.4
+  },
+  {
+   "kind": "whip",
+   "label": "WHIP",
+   "lands": 0.52,
+   "scene": "",
+   "t": 0.4
+  },
+  {
+   "kind": "hit",
+   "label": "ECHO",
+   "lands": 0.8,
+   "scene": "",
+   "strength": 0.6,
+   "t": 0.8
+  },
+  {
+   "kind": "bar",
+   "label": null,
+   "lands": 1.19,
+   "scene": "",
+   "t": 1
+  },
+  {
+   "dur": 1,
+   "kind": "scene",
+   "label": null,
+   "lands": 1.2,
+   "scene": "",
+   "t": 1.2
+  },
+  {
+   "kind": "glitch",
+   "label": "GLITCH",
+   "lands": 1.33,
+   "scene": "",
+   "strength": 1,
+   "t": 1.2
+  },
+  {
+   "kind": "dive",
+   "label": "GLITCH",
+   "lands": 2.18,
+   "scene": "",
+   "t": 1.7
+  },
+  {
+   "dur": 1.8,
+   "kind": "scene",
+   "label": null,
+   "lands": 2.2,
+   "scene": "",
+   "t": 2.2
+  },
+  {
+   "kind": "collapse",
+   "label": null,
+   "lands": 2.44,
+   "scene": "",
+   "t": 2.2
+  },
+  {
+   "kind": "open",
+   "label": null,
+   "lands": 2.9,
+   "scene": "",
+   "t": 2.5
+  },
+  {
+   "kind": "sweep",
+   "label": "CUT",
+   "lands": 3.4,
+   "scene": "",
+   "t": 2.7
+  },
+  {
+   "kind": "brackets",
+   "label": null,
+   "lands": 3.08,
+   "scene": "",
+   "t": 2.9
+  },
+  {
+   "kind": "cut",
+   "label": "CUT",
+   "lands": 3.75,
+   "scene": "",
+   "t": 3.2
+  },
+  {
+   "kind": "line",
+   "label": null,
+   "lands": 3.2,
+   "scene": "",
+   "t": 3.2
+  },
+  {
+   "dur": 1.5,
+   "kind": "scene",
+   "label": null,
+   "lands": 4,
+   "scene": "",
+   "t": 4
+  },
+  {
+   "kind": "shatter",
+   "label": "TILT",
+   "lands": 5.48,
+   "scene": "",
+   "t": 4.9
+  }
+ ],
+ "scenes": [
+  {
+   "at": 0,
+   "dur": 1.2,
+   "name": "overlay-01",
+   "words": [
+    "ECHO",
+    "ECHO",
+    "ECHO",
+    "ECHO",
+    "ECHO",
+    "ECHO",
+    "ECHO",
+    "WHIP"
+   ]
+  },
+  {
+   "at": 1.2,
+   "dur": 1,
+   "name": "overlay-02",
+   "words": [
+    "GLITCH",
+    "GLITCH"
+   ]
+  },
+  {
+   "at": 2.2,
+   "dur": 1.8,
+   "name": "overlay-03",
+   "words": [
+    "UNDER",
+    "CUT"
+   ]
+  },
+  {
+   "at": 4,
+   "dur": 1.5,
+   "name": "overlay-04",
+   "words": [
+    "TILT"
+   ]
+  }
+ ],
+ "texts": [
+  {
+   "bottom": 152,
+   "left": 137,
+   "right": 403,
+   "scene": "overlay-01",
+   "size": 100,
+   "text": "ECHO",
+   "top": 40
+  },
+  {
+   "bottom": 272,
+   "left": 137,
+   "right": 403,
+   "scene": "overlay-01",
+   "size": 100,
+   "text": "ECHO",
+   "top": 160
+  },
+  {
+   "bottom": 392,
+   "left": 137,
+   "right": 403,
+   "scene": "overlay-01",
+   "size": 100,
+   "text": "ECHO",
+   "top": 280
+  },
+  {
+   "bottom": 632,
+   "left": 137,
+   "right": 403,
+   "scene": "overlay-01",
+   "size": 100,
+   "text": "ECHO",
+   "top": 520
+  },
+  {
+   "bottom": 752,
+   "left": 137,
+   "right": 403,
+   "scene": "overlay-01",
+   "size": 100,
+   "text": "ECHO",
+   "top": 640
+  },
+  {
+   "bottom": 872,
+   "left": 137,
+   "right": 403,
+   "scene": "overlay-01",
+   "size": 100,
+   "text": "ECHO",
+   "top": 760
+  },
+  {
+   "bottom": 512,
+   "left": 137,
+   "right": 403,
+   "scene": "overlay-01",
+   "size": 100,
+   "text": "ECHO",
+   "top": 400
+  },
+  {
+   "bottom": 273,
+   "left": 132,
+   "right": 408,
+   "scene": "overlay-01",
+   "size": 110,
+   "text": "WHIP",
+   "top": 150
+  },
+  {
+   "scene": "overlay-02",
+   "size": 110,
+   "text": "GLITCH"
+  },
+  {
+   "scene": "overlay-02",
+   "size": 110,
+   "text": "GLITCH"
+  },
+  {
+   "scene": "overlay-03",
+   "size": 130,
+   "text": "UNDER"
+  },
+  {
+   "scene": "overlay-03",
+   "size": 190,
+   "text": "CUT"
+  },
+  {
+   "scene": "overlay-04",
+   "size": 150,
+   "text": "TILT"
+  }
+ ],
+ "width": 540
+}

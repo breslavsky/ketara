@@ -1,0 +1,45 @@
+{
+  "note": "Ours: the engine (engine/, with a SOURCE.json of its own for the open libraries it loads and what was ported), the kit, the runner and the bench. The fonts of bench/project are open families, each with its licence beside it; the sound there is a tone made with ffmpeg.",
+  "sources": [
+    {
+      "name": "Manrope",
+      "url": "https://github.com/google/fonts/tree/main/ofl/manrope",
+      "path": "bench/project/assets/fonts/manrope",
+      "license": "OFL-1.1",
+      "taken": "copied",
+      "date": "2026-12-03",
+      "note": "The family's whole file from Google Fonts, every script it has in one, with the widths of its characters measured beside it.",
+      "version": "2025-09-04"
+    },
+    {
+      "name": "Rubik",
+      "url": "https://github.com/google/fonts/tree/main/ofl/rubik",
+      "path": "bench/project/assets/fonts/rubik",
+      "license": "OFL-1.1",
+      "taken": "copied",
+      "date": "2026-12-03",
+      "version": "2025-09-10",
+      "note": "The family's whole file from Google Fonts, every script it has in one, with the widths of its characters measured beside it."
+    },
+    {
+      "name": "Anton",
+      "url": "https://github.com/google/fonts/tree/main/ofl/anton",
+      "path": "bench/project/assets/fonts/anton",
+      "license": "OFL-1.1",
+      "taken": "copied",
+      "date": "2026-12-03",
+      "version": "2025-09-16",
+      "note": "The family's whole file from Google Fonts, every script it has in one, with the widths of its characters measured beside it."
+    },
+    {
+      "name": "Cairo",
+      "url": "https://github.com/google/fonts/tree/main/ofl/cairo",
+      "path": "bench/project/assets/fonts/cairo",
+      "license": "OFL-1.1",
+      "taken": "copied",
+      "date": "2026-12-03",
+      "version": "2025-09-16",
+      "note": "The family's whole file from Google Fonts, every script it has in one, with the widths of its characters measured beside it."
+    }
+  ]
+}
