@@ -38,8 +38,10 @@ A film script without the runner is built directly: `node engine/engine.mjs buil
 The reference in `bench/reference/` is what this engine made of the corpus: every film's document, the facts of
 its build, its frames, the words of every refusal, the facts of its rendered files.
 
+Python 3.12 or newer for the bench (its packages are pinned in `requirements-dev.txt`).
+
 ```bash
-python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
+python3.12 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
 .venv/bin/python -m pytest -q tests                  # about three minutes
 .venv/bin/python -m bench make --out /tmp/ketara-bench && .venv/bin/python -m bench compare bench/reference /tmp/ketara-bench
 ```
