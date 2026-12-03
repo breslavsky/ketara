@@ -163,7 +163,17 @@ function encoder(args, label) {
     ff.on("error", fail);
   });
   closed.catch(() => {});
-  return { write: boundedPipe(ff.stdin, label), async end() { ff.stdin.end(); await closed; }, kill() { ff.stdin.destroy(); if (ff.exitCode === null && ff.signalCode === null) ff.kill("SIGKILL"); } };
+  // When ffmpeg is gone, what it said (or that it could not start) is the error, not that its pipe filled up.
+  const pipe = boundedPipe(ff.stdin, label), why = (error) => Promise.race([closed, new Promise((wake) => setTimeout(wake, 2000))]).then(() => { throw error; });
+  const write = (bytes) => {
+    try {
+      const waiting = pipe(bytes);
+      return waiting && waiting.catch(why);
+    } catch (error) {
+      return why(error);
+    }
+  };
+  return { write, async end() { ff.stdin.end(); await closed; }, kill() { ff.stdin.destroy(); if (ff.exitCode === null && ff.signalCode === null) ff.kill("SIGKILL"); } };
 }
 async function run(command, args) {
   await new Promise((done, fail) => {

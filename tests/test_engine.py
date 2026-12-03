@@ -76,13 +76,13 @@ def test_the_corpus_comes_out_as_the_reference_has_it(tmp_path):
     said = []
     bench.make(OWN, tmp_path / "own", say=said.append)
     result = bench.compare(bench.REFERENCE, tmp_path / "own", say=said.append)
-    theirs = set()
+    # A shader's noise comes from `sin`, which every graphics card rounds its own way: the streaks of `moves` and the
+    # grain of `looks` stand elsewhere on another card than the reference's (a Mac in a virtual machine is one), the
+    # same look. Their documents are held to the last field all the same.
+    theirs = {"moves", "looks"}
     if sys.platform != "darwin":
-        # The reference was made on a Mac. A text with no font file is drawn with the machine's own fonts, and a
-        # shader's noise comes from `sin`, which every graphics card rounds its own way: the streaks of `moves` and
-        # the grain of `looks` stand elsewhere on another card, the same look.
+        # The reference was made on a Mac: a text with no font file is drawn with the machine's own fonts.
         result["films"].pop("text-plain")
-        theirs = {"moves", "looks"}
     assert all(film["ok"] for name, film in result["films"].items() if name not in theirs), [line for line in said if line.startswith("FAIL")]
     refused = {name for name, film in result["films"].items() if "refused" in film}
     assert refused == {name for name in result["films"] if name.startswith("refused-")}
