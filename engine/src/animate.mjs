@@ -92,11 +92,31 @@ function chain(verb, params, where, fits, property, target) {
   return { property, keyframes: all, effectTarget: target };
 }
 
+/** `value: (t) => number`: a motion written as a function of the seconds since it began (a wheel that keeps turning,
+ *  a wave), read every `every` seconds (a thirtieth by default) and kept as keyframes joined straight, so the
+ *  document holds no code and a frame stays a function of t. A long one is read less often, never past the limit. */
+function sampled(verb, params, where, fits, property, target) {
+  for (const key of ["from", "to", "keyframes", "repeat", "easing"]) if (params[key] !== undefined) throw bad(verb, `${where}.${key}`, "does not go with `value: (t) => ...`: the function is the whole motion", null);
+  const at = seconds(verb, params, "at", 0), duration = positiveSeconds(verb, params, "duration"), end = at + duration;
+  if (end > fits.seconds + 1e-6) throw bad(verb, `${where}.duration`, `must fit: the animation would end at ${end}s but ${fits.what} is only ${fits.seconds}s long`, duration);
+  const asked = params.every ?? 1 / 30;
+  if (typeof asked !== "number" || !(asked > 0)) throw bad(verb, `${where}.every`, "must be a positive number of seconds between readings", asked);
+  const count = Math.max(1, Math.min(MAX_KEYFRAMES - 1, Math.ceil(duration / asked - 1e-9))), keyframes = [];
+  for (let i = 0; i <= count; i++) {
+    const t = (duration * i) / count, value = params.value(t);
+    if (typeof value !== "number" || !Number.isFinite(value)) throw bad(verb, `${where}.value`, `must give a finite number at every moment; at ${t.toFixed(3)}s it gave`, value);
+    checkKind(verb, `${where}.value`, property, value);
+    keyframes.push({ at: at + t, value: Math.round(value * 1e4) / 1e4, easing: { kind: "linear" } });
+  }
+  return { property, keyframes, effectTarget: target };
+}
+
 /** One animation parsed and checked. `fits`: `{ seconds, what }`, the span it must end within. */
 export function parseAnimation(verb, params, where, fits) {
   const property = requireString(verb, params, "property");
   if (!ANIMATABLE.includes(property)) throw bad(verb, "property", `must be animatable: ${ANIMATABLE.join(", ")}. A track on anything else is dropped by normalization and the clip simply never moves`, property);
   const target = effectTarget(verb, params, where, property);
+  if (typeof params.value === "function") return sampled(verb, params, where, fits, property, target);
   if (params.keyframes !== undefined) {
     if (params.from !== undefined || params.to !== undefined) throw bad(verb, `${where}.keyframes`, "and from/to are two ways to say one thing — use one of them", null);
     return chain(verb, params, where, fits, property, target);

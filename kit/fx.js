@@ -269,6 +269,19 @@ export function fx({ frame, rect }, base = {}) {
   /** A frame full of the accent that collapses into a thin line across the middle and goes out: what a dive or
    *  a bar ended on becomes the line the next thing opens from. Put it over the scene. o: at, dur, color, width
    *  (the line's share of the frame, 0.6), y (the line's centre, px), hold (how long the line stays, 0.3). */
+  /** An iris: the next scene is seen through a disc that grows from a point until it is the whole frame, the scene
+   *  itself standing still behind it. Wraps the scene that comes in, which is composed from the moment the iris opens,
+   *  over the scene before it: p.compose(x.iris([k.scene(...)], { x, y }), { at, dur }). o: x, y (where it opens; the
+   *  middle), dur (0.45), at (0: when the scene's own life begins). */
+  const iris = (children, o = {}) => {
+    const d = o.dur ?? 0.45, cx = o.x ?? W / 2, cy = o.y ?? H / 2, reach = Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy)) * 1.03;
+    const t = (property, from, to) => ({ property, from, to, at: o.at ?? 0, duration: d, easing: [0.7, 0, 0.2, 1] });
+    // the disc is a round box that cuts what is in it; what is in it moves against the box's corner, so it stays put
+    return cue(frame({ x: cx - 1, y: cy - 1, width: 2, height: 2, layout: "none", clip: true, radius: reach,
+      animate: [t("positionX", cx - 1, cx - reach), t("positionY", cy - 1, cy - reach), t("width", 2, 2 * reach), t("height", 2, 2 * reach)] },
+      [frame({ x: 1 - cx, y: 1 - cy, width: W, height: H, layout: "none", animate: [t("positionX", 1 - cx, reach - cx), t("positionY", 1 - cy, reach - cy)] }, children)]), "iris", o.at ?? 0, (o.at ?? 0) + d);
+  };
+
   const toLine = (o = {}) => { const d = o.dur ?? 0.24, hold = o.hold ?? 0.3, dy = (o.y ?? H / 2) - H / 2;
     return cue(full({ origin: "center", background: o.color || B.accent, ...when(o), duration: r3(d + hold + 0.17),
       animate: [{ property: "scaleY", keyframes: [{ at: 0, value: 1, easing: "house" }, { at: d, value: 6 / H }] }, { property: "scaleX", keyframes: [{ at: 0, value: 1, easing: "house" }, { at: d, value: o.width ?? 0.6 }] },
@@ -324,5 +337,5 @@ export function fx({ frame, rect }, base = {}) {
   /** A dark ground with drifting dust, for chrome type. */
   const dust = (o = {}) => rect({ x: 0, y: 0, width: W, height: H, fill: "#07060f", ...when(o), effects: [{ kind: "shader", params: { glsl: DUST(B.accent) } }] });
 
-  return { whip, bar, chrome, cut, line, glitch, dive, streaks, shatter, brackets, toLine, open, echo, tilt, dust, dance, steps, stepped, BLUR };
+  return { whip, bar, iris, chrome, cut, line, glitch, dive, streaks, shatter, brackets, toLine, open, echo, tilt, dust, dance, steps, stepped, BLUR };
 }

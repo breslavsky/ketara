@@ -17,6 +17,19 @@
    ],
    "duration": 2
   },
+  "counts": {
+   "ok": true,
+   "times": [
+    0.1,
+    0.5,
+    1.0,
+    1.6,
+    2.2,
+    2.6,
+    2.95
+   ],
+   "duration": 3
+  },
   "effects": {
    "ok": true,
    "times": [

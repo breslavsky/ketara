@@ -134,8 +134,21 @@ export function textParams(verb, raw, assets = []) {
     fontWeight: positive(verb, raw, "fontWeight", 400), italic: raw.italic === true, letterSpacing: number(verb, raw, "letterSpacing", 0),
     lineHeight: positive(verb, raw, "lineHeight", 1.2), align: oneOf(verb, raw, "align", ["left", "center", "right"], "left"),
     color: optionalString(verb, raw, "color") ?? DEFAULT_INK, strokeColor: optionalString(verb, raw, "strokeColor"), strokeWidth,
-    typography: typographyOf(verb, raw.typography, assets),
+    typography: typographyOf(verb, raw.typography, assets), count: countOf(verb, raw.count),
   };
+}
+
+/** `count`: the text shows a number, written as it is said here: `{ value?, decimals?, thousands?, prefix?, suffix? }`.
+ *  The number is animated as `number`; the text given is what the node is named and measured by. */
+function countOf(verb, raw) {
+  if (raw === undefined || raw === null) return undefined;
+  if (typeof raw !== "object" || Array.isArray(raw)) throw bad(verb, "count", "must be an object { value?, decimals?, thousands?, prefix?, suffix? }", raw);
+  for (const key of Object.keys(raw)) if (!["value", "decimals", "thousands", "prefix", "suffix"].includes(key)) throw bad(verb, `count.${key}`, "is not a count field — it takes value, decimals, thousands, prefix, suffix", null);
+  const decimals = raw.decimals ?? 0;
+  if (!Number.isInteger(decimals) || decimals < 0 || decimals > 6) throw bad(verb, "count.decimals", "must be a whole number from 0 to 6", raw.decimals);
+  for (const key of ["thousands", "prefix", "suffix"]) if (raw[key] !== undefined && typeof raw[key] !== "string") throw bad(verb, `count.${key}`, "must be a string", raw[key]);
+  if (raw.value !== undefined && (typeof raw.value !== "number" || !Number.isFinite(raw.value))) throw bad(verb, "count.value", "must be a finite number", raw.value);
+  return { value: raw.value ?? null, decimals, thousands: raw.thousands ?? "", prefix: raw.prefix ?? "", suffix: raw.suffix ?? "" };
 }
 
 /** A text with no box is centred in the scene, 80% of its width, and as tall as the scene below its top. */
@@ -147,6 +160,7 @@ export function textClip(scene, p) {
     fontFamily: p.fontFamily, fontSize: p.fontSize, fontWeight: p.fontWeight, italic: p.italic, letterSpacing: p.letterSpacing, lineHeight: p.lineHeight,
     align: p.align, fill: { type: "solid", color: p.color }, stroke: { color: p.strokeColor ?? p.color, width: p.strokeWidth }, motion: null };
   if (p.typography !== undefined) clip.typography = p.typography;
+  if (p.count !== undefined) clip.count = p.count;
   return clip;
 }
 

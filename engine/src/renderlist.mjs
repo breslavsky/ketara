@@ -1,7 +1,7 @@
 // What a frame is made of: the clips alive at a moment as items to paint, each with its matrix, its size, its
 // opacity, its fill, its mask and its effects at that moment, groups holding their children. Pictures and videos
 // are named as slots (`asset`, `time`) for the caller to fill with pixels. Nothing here draws.
-import { bakeLayout, clipSegments, evalClip, evalEffects, layoutAnimated, staggerOf, staggerSegments } from "./evaluate.mjs";
+import { bakeLayout, clipSegments, countText, evalClip, evalEffects, layoutAnimated, staggerOf, staggerSegments } from "./evaluate.mjs";
 
 const DEG = Math.PI / 180, IDENTITY = { a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 };
 const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
@@ -96,11 +96,12 @@ function buildItemAt(clip, time, ctx, frameTime, extra) {
   switch (clip.kind) {
     case "rect": return { ...base, kind: "rect", fill: fillAt(clip.fill, ev, local, ctx), stroke: strokeOf(clip.stroke, ev.strokeWidth), radii: radiiOf(ev) };
     case "path": return { ...base, kind: "path", d: clip.d, morphTo: clip.morphTo, morphProgress: clamp01(ev.morphProgress), fill: clip.fill ? fillAt(clip.fill, ev, local, ctx) : null,
-      stroke: strokeOf(clip.stroke, ev.strokeWidth), cap: clip.cap, dash: clip.dash };
+      stroke: strokeOf(clip.stroke, ev.strokeWidth), cap: clip.cap, dash: clip.dash, draw: clamp01(ev.drawProgress) };
     case "text": {
-      const item = { ...base, kind: "text", text: clip.text, fontFamily: clip.fontFamily, fontSize: clip.fontSize, fontWeight: clip.fontWeight, italic: clip.italic, letterSpacing: clip.letterSpacing,
+      const item = { ...base, kind: "text", text: clip.count && ev.number !== null ? countText(clip.count, ev.number) : clip.text, fontFamily: clip.fontFamily, fontSize: clip.fontSize, fontWeight: clip.fontWeight, italic: clip.italic, letterSpacing: clip.letterSpacing,
         lineHeight: clip.lineHeight, align: clip.align, fill: fillAt(clip.fill, ev, local, ctx), stroke: strokeOf(clip.stroke, ev.strokeWidth), textProgress: clamp01(ev.textProgress),
         textMode: ev.textMode, motion: clip.motion };
+      if (clip.count) item.counts = clip.text;        // a counting text is one text to whoever reads it, named by what it lands on
       if (ev.typography !== undefined) item.typography = ev.typography;
       return item;
     }

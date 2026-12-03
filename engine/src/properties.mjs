@@ -25,10 +25,12 @@ const ROWS = [
   ["gap", "Gap", "scalar", "auto-layout"], ["rowGap", "Row gap", "scalar", "auto-layout"], ["paddingTop", "Padding top", "scalar", "auto-layout"],
   ["paddingRight", "Padding right", "scalar", "auto-layout"], ["paddingBottom", "Padding bottom", "scalar", "auto-layout"],
   ["paddingLeft", "Padding left", "scalar", "auto-layout"], ["revealProgress", "Frame reveal", "scalar", "frame"],
+  // a path's stroke drawn from its start to this share of its length; the number a counting text shows
+  ["drawProgress", "Draw progress", "scalar", "path"], ["number", "Number", "scalar", "counting-text"],
 ];
 export const PROPERTIES = Object.fromEntries(ROWS.map(([name, label, kinds, hint]) => [name, { label, kinds: kinds.split(" "), hint }]));
 export const ANIMATABLE = ROWS.map(([name]) => name);
 // What only a shape, a text or a file has: a group (a frame is one) cannot be animated in these.
 const NOT_A_GROUPS = new Set(["color", "volume", "strokeWidth", "radius", "radiusTL", "radiusTR", "radiusBR", "radiusBL", "gradientStopOffset", "gradientStopColor",
-  "gradientStopOpacity", "textProgress", "fontWeight", "fontWidth", "bendAmplitude", "bendPhase", "bendWavelength", "bendStretch", "textDrawProgress", "morphProgress"]);
+  "gradientStopOpacity", "textProgress", "fontWeight", "fontWidth", "bendAmplitude", "bendPhase", "bendWavelength", "bendStretch", "textDrawProgress", "morphProgress", "drawProgress", "number"]);
 export const onGroup = (property) => !NOT_A_GROUPS.has(property);

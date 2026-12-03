@@ -3,7 +3,7 @@
 // a motion blur are painted on a layer of their own first and put back as one picture. Effects that are CSS
 // filters (blur, brightness, a shadow...) are the canvas's own `filter`. A layer covers only what can be seen of
 // its item, worked out from the item's bounds, so a small thing in a large frame costs a small layer.
-import { morphAny } from "./morph.mjs";
+import { morphAny, pathLength } from "./morph.mjs";
 import { PathDataError, parsePath } from "./outline.mjs";
 import { drawPlain } from "./plaintext.mjs";
 import { LOOK_KINDS, SHADER_KINDS } from "./shader.mjs";
@@ -339,15 +339,20 @@ export function paint(list, target, canvas, texts, look = null) {
       }
       ctx.beginPath();
       trace(ctx, commands);
-      if (item.fill) {
+      // A line that draws itself: its stroke from its start to a share of its length, its fill once it is whole.
+      const drawn = item.draw ?? 1;
+      if (item.fill && drawn >= 1) {
         setFill(ctx, item.fill, item.width, item.height);
         ctx.fill();
       }
-      if (item.stroke && item.stroke.width > 0) {
+      if (item.stroke && item.stroke.width > 0 && drawn > 0) {
         ctx.lineWidth = item.stroke.width;
         ctx.strokeStyle = item.stroke.color;
         ctx.lineCap = item.cap;
-        ctx.setLineDash(item.dash.length > 0 ? [...item.dash] : []);
+        if (drawn < 1) {
+          const length = pathLength(commands);
+          ctx.setLineDash([length * drawn, length + item.stroke.width * 2]);
+        } else ctx.setLineDash(item.dash.length > 0 ? [...item.dash] : []);
         ctx.stroke();
         ctx.setLineDash([]);
       }

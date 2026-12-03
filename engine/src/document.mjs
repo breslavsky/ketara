@@ -122,11 +122,14 @@ function clip(value, durations) {
       italic: bool(r.italic, false), letterSpacing: num(r.letterSpacing, 0), lineHeight: num(r.lineHeight, 1.2), align: ["left", "center", "right"].includes(r.align) ? r.align : "left",
       fill: fill(r.fill, "#d9d9d9"), stroke: stroke(r.stroke), motion: textMotion(r.motion) };
     if (r.typography !== undefined) out.typography = typography(r.typography);
+    if (isRecord(r.count)) out.count = { value: typeof r.count.value === "number" ? r.count.value : null, decimals: Math.min(Math.max(Math.round(num(r.count.decimals, 0)), 0), 6),
+      thousands: str(r.count.thousands, ""), prefix: str(r.count.prefix, ""), suffix: str(r.count.suffix, "") };
     return out;
   }
   if (kind === "path") return { ...clipBase(r, "Path"), kind, d: str(r.d, ""), morphTo: typeof r.morphTo === "string" && r.morphTo.trim() !== "" ? r.morphTo : null,
     fill: r.fill === null || r.fill === undefined ? null : fill(r.fill, "#d9d9d9"), stroke: stroke(r.stroke), cap: r.cap === "round" ? "round" : "butt",
-    dash: Array.isArray(r.dash) ? r.dash.filter((n) => typeof n === "number" && n >= 0) : [] };
+    dash: Array.isArray(r.dash) ? r.dash.filter((n) => typeof n === "number" && n >= 0) : [],
+    ...(typeof r.draw === "number" ? { draw: Math.min(Math.max(r.draw, 0), 1) } : {}) };
   if (kind === "media") {
     const base = clipBase(r, "Media"), out = { ...base, kind, ...playing(r, base, durations), cornerRadius: corners(r.cornerRadius) };
     if (r.layoutFit !== undefined) out.layoutFit = r.layoutFit;

@@ -87,8 +87,16 @@ export function pathParams(verb, where, node) {
     if (!Array.isArray(node.dash) || node.dash.some((n) => typeof n !== "number" || n < 0)) throw bad(verb, `${where}.dash`, "must be an array of non-negative numbers, in the path's own units", node.dash);
     dash = node.dash;
   }
-  return { d, morphTo, x: number(verb, node, "x", 0), y: number(verb, node, "y", 0), width, height, fill, strokeColor, strokeWidth, cap, dash };
+  // `draw`: the share of the stroke's length that is drawn, from its start; animated as `drawProgress`
+  let draw;
+  if (!missing(node, "draw")) {
+    draw = number(verb, node, "draw", 1);
+    if (draw < 0 || draw > 1) throw bad(verb, `${where}.draw`, "must be from 0 to 1 — the share of the stroke that is drawn", node.draw);
+    if (strokeWidth === 0) throw bad(verb, `${where}.draw`, "needs a stroke: it is the line that draws itself", null);
+  }
+  return { d, morphTo, x: number(verb, node, "x", 0), y: number(verb, node, "y", 0), width, height, fill, strokeColor, strokeWidth, cap, dash, draw };
 }
 
 export const pathClip = (spec, at, duration) => ({ ...base("Path", { width: spec.width, height: spec.height }, topLeft(spec.x, spec.y), at, duration), kind: "path",
-  d: spec.d, morphTo: spec.morphTo, fill: spec.fill, stroke: { color: spec.strokeColor, width: spec.strokeWidth }, cap: spec.cap, dash: spec.dash });
+  d: spec.d, morphTo: spec.morphTo, fill: spec.fill, stroke: { color: spec.strokeColor, width: spec.strokeWidth }, cap: spec.cap, dash: spec.dash,
+  ...(spec.draw === undefined ? {} : { draw: spec.draw }) });

@@ -64,7 +64,7 @@ export async function probeTexts(frame, pixels, width, height) {
     const mean = ink.reduce((sum, i) => sum + luminance(pixels, i * 4), 0) / ink.length;
     ground.sort((a, b) => a - b);
     const around = ground.length ? ground[ground.length >> 1] : mean;
-    probes.push({ id: found.item.clipId, text: found.item.text, bounds: [x0, y0, x1, y1], ink: ink.length, mask: ink, size: found.item.fontSize,
+    probes.push({ id: found.item.clipId, text: found.item.counts ?? found.item.text, bounds: [x0, y0, x1, y1], ink: ink.length, mask: ink, size: found.item.fontSize,
       contrast: (Math.max(mean, around) + 0.05) / (Math.min(mean, around) + 0.05) });
   }
   return probes;

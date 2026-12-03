@@ -31,6 +31,8 @@ export function tracksOf(verb, node, where, duration, effects) {
     if (node.kind === "frame" && (!onGroup(spec.property) || hint === "mask" || hint === "box-mask")) throw bad(verb, `${at}.property`, "is not a frame animation; use size tracks for resize or reveal for clipping", spec.property);
     if (node.kind === "frame" && hint === "auto-layout" && node.layout === "none") throw bad(verb, `${at}.property`, "requires a frame layout", spec.property);
     if (hint === "frame" && !(node.kind === "frame" && node.reveal != null)) throw bad(verb, `${at}.property`, "needs a frame reveal", spec.property);
+    if (hint === "path" && node.kind !== "path") throw bad(verb, `${at}.property`, "only applies to a path: its stroke is drawn from its start to this share of its length", spec.property);
+    if (hint === "counting-text" && !(node.kind === "text" && node.count != null)) throw bad(verb, `${at}.property`, "needs a text with `count` — text(\"4,003\", { count: { thousands: \",\" }, animate: [{ property: \"number\", from: 0, to: 4003, duration: 1.4 }] })", spec.property);
     return spec;
   });
   const targets = specs.map((spec, i) => effectOf(verb, spec, effects, `${where}.animate[${i}]`));

@@ -65,7 +65,7 @@ def test_mistakes_are_refused_by_name_and_what_is_right_is_built(own_cases):
 @pytest.mark.skipif(not NODE, reason="node, ffprobe or the engine's libraries are not installed")
 def test_every_case_comes_out_as_the_reference_has_it(own_cases):
     reference = bench.read_json(bench.REFERENCE / "cases.json")
-    assert set(reference) == set(own_cases) and sum("error" in said for said in reference.values()) == 114
+    assert set(reference) == set(own_cases) and sum("error" in said for said in reference.values()) == 122
     assert bench.compare_cases(reference, own_cases) == []
 
 

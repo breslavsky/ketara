@@ -7,6 +7,14 @@
 const STEP = 0.5, MIN_POINTS = 48, MAX_POINTS = 600;
 
 /** A path's contours as points, curves cut into steps of about half a pixel. */
+/** How long a path is, along all of its contours. */
+export const pathLength = (commands) => contours(commands).reduce((sum, c) => {
+  const pts = c.points;
+  let length = 0;
+  for (let i = 1; i < pts.length; i++) length += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+  return sum + length;
+}, 0);
+
 function contours(commands) {
   const out = [];
   let points = [], current = [0, 0], start = [0, 0];

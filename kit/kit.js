@@ -293,6 +293,36 @@ export function kit({ frame, text, rect, path, media, row, icon, adjustment }, b
   const underline = (o) => cue(frame({ x: o.x, y: o.y, width: o.w, height: o.h || 10, layout: "none", radius: (o.h || 10) / 2, background: o.color || B.accent, at: o.at ?? 0,
     reveal: { from: "left", duration: o.dur || 0.3, easing: "house" } }, []), "draw", null, 0, o.dur || 0.3);
 
+  /** A number that counts up to its value: "4,003" from 0, every digit as wide as the next so the line stands still.
+   *  value: the number it lands on. o: x, y, role or size, at (when it appears and starts), dur (1.2), from (0),
+   *  decimals (0 for a whole number, 1 otherwise), thousands (","), prefix, suffix (" km"), color, weight, align, w. */
+  const count = (value, o) => {
+    o = styled(o);
+    if (typeof value !== "number" || !Number.isFinite(value)) throw new Error(`kit: k.count takes the number it lands on: k.count(4003, { x, y, role: "big" }); got ${JSON.stringify(value)}`);
+    if (!o.size) throw new Error("kit: k.count has no size: give it size, or a role (big, title, lead...)");
+    const decimals = o.decimals ?? (Number.isInteger(value) ? 0 : 1), thousands = o.thousands ?? ",", prefix = o.prefix ?? "", suffix = o.suffix ?? "";
+    const [whole, part] = Math.abs(value).toFixed(decimals).split(".");
+    const written = `${prefix}${value < 0 ? "-" : ""}${thousands ? whole.replace(/\B(?=(\d{3})+(?!\d))/g, thousands) : whole}${part ? `.${part}` : ""}${suffix}`;
+    const weight = o.weight || B.weight, dur = o.dur ?? 1.2, look = face(weight);
+    const node = text(written, { x: o.x ?? 0, y: o.y ?? 0, width: o.w ?? width(written, o.size, weight, o.track ?? TRACK) + o.size, height: o.size * 1.3, fontSize: o.size, lineHeight: 1.12,
+      letterSpacing: o.size * (o.track ?? TRACK), color: o.color || B.ink, align: o.align || "left", typography: { ...look.typography, features: { tnum: 1 } },
+      count: { value: o.from ?? 0, decimals, thousands, prefix, suffix }, ...(o.at != null ? { at: o.at } : {}),
+      animate: [{ property: "number", from: o.from ?? 0, to: value, at: 0, duration: dur, easing: [0.12, 0.9, 0.2, 1] }] });
+    return cue(node, "count", written, 0, dur);
+  };
+
+  /** A line that draws itself: a route, a chart's curve, an underline of any shape. d: the line as SVG path data
+   *  (M L H V C Q Z) in the pixels of its box. o: x, y, w, h (the box), color (the accent), width (the stroke's, 8),
+   *  at (when it starts), dur (1.2), cap ("round"), fill (a colour the shape takes once the line is whole). */
+  const draw = (d, o = {}) => {
+    if (typeof d !== "string" || !d.trim()) throw new Error('kit: k.draw takes the line as path data: k.draw("M0 200 C120 40 200 220 320 120", { x, y, w, h })');
+    if (!(o.w > 0 && o.h > 0)) throw new Error("kit: k.draw needs the box the line is drawn in: { x, y, w, h }");
+    const dur = o.dur ?? 1.2;
+    return cue(path({ x: o.x ?? 0, y: o.y ?? 0, width: o.w, height: o.h, d, stroke: { width: o.width ?? 8, color: o.color || B.accent, cap: o.cap || "round" }, draw: 0,
+      ...(o.fill ? { fill: o.fill } : {}), ...(o.at != null ? { at: o.at } : {}),
+      animate: [{ property: "drawProgress", from: 0, to: 1, at: 0, duration: dur, easing: [0.45, 0, 0.25, 1] }] }), "draw", null, 0, dur);
+  };
+
   /** A box that pops in at `at` (grows with a small overshoot): a card, a bubble, a badge. children are placed inside it. */
   const pop = (children, o) => { const node = frame({ x: o.x, y: o.y, width: o.w, height: o.h, layout: "none", origin: "center", radius: o.radius ?? 28, clip: o.clip ?? false, ...(o.name ? { name: o.name } : {}),
     ...(o.bg ? { background: o.bg } : {}), ...(o.shadow ? { shadow: { x: 0, y: 24, blur: 48, color: o.shadow } } : {}), at: o.at ?? 0,
@@ -961,7 +991,7 @@ export function kit({ frame, text, rect, path, media, row, icon, adjustment }, b
   const scene = (children, o) => (children = withoutGone(children), endCarets(children, o.dur), frame({ width: o.w, height: o.h, layout: "none", origin: "center", background: o.bg || "#ffffff",
     animate: [{ property: "scale", from: 1, to: o.push ?? 1.04, at: 0, duration: o.dur, easing: "ease-in-out" }] }, children));
 
-  return { T, rise, type, underline, pop, slide, wipe, pill, status, card, item, slider, check, picture, cursor, morph, turn, shapes, icons, points, outro, grade, scene, width, fit, size };
+  return { T, rise, type, count, draw, underline, pop, slide, wipe, pill, status, card, item, slider, check, picture, cursor, morph, turn, shapes, icons, points, outro, grade, scene, width, fit, size };
 }
 
 /** A CSS colour of `hex` at `alpha`: the kit's muted ink. */

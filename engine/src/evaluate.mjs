@@ -140,7 +140,14 @@ const BEND = { bendAmplitude: "amplitude", bendPhase: "phase", bendWavelength: "
 const PADDING = { paddingTop: 0, paddingRight: 1, paddingBottom: 2, paddingLeft: 3 };
 const RADII = { radiusTL: "rTL", radiusTR: "rTR", radiusBR: "rBR", radiusBL: "rBL" };
 const SET = { positionX: "x", positionY: "y", scaleX: "scaleX", scaleY: "scaleY", rotation: "rotation", skewX: "skewX", skewY: "skewY", opacity: "opacity", width: "width", height: "height",
-  strokeWidth: "strokeWidth", blur: "blur", textProgress: "textProgress", maskX: "maskX", maskY: "maskY", morphProgress: "morphProgress" };
+  strokeWidth: "strokeWidth", blur: "blur", textProgress: "textProgress", maskX: "maskX", maskY: "maskY", morphProgress: "morphProgress", drawProgress: "drawProgress", number: "number" };
+
+/** A counting text's number as it is written: rounded to its decimals, its thousands parted, between its prefix and suffix. */
+export function countText(count, value) {
+  const [whole, part] = Math.abs(value).toFixed(count.decimals).split(".");
+  const parted = count.thousands ? whole.replace(/\B(?=(\d{3})+(?!\d))/g, count.thousands) : whole;
+  return `${count.prefix}${value < 0 && Number(`${whole}.${part ?? 0}`) !== 0 ? "-" : ""}${parted}${part ? `.${part}` : ""}${count.suffix}`;
+}
 const validStop = (i) => i !== null && i >= 0 && i < 16;
 
 /** `segments`: the clip's preset segments (`clipSegments`, with a parent's `staggerSegments`). */
@@ -148,7 +155,8 @@ export function evalClip(clip, t, segments = []) {
   const tr = clip.transform;
   const ev = { x: tr.x, y: tr.y, scaleX: tr.scaleX, scaleY: tr.scaleY, rotation: tr.rotation, skewX: tr.skewX, skewY: tr.skewY, opacity: clip.opacity, width: clip.size.width, height: clip.size.height,
     strokeWidth: clip.kind === "rect" || clip.kind === "text" || clip.kind === "path" ? clip.stroke.width : 0, blur: 0, rTL: 0, rTR: 0, rBR: 0, rBL: 0, color: null, textProgress: 1,
-    maskX: null, maskY: null, maskWidth: null, maskHeight: null, morphProgress: 0, revealProgress: 1, textMode: null, stopOffsets: null, stopColors: null, stopOpacities: null, layout: null };
+    maskX: null, maskY: null, maskWidth: null, maskHeight: null, morphProgress: 0, revealProgress: 1,
+    drawProgress: clip.kind === "path" ? clip.draw ?? 1 : 1, number: clip.kind === "text" && clip.count ? clip.count.value : null, textMode: null, stopOffsets: null, stopColors: null, stopOpacities: null, layout: null };
   if (clip.kind === "text" && clip.typography !== undefined) {
     const ty = clip.typography;
     ev.typography = ty === null ? null : { ...ty, drawProgress: clamp01(ty.drawProgress ?? 1), ...(ty.axes !== undefined ? { axes: { ...ty.axes } } : {}),
