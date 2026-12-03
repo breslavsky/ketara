@@ -31,7 +31,7 @@ const measured = (name) => {
 // each other, wherever the engine's auto layout put them (runner/film.mjs).
 const POINTER = (globalThis.__pureMotionPointer ??= new Map());
 const mark = (kind, info) => { const id = POINTER.size + 1; POINTER.set(id, info); return `mf-${kind}:${id}`; };
-globalThis.__pureMotionStrict = 3;   // this kit's films are held as laid out, at the wrapper's level 3 (film.mjs)
+globalThis.__pureMotionStrict = true;   // this kit's films are held as laid out (film.mjs `finish`)
 
 /** The layout norms (design/norms.json of the harness; tests/test_design.py keeps these equal): the film's own sizes by the
  *  part a text plays, and an interface's, for text inside a card that stands for an app's screen, at a short side of 1080. */

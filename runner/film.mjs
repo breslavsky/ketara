@@ -119,7 +119,7 @@ function fontWidths() {
  *  push) is measured at its largest, where a text near the edge goes furthest: `grown` is that scale and
  *  `pivot` the point it grows around. The
  *  worker holds these against the layout norms. */
-function textsOf(doc, boxes = [], rooms = new Map(), deep = false, plates = []) {
+function textsOf(doc, boxes = [], rooms = new Map(), plates = []) {
   const fonts = new Map((doc.assets || []).map((a) => [a.id, a.name])), widths = fontWidths(), out = [];
   let zoom = null;   // the scene root's largest scale and the point it grows around
   const grow = (x, y) => (zoom ? [zoom.cx + (x - zoom.cx) * zoom.s, zoom.cy + (y - zoom.cy) * zoom.s] : [x, y]);
@@ -194,8 +194,7 @@ function textsOf(doc, boxes = [], rooms = new Map(), deep = false, plates = []) 
       if (out[side] > 0) boxes.push({ scene, side, by: Math.round(out[side]), what: wordsIn(node) });
     }
     // The engine writes where its auto layout put every child (Yoga's positions), so a laid-out child is placed as much as any.
-    // (a kit of an older level keeps the older reading, which never measured them: its films built before are built still).
-    for (const child of node.children || []) visit(child, left, top, scene, still && (deep || !node.autoLayout), box ? [...cards, box] : cards);
+    for (const child of node.children || []) visit(child, left, top, scene, still, box ? [...cards, box] : cards);
   };
   for (const scene of doc.scenes || []) for (const track of scene.tracks || []) for (const clip of track.clips || []) {
     if (clip.kind === "audio") continue;
@@ -616,7 +615,7 @@ const BOX_OVER = 16;
 // A card (at least ROOM_MIN) whose emptiness at its top or bottom is more than ROOM_GAP px and ROOM_TIMES times the other's
 // is a box drawn larger than what is in it (a chart card with a band of nothing under its days).
 const ROOM_MIN = [200, 120], ROOM_GAP = 48, ROOM_TIMES = 2.5;
-function cardProblems(texts, boxes = [], rooms = new Map(), deep = false, plates = [], seen = new Map()) {
+function cardProblems(texts, boxes = [], rooms = new Map(), plates = [], seen = new Map()) {
   const out = [];
   for (const r of rooms.values()) {
     const [x0, y0, x1, y1] = r.box, w = x1 - x0, h = y1 - y0;
@@ -641,7 +640,7 @@ function cardProblems(texts, boxes = [], rooms = new Map(), deep = false, plates
   for (let i = 0; i < placed.length; i++) for (let j = i + 1; j < placed.length; j++) {
     const a = placed[i], b = placed[j];
     // One text drawn twice where it stands (a move's plain and blurred copies) is a copy, not two texts on each other.
-    if (a.scene !== b.scene || a.text === b.text || (deep ? !a.cards.some((c) => b.cards.includes(c)) : a.card.join() !== b.card.join()) || !together(seen, a.node, b.node)) continue;
+    if (a.scene !== b.scene || a.text === b.text || !a.cards.some((c) => b.cards.includes(c)) || !together(seen, a.node, b.node)) continue;
     const w = Math.min(a.right, b.right) - Math.max(a.left, b.left), h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
     if (w > 2 && h > 2 && w * h > 0.15 * Math.min((a.right - a.left) * (a.bottom - a.top), (b.right - b.left) * (b.bottom - b.top)))
       out.push(`the texts ${JSON.stringify(a.text)} and ${JSON.stringify(b.text)}${a.scene ? ` (scene ${a.scene})` : ""} lie on each other in one card: lay the card out with k.card and k.item, or move one`);
@@ -822,23 +821,20 @@ async function finish(p) {
   const doc = await p.read();
   const problems = textProblems(doc);
   if (problems.length) throw new Error(problems.slice(0, 4).join("; ") + (problems.length > 4 ? `; and ${problems.length - 4} more texts` : ""));
-  // A kit that asks for it (Pure Motion's since 0.5.0) has its interfaces held as laid out: a press with no pointer on
-  // it, text out of its card, and two texts of one card on each other are refused. Level 2 (since 0.6.0) holds more: a
-  // box out of its card, texts of one card on each other whatever boxes they stand in, a card empty at its foot, and
-  // what the auto layout placed. Level 3 (since 0.7.0) holds a text hidden under a solid box drawn over
-  // it too. Older projects keep their kit and the older level, as before.
-  const level = globalThis.__pureMotionStrict === true ? 1 : Number(globalThis.__pureMotionStrict) || 0, deep = level >= 2;
-  if (level) {
+  // A film made with the kit (which asks for it) has its interfaces held as laid out: a press with no pointer on it, a
+  // text or a box out of its card, texts of one card on each other, a text on a box of its card it does not stand in, a
+  // card empty at its foot, and a text hidden under a solid box drawn over it are refused. A film written on the
+  // engine alone is not: the refusals speak of the kit's pieces.
+  if (globalThis.__pureMotionStrict) {
     const boxes = [], rooms = new Map(), plates = [];
-    const held = [...pointerProblems(doc), ...cardProblems(textsOf(doc, boxes, rooms, deep, plates), deep ? boxes : [], deep ? rooms : new Map(), deep, deep ? plates : [], showings(doc)),
-      ...(level >= 3 ? hiddenTexts(doc) : [])];
+    const held = [...pointerProblems(doc), ...cardProblems(textsOf(doc, boxes, rooms, plates), boxes, rooms, plates, showings(doc)), ...hiddenTexts(doc)];
     if (held.length) throw new Error(held.slice(0, 5).join("; ") + (held.length > 5 ? `; and ${held.length - 5} more` : ""));
   }
   const scene = (doc.scenes || [])[0] || {};
   const assets = (doc.assets || []).map((a) => ({ kind: a.kind, name: a.name }));
   console.log("HARNESS " + JSON.stringify({
     duration: p.duration(), width: scene.width, height: scene.height, fps: scene.fps, audio: heard(doc), assets, scenes: scenesOf(doc),
-    texts: textsOf(doc, [], new Map(), deep), moments: MOMENTS.sort((a, b) => a.t - b.t || (a.kind === "scene" ? -1 : 1)).slice(0, 2000),
+    texts: textsOf(doc), moments: MOMENTS.sort((a, b) => a.t - b.t || (a.kind === "scene" ? -1 : 1)).slice(0, 2000),
     grid: globalThis.__pureMotionGrid || null, mended: MENDED.slice(0, 20),
   }));
   for (const [i, at] of JSON.parse(process.env.PURE_MOTION_FRAMES || "[]").entries()) {
