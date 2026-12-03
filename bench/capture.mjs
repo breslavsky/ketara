@@ -1,4 +1,4 @@
-// The bench's wrapper around the harness's wrapper (tools/film.mjs, here ./__harness__.mjs): the film is built
+// The bench's wrapper around the runner (runner/film.mjs, here ./__harness__.mjs): the film is built
 // exactly as a worker builds it, and the document the engine holds at the end, `project.read()`, is written to
 // the file named in PURE_MOTION_BENCH_READ. That document is the contract an engine is held to.
 import fs from "node:fs";

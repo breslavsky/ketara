@@ -1,7 +1,7 @@
 """The bench of the Pure Motion engine.
 
 The engine is held to its own reference, kept in the repository (``reference/``): the document it keeps of a
-film (``project.read()``, which the harness's wrapper reads), the facts the wrapper prints, the frames it draws
+film (``project.read()``, which the runner reads), the facts the wrapper prints, the frames it draws
 at fixed times, what its small cases answer and what its rendered files are. A change of the engine that changes
 any of them fails a test; when the change is meant, the reference is made again and its diff is read like code:
 
@@ -20,9 +20,9 @@ out, and ``--allow`` lets differences of the kinds named pass (``layout``: place
 ``text``, ``animation``, ``other``; ``facts``: what the wrapper prints).
 
 ``make`` builds every film of ``corpus/`` exactly as a worker does (a copy of
-the template's source, the film as ``film.js``, the wrapper ``tools/film.mjs``)
+the kit and the assets of ``bench/project``, the film as ``film.js``, the runner ``runner/film.mjs``)
 and keeps per film ``document.json``, ``facts.json`` and ``frames/``. An engine
-is its launcher: a script that takes ``build <script>`` as ``own/engine.mjs``
+is its launcher: a script that takes ``build <script>`` as ``engine/engine.mjs``
 does. ``pack`` turns what ``make`` kept into the reference of the repository (``reference/``). ``compare`` exits with 1 when a film differs.
 
 A film of the corpus is ``corpus/<name>.js``. Its first line may be
@@ -186,7 +186,7 @@ def make(engine: Path, out: Path, only: list[str] | None = None, say=print) -> d
 
 # ---- the comparison
 
-DRAWN = re.compile(r"-[0-9a-f]{10}\.png$")      # tools/film.mjs names an SVG's drawing by the SVG's own content
+DRAWN = re.compile(r"-[0-9a-f]{10}\.png$")      # runner/film.mjs names an SVG's drawing by the SVG's own content
 
 
 def normalized(doc: Any) -> Any:
