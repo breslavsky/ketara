@@ -155,6 +155,9 @@ export function textMotionOf(verb, node, where, duration) {
   const raw = node.motion;
   if (raw === undefined || raw === null) return null;
   if (!plain(raw)) throw bad(verb, `${where}.motion`, "must be an object { by, from?, at?, duration?, overlap?, easing? }", raw);
+  // A frame's motion (enter, exit) written on a text: the whole shape of a text's motion said at once, so a weak model
+  // does not mend it one refused field after another (four builds in the harness's bench).
+  if ("enter" in raw || "exit" in raw) throw bad(verb, `${where}.motion`, "is a frame's motion (enter, exit) on a text — a text's motion is how its tokens arrive: { by: \"word\", from: { y: 120 }, duration: 0.5, overlap: 0.6, easing: \"house\" } (by is character, word or line; easing linear, ease-out or house; overlap 0..0.95); for the whole text to come in as one, put it in a frame and give the frame motion.enter", Object.keys(raw).join(", "));
   checkFields(verb, `${where}.motion`, raw, ["by", "from", "at", "duration", "overlap", "easing"], "is not a motion field — motion takes by, from, at, duration, overlap, easing");
   const { by } = raw;
   if (by !== "character" && by !== "word" && by !== "line") throw bad(verb, `${where}.motion.by`, "must be \"character\", \"word\" or \"line\"", by);
@@ -162,7 +165,7 @@ export function textMotionOf(verb, node, where, duration) {
   if (typeof from !== "object" || Array.isArray(from)) throw bad(verb, `${where}.motion.from`, "must be an object { opacity?, x?, y?, scale? }", from);
   checkFields(verb, `${where}.motion.from`, from, ["opacity", "x", "y", "scale"], "is not a from field — a token starts from opacity, x, y, scale");
   const easing = raw.easing ?? "ease-out";
-  if (easing !== "linear" && easing !== "ease-out" && easing !== "house") throw bad(verb, `${where}.motion.easing`, "must be \"linear\", \"ease-out\" or \"house\"", raw.easing);
+  if (easing !== "linear" && easing !== "ease-out" && easing !== "house") throw bad(verb, `${where}.motion.easing`, `must be "linear", "ease-out" or "house"${plain(easing) ? " — an easing object (overshoot, spring, steps) is for a frame's enter or an animate track, not a text's tokens" : ""}`, raw.easing);
   const overlap = missing(raw, "overlap") ? 0.5 : number(verb, raw, "overlap", 0.5);
   if (overlap < 0 || overlap > 0.95) throw bad(verb, `${where}.motion.overlap`, "must be within 0..0.95 — at 1 every token would move as one", overlap);
   const at = missing(raw, "at") ? 0 : number(verb, raw, "at", 0);

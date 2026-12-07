@@ -84,6 +84,8 @@ const CASES = (c, a) => ({
   "bad-text-motion-long": one(c, c.text("Hi", { typography: { fontAssetId: a.font.id }, motion: { by: "word", at: 0.5, duration: 0.8 } })),
   "bad-text-motion-both": one(c, c.text("Hi", { typography: { fontAssetId: a.font.id }, motion: { by: "word" }, animate: [{ property: "textProgress", from: 0, to: 1, duration: 1 }] })),
   "bad-motion-on-rect": one(c, c.rect(box({ motion: { by: "word" } }))),
+  "bad-text-motion-enter": one(c, c.text("Hi", { typography: { fontAssetId: a.font.id }, motion: { enter: { from: { y: 240 }, duration: 0.26, easing: { kind: "overshoot" } } } })),
+  "bad-text-motion-easing": one(c, c.text("Hi", { typography: { fontAssetId: a.font.id }, motion: { by: "word", easing: { kind: "overshoot" } } })),
   "bad-shaped-without-font": one(c, c.text("Hi", { animate: [{ property: "bendPhase", from: 0, to: 1, duration: 1 }] })),
   "bad-path-arc": one(c, c.path({ d: "M0 0 A 5 5 0 0 1 10 10", width: 10, height: 10, fill: "#fff" })),
   "bad-path-empty": one(c, c.path({ d: "M0 0 L10 10", width: 10, height: 10 })),

@@ -57,6 +57,9 @@ def test_mistakes_are_refused_by_name_and_what_is_right_is_built(own_cases):
     assert "tracks stack, so animate offsetX instead" not in said["bad-frame-anim"] and "is not a frame animation" in said["bad-frame-anim"]
     assert said["bad-icon"].startswith('icon "downlod" is not in the lucide-static catalog — closest: download')
     assert "spring has not settled" not in said["bad-motion-long"] and "must fit" in said["bad-motion-long"]
+    # a frame's motion on a text is answered with the whole shape of a text's, not one field at a time (the harness's bench)
+    assert "is a frame's motion (enter, exit) on a text" in said["bad-text-motion-enter"] and 'by: "word"' in said["bad-text-motion-enter"]
+    assert "an easing object (overshoot, spring, steps) is for a frame's enter" in said["bad-text-motion-easing"]
     camera = own_cases["ok-camera"]["doc"]["scenes"][0]["tracks"][0]["clips"][0]["children"]
     assert [c["name"] for c in camera] == ["Rect @z 0", "Rect @z 500"] and [t["property"] for t in camera[0]["animations"]] == ["offsetX", "offsetY", "scale"]
     assert len(camera[0]["animations"][0]["keyframes"]) == 13      # two stretches of six keys and the first
@@ -65,7 +68,7 @@ def test_mistakes_are_refused_by_name_and_what_is_right_is_built(own_cases):
 @pytest.mark.skipif(not NODE, reason="node, ffprobe or the engine's libraries are not installed")
 def test_every_case_comes_out_as_the_reference_has_it(own_cases):
     reference = bench.read_json(bench.REFERENCE / "cases.json")
-    assert set(reference) == set(own_cases) and sum("error" in said for said in reference.values()) == 122
+    assert set(reference) == set(own_cases) and sum("error" in said for said in reference.values()) == 124
     assert bench.compare_cases(reference, own_cases) == []
 
 
