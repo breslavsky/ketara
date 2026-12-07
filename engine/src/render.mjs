@@ -10,6 +10,7 @@ import { fileURLToPath } from "node:url";
 
 import { CHANNELS, SAMPLE_RATE, createMixer } from "./audio.mjs";
 import { normalized } from "./document.mjs";
+import { inputQueue } from "./ffmpeg.mjs";
 import { createFonts, layoutEnv } from "./measure.mjs";
 import { HLG_PARAMS, HLG_TAGS, hlgCube, paintedToHlg } from "./colour.mjs";
 import { judged, measureFrames } from "./review.mjs";
@@ -204,7 +205,7 @@ export async function renderWindow({ dir, out, first, end, draft = false, thread
   const cube = `${resolve(dir, out)}.hlg.cube`, size = draft ? `scale=${outW}:${outH}:flags=bilinear,` : "";
   const filter = hdr === "hlg" ? `${size}${paintedToHlg(cube)},${HLG_PARAMS}`
     : `scale=${draft ? `${outW}:${outH}:flags=bilinear:` : ""}out_color_matrix=bt709:out_range=tv,setparams=colorspace=bt709:color_primaries=bt709:color_trc=bt709:range=tv`;
-  const encoderCall = ["-nostdin", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgba", "-thread_queue_size", "4", "-s", `${width}x${height}`, "-r", String(fps), "-i", "pipe:0", "-vf", filter,
+  const encoderCall = ["-nostdin", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgba", ...inputQueue(4), "-s", `${width}x${height}`, "-r", String(fps), "-i", "pipe:0", "-vf", filter,
     ...encoderArgs(outW, outH, fps, draft, threads, bitrate, { depth, codec, lossless, hw, hdr }), ...(hdr === "hlg" ? HLG_TAGS : BT709), "-movflags", "+faststart", "-y", resolve(dir, out)];
   const started = performance.now(), problems = new Set();
   let ff = null;
@@ -249,7 +250,7 @@ export async function renderWindow({ dir, out, first, end, draft = false, thread
 /** The film's sound from `from` to `to` as an AAC file; false when the film is silent there. */
 async function mixAudio(dir, doc, outFile, from, to) {
   const mixer = createMixer(doc, assetFile(dir)), CHUNK = SAMPLE_RATE / 10;
-  const ff = encoder(["-nostdin", "-v", "error", "-f", "f32le", "-ar", String(SAMPLE_RATE), "-ac", String(CHANNELS), "-thread_queue_size", "64", "-i", "pipe:0", "-c:a", "aac", "-b:a", "192k", "-y", outFile], "audio encoder");
+  const ff = encoder(["-nostdin", "-v", "error", "-f", "f32le", "-ar", String(SAMPLE_RATE), "-ac", String(CHANNELS), ...inputQueue(64), "-i", "pipe:0", "-c:a", "aac", "-b:a", "192k", "-y", outFile], "audio encoder");
   const firstSample = Math.round(from * SAMPLE_RATE), total = Math.round(to * SAMPLE_RATE) - firstSample;
   let audible = false;
   try {

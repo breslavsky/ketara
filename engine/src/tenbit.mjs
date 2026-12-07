@@ -13,6 +13,7 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { promisify } from "node:util";
 
+import { inputQueue } from "./ffmpeg.mjs";
 import { HLG_PARAMS, HLG_TAGS, PQ_TO_HLG, TONE_MAP, hlgCube, paintedToHlg, transferOf } from "./colour.mjs";
 
 const run = promisify(execFile);
@@ -258,7 +259,7 @@ function shiftOptions(p, separator) {
  *  goes as an argument, not as a file: the option that read it from a file is gone from newer ffmpeg. */
 export function buildGraph(input) {
   const { width, height, fps, segments } = input, commands = new Map();
-  const raw = (format) => ["-f", "rawvideo", "-pix_fmt", format, "-s", `${width}x${height}`, "-r", String(fps), "-thread_queue_size", "4"];
+  const raw = (format) => ["-f", "rawvideo", "-pix_fmt", format, "-s", `${width}x${height}`, "-r", String(fps), ...inputQueue(4)];
   const args = ["-nostdin", "-v", "error", ...raw("rgba"), "-i", input.underFifo, ...raw("rgba"), "-i", input.overFifo];
   for (const fifo of input.matteFifos) args.push(...raw("gray"), "-i", fifo);
   for (const seg of segments) args.push(...(input.threads ? ["-threads", String(input.threads)] : []), "-ss", fmt(seg.sourceStart), "-t", fmt(((seg.boxes.length + 1) / fps) * seg.speed), "-i", seg.file);
