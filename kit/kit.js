@@ -859,9 +859,11 @@ export function kit({ frame, text, rect, path, media, row, icon, adjustment }, b
    *  o: x, y (its middle; the frame's by default), size (a fifth of the frame's short side), times (when each icon
    *  comes, one an icon, in seconds of the scene) or at and every (0.8), turn (0.45), color (the accent), stroke (the
    *  line's width on the icon's 24-unit grid, 2), plate (true or a colour: a rounded square under it, an app icon),
-   *  until (when it pops out), enter (false: there from `at` without popping in). */
+   *  until (when it pops out), enter (false: there from `at` without popping in). One name alone is that icon,
+   *  popped in and left as it is: an arrow in a button, a tick beside a line. */
   const icons = (names, o = {}) => {
-    if (!Array.isArray(names) || names.length < 2) throw new Error('kit: k.icons takes two icons or more, in order: k.icons(["search", "check", "heart"], { at, every })');
+    if (typeof names === "string") names = [names];
+    if (!Array.isArray(names) || !names.length) throw new Error('kit: k.icons takes an icon or several in order: k.icons(["search", "check", "heart"], { at, every })');
     const [W, H] = frameSize(o, "k.icons"), n = names.length, turn = o.turn ?? 0.45;
     const size = Math.round(o.size ?? Math.min(W, H) * 0.2), cx = o.x ?? W / 2, cy = o.y ?? H / 2;
     const scene = stateTimes(n, { ...o, every: o.every ?? 0.8 }, turn, "k.icons"), at = scene[0], times = scene.map((t) => t - at);
