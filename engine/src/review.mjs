@@ -4,6 +4,8 @@
 // viewers. A text's contrast is the finished frame under its glyphs against the finished frame around them, so a
 // mask, a fade, a layer on top or a shader all count. The rules and their numbers follow ultrafast's review pass
 // (crates/ultrafast-render/src/review.rs, see ../SOURCE.json); the measuring is ours, on the engine's own frames.
+import { setFlagsFromString } from "node:v8";
+import { runInNewContext } from "node:vm";
 const VISIBLE = 1.5, READABLE = 3.0;      // WCAG contrast ratios: under the first a text is not there, from the second it reads
 // Held to agents' real films, where ultrafast's numbers named a dozen texts a film that read well: a
 // muted label, a field's placeholder and a brand colour on its tint are meant to be quiet, and the lines of a
@@ -214,6 +216,24 @@ export function judged({ samples, lumas, fps, step = 0.1, short }) {
   const every = Math.max(1, Math.round(step * fps));
   return { issues: judge({ samples, lumas, fps, step: every / fps, short }), texts: new Set(samples.flatMap(({ probes }) => probes.map((p) => p.text))).size };
 }
+// A frame is painted on canvases whose memory is Skia's and not the JavaScript heap's: nothing tells the collector
+// that it grows, and a film of many nested boxes kept some 450 MB a frame until its process had tens of gigabytes
+// (four parts of a 20 s film froze a machine of 24 GB). The collector is run by hand after every frame, and one
+// turn of the event loop lets the canvases' finalizers free what it found.
+let collect = null;
+async function release() {
+  if (collect === null) {
+    try {
+      setFlagsFromString("--expose-gc");
+      collect = runInNewContext("gc");
+    } catch {
+      collect = false;
+    }
+  }
+  if (collect) collect();
+  await new Promise((turn) => setImmediate(turn));
+}
+
 /** The frames `first` to `end` measured: every frame's luminance, and its texts every `step` seconds of the film
  *  (counted from the film's start, so parts measured apart join into what the whole would give). */
 export async function measureFrames({ fps, width, height, open, step = 0.1, first, end }) {
@@ -221,9 +241,11 @@ export async function measureFrames({ fps, width, height, open, step = 0.1, firs
   for (let f = first; f < end; f++) {
     const frame = await open(f / fps), canvas = await frame.compose(frame.list), pixels = canvas.getContext("2d").getImageData(0, 0, width, height).data;
     lumas.push(meanLuminance(pixels));
-    if (f % every !== 0) continue;
-    const probes = await probeTexts(frame, pixels, width, height);
-    samples.push({ time: f / fps, overlaps: overlapsOf(probes), probes: probes.map(({ mask: _mask, ...rest }) => rest) });
+    if (f % every === 0) {
+      const probes = await probeTexts(frame, pixels, width, height);
+      samples.push({ time: f / fps, overlaps: overlapsOf(probes), probes: probes.map(({ mask: _mask, ...rest }) => rest) });
+    }
+    await release();
   }
   return { samples, lumas };
 }
