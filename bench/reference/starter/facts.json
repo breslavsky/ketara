@@ -20,181 +20,172 @@
  "mended": [],
  "moments": [
   {
-   "dur": 3.934,
+   "dur": 8.852,
    "kind": "scene",
-   "label": "promise",
+   "label": "film",
    "lands": 0,
-   "scene": "promise",
+   "scene": "film",
    "t": 0
   },
   {
-   "kind": "whip",
+   "kind": "rise",
+   "label": "Your idea,",
+   "lands": 0.5,
+   "scene": "film",
+   "t": 0
+  },
+  {
+   "keys": 19,
+   "kind": "type",
+   "label": "A launch reel for my app",
+   "lands": 1.922,
+   "scene": "film",
+   "t": 0.692
+  },
+  {
+   "kind": "pill",
+   "label": "9 seconds",
+   "lands": 1.695,
+   "scene": "film",
+   "t": 1.415
+  },
+  {
+   "kind": "pill",
+   "label": "16:9",
+   "lands": 2.187,
+   "scene": "film",
+   "t": 1.907
+  },
+  {
+   "kind": "pill",
+   "label": "With sound",
+   "lands": 2.679,
+   "scene": "film",
+   "t": 2.399
+  },
+  {
+   "kind": "rise",
    "label": "in motion.",
-   "lands": 0.984,
-   "scene": "promise",
-   "t": 0.864
-  },
-  {
-   "kind": "draw",
-   "label": null,
-   "lands": 2.267,
-   "scene": "promise",
-   "t": 1.967
-  },
-  {
-   "kind": "bar",
-   "label": null,
-   "lands": 3.924,
-   "scene": "promise",
-   "t": 3.764
-  },
-  {
-   "dur": 2.951,
-   "kind": "scene",
-   "label": "steps",
-   "lands": 3.934,
-   "scene": "steps",
-   "t": 3.934
-  },
-  {
-   "kind": "rise",
-   "label": "Three steps",
-   "lands": 4.434,
-   "scene": "steps",
-   "t": 3.934
+   "lands": 3.451,
+   "scene": "film",
+   "t": 2.951
   },
   {
    "kind": "check",
    "label": null,
-   "lands": 4.646,
-   "scene": "steps",
-   "t": 4.366
+   "lands": 3.351,
+   "scene": "film",
+   "t": 3.071
   },
   {
    "kind": "rise",
-   "label": "Describe it",
-   "lands": 4.766,
-   "scene": "steps",
-   "t": 4.366
+   "label": "Storybook",
+   "lands": 3.471,
+   "scene": "film",
+   "t": 3.071
+  },
+  {
+   "kind": "count",
+   "label": "100%",
+   "lands": 4.546,
+   "scene": "film",
+   "t": 3.071
   },
   {
    "kind": "check",
    "label": null,
-   "lands": 5.138,
-   "scene": "steps",
-   "t": 4.858
+   "lands": 3.843,
+   "scene": "film",
+   "t": 3.563
   },
   {
    "kind": "rise",
-   "label": "Watch it build",
-   "lands": 5.258,
-   "scene": "steps",
-   "t": 4.858
+   "label": "Film",
+   "lands": 3.963,
+   "scene": "film",
+   "t": 3.563
   },
   {
    "kind": "check",
    "label": null,
-   "lands": 5.629,
-   "scene": "steps",
-   "t": 5.349
+   "lands": 4.335,
+   "scene": "film",
+   "t": 4.055
   },
   {
    "kind": "rise",
-   "label": "Refine in words",
-   "lands": 5.749,
-   "scene": "steps",
-   "t": 5.349
-  },
-  {
-   "kind": "pop",
-   "label": "Bigger.",
-   "lands": 6.121,
-   "scene": "steps",
-   "t": 5.841
-  },
-  {
-   "kind": "dive",
-   "label": "Three steps",
-   "lands": 6.865,
-   "scene": "steps",
-   "t": 6.525
-  },
-  {
-   "dur": 1.967,
-   "kind": "scene",
-   "label": "end",
-   "lands": 6.885,
-   "scene": "end",
-   "t": 6.885
+   "label": "Sound",
+   "lands": 4.455,
+   "scene": "film",
+   "t": 4.055
   },
   {
    "kind": "rise",
    "label": "Pure Motion",
-   "lands": 7.385,
-   "scene": "end",
-   "t": 6.885
+   "lands": 6.402,
+   "scene": "film",
+   "t": 5.902
   },
   {
    "kind": "pill",
    "label": "Try it",
-   "lands": 7.665,
-   "scene": "end",
-   "t": 7.385
+   "lands": 6.682,
+   "scene": "film",
+   "t": 6.402
   },
   {
    "kind": "rise",
    "label": "example.com",
-   "lands": 8.035,
-   "scene": "end",
-   "t": 7.635
+   "lands": 7.052,
+   "scene": "film",
+   "t": 6.652
   },
   {
-   "kind": "brackets",
+   "kind": "move",
    "label": null,
-   "lands": 8.065,
-   "scene": "end",
-   "t": 7.885
+   "lands": 7.317,
+   "scene": "film",
+   "t": 6.734
   },
   {
    "kind": "draw",
    "label": null,
-   "lands": 8.185,
-   "scene": "end",
-   "t": 7.885
+   "lands": 7.186,
+   "scene": "film",
+   "t": 6.886
+  },
+  {
+   "kind": "click",
+   "label": null,
+   "lands": 7.377,
+   "scene": "film",
+   "t": 7.307
+  },
+  {
+   "kind": "press",
+   "label": "Try it",
+   "lands": 7.377,
+   "scene": "film",
+   "t": 7.317
   }
  ],
  "scenes": [
   {
    "at": 0,
-   "dur": 3.934,
-   "name": "promise",
+   "dur": 8.852,
+   "name": "film",
    "words": [
+    "Describe your film",
+    "A launch reel for my app",
+    "9 seconds",
+    "16:9",
+    "With sound",
     "Your idea,",
-    "in motion."
-   ]
-  },
-  {
-   "at": 3.934,
-   "dur": 2.951,
-   "name": "steps",
-   "words": [
-    "Three steps",
-    "Describe it",
-    "Watch it build",
-    "Refine in words",
-    "Bigger.",
-    "Three steps",
-    "Describe it",
-    "Watch it build",
-    "Refine in words",
-    "Bigger."
-   ]
-  },
-  {
-   "at": 6.885,
-   "dur": 1.967,
-   "name": "end",
-   "words": [
+    "Storybook",
+    "Film",
+    "Sound",
+    "100%",
+    "in motion.",
     "Pure Motion",
     "Try it",
     "example.com"
@@ -203,244 +194,74 @@
  ],
  "texts": [
   {
-   "bottom": 551,
-   "grown": 1.04,
-   "left": 107,
-   "pivot": [
-    960,
-    540
-   ],
-   "right": 891,
-   "scene": "promise",
-   "size": 170,
-   "text": "Your idea,",
-   "top": 353
+   "scene": "film",
+   "size": 44,
+   "text": "Describe your film"
   },
   {
-   "bottom": 748,
-   "grown": 1.04,
-   "left": 107,
-   "pivot": [
-    960,
-    540
-   ],
-   "right": 900,
-   "scene": "promise",
-   "size": 170,
-   "text": "in motion.",
-   "top": 550
+   "scene": "film",
+   "size": 74,
+   "text": "A launch reel for my app"
   },
   {
-   "bottom": 221,
-   "grown": 1.04,
-   "left": 107,
-   "pivot": [
-    960,
-    540
-   ],
-   "right": 717,
-   "scene": "steps",
-   "size": 110,
-   "text": "Three steps",
-   "top": 93
+   "scene": "film",
+   "size": 44,
+   "text": "9 seconds"
   },
   {
-   "bottom": 433,
-   "grown": 1.04,
-   "left": 222,
-   "pivot": [
-    960,
-    540
-   ],
-   "right": 700,
-   "scene": "steps",
-   "size": 96,
-   "text": "Describe it",
-   "top": 322
+   "scene": "film",
+   "size": 44,
+   "text": "16:9"
   },
   {
-   "bottom": 589,
-   "grown": 1.04,
-   "left": 222,
-   "pivot": [
-    960,
-    540
-   ],
-   "right": 836,
-   "scene": "steps",
-   "size": 96,
-   "text": "Watch it build",
-   "top": 478
+   "scene": "film",
+   "size": 44,
+   "text": "With sound"
   },
   {
-   "bottom": 745,
-   "grown": 1.04,
-   "left": 222,
-   "pivot": [
-    960,
-    540
-   ],
-   "right": 904,
-   "scene": "steps",
-   "size": 96,
-   "text": "Refine in words",
-   "top": 634
+   "scene": "film",
+   "size": 102,
+   "text": "Your idea,"
   },
   {
-   "bottom": 534,
-   "card": [
-    1180,
-    330,
-    1740,
-    630
-   ],
-   "cards": [
-    "1180,330,1740,630"
-   ],
-   "grown": 1.04,
-   "inCard": true,
-   "left": 1282,
-   "pivot": [
-    960,
-    540
-   ],
-   "right": 1678,
-   "scene": "steps",
-   "size": 120,
-   "text": "Bigger.",
-   "top": 394
-  },
-  {
-   "bottom": 221,
-   "grown": 1.04,
-   "left": 107,
-   "pivot": [
-    960,
-    540
-   ],
-   "right": 717,
-   "scene": "steps",
-   "size": 110,
-   "text": "Three steps",
-   "top": 93
-  },
-  {
-   "bottom": 433,
-   "grown": 1.04,
-   "left": 222,
-   "pivot": [
-    960,
-    540
-   ],
-   "right": 700,
-   "scene": "steps",
-   "size": 96,
-   "text": "Describe it",
-   "top": 322
-  },
-  {
-   "bottom": 589,
-   "grown": 1.04,
-   "left": 222,
-   "pivot": [
-    960,
-    540
-   ],
-   "right": 836,
-   "scene": "steps",
-   "size": 96,
-   "text": "Watch it build",
-   "top": 478
-  },
-  {
-   "bottom": 745,
-   "grown": 1.04,
-   "left": 222,
-   "pivot": [
-    960,
-    540
-   ],
-   "right": 904,
-   "scene": "steps",
-   "size": 96,
-   "text": "Refine in words",
-   "top": 634
-  },
-  {
-   "bottom": 534,
-   "card": [
-    1180,
-    330,
-    1740,
-    630
-   ],
-   "cards": [
-    "1180,330,1740,630"
-   ],
-   "grown": 1.04,
-   "inCard": true,
-   "left": 1282,
-   "pivot": [
-    960,
-    540
-   ],
-   "right": 1678,
-   "scene": "steps",
-   "size": 120,
-   "text": "Bigger.",
-   "top": 394
-  },
-  {
-   "bottom": 555,
-   "grown": 1.04,
-   "left": 107,
-   "pivot": [
-    960,
-    540
-   ],
-   "right": 1242,
-   "scene": "end",
-   "size": 200,
-   "text": "Pure Motion",
-   "top": 322
-  },
-  {
-   "bottom": 780,
-   "card": [
-    140,
-    640,
-    526,
-    830
-   ],
-   "cards": [
-    "140,640,526,830"
-   ],
-   "grown": 1.04,
-   "inCard": true,
-   "left": 218,
-   "pivot": [
-    960,
-    540
-   ],
-   "right": 391,
-   "scene": "end",
+   "scene": "film",
    "size": 76,
-   "text": "Try it",
-   "top": 691
+   "text": "Storybook"
   },
   {
-   "bottom": 772,
-   "grown": 1.04,
-   "left": 544,
-   "pivot": [
-    960,
-    540
-   ],
-   "right": 1126,
-   "scene": "end",
-   "size": 92,
-   "text": "example.com",
-   "top": 665
+   "scene": "film",
+   "size": 76,
+   "text": "Film"
+  },
+  {
+   "scene": "film",
+   "size": 76,
+   "text": "Sound"
+  },
+  {
+   "scene": "film",
+   "size": 190,
+   "text": "100%"
+  },
+  {
+   "scene": "film",
+   "size": 102,
+   "text": "in motion."
+  },
+  {
+   "scene": "film",
+   "size": 180,
+   "text": "Pure Motion"
+  },
+  {
+   "scene": "film",
+   "size": 72,
+   "text": "Try it"
+  },
+  {
+   "scene": "film",
+   "size": 102,
+   "text": "example.com"
   }
  ],
  "width": 1920
