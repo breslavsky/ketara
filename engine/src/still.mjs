@@ -6,7 +6,7 @@ import { promisify } from "node:util";
 
 import { stat, readFile } from "node:fs/promises";
 
-import { paint, rasterizeShaderItems, resolveEffects } from "./draw.mjs";
+import { paint, rasterizeShaderItems, resolveEffects, setDensity } from "./draw.mjs";
 import { fontIds, hasAutoLayout, loadYoga, solveGroup } from "./layout.mjs";
 import { buildRenderList } from "./renderlist.mjs";
 import { createShaders, textureSource } from "./shader.mjs";
@@ -85,7 +85,10 @@ export async function openFrame(dir, doc, time, stage, { withVideo = true } = {}
     await fonts.preload([...new Set(doc.assets.filter((asset) => asset.kind === "font").map((asset) => asset.id))].slice(0, 8));
     solve = (group) => solveGroup(group, yoga, env);
   }
-  const built = buildRenderList(doc, time, { solve });
+  // `stage.scale`: the film drawn that many times its size, every length of it with it (a render's `--scale`)
+  const scale = stage.scale ?? 1;
+  setDensity(scale);
+  const built = buildRenderList(doc, time, { solve, scale });
   if (!built) throw new Error(`no render list at ${time.toFixed(3)}s`);
   const read = new Map(), taken = new Set();
   for (const slot of built.slots) {
@@ -140,6 +143,6 @@ export async function openFrame(dir, doc, time, stage, { withVideo = true } = {}
   return { list: built.list, slots: built.slots, problems,
     async compose(list) {
       const rasterized = await rasterizeShaderItems(list, draw, resolve, (item) => texts.get(item)?.bounds);
-      return draw({ ...rasterized, items: await resolve(rasterized.items), width: scene.width, height: scene.height });
+      return draw({ ...rasterized, items: await resolve(rasterized.items), width: list.width, height: list.height });
     } };
 }

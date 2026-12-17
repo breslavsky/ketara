@@ -138,3 +138,46 @@ def test_rendered_files_are_what_the_reference_says_and_the_same_twice(tmp_path)
     assert result["ok"] and len(result["films"]) == 10, said
     for name, film in result["films"].items():
         assert film["frames"]["worst"] > 0.999 and ("sound" not in film or film["sound"]["off"] == 0), (name, film)
+
+
+SHARP_FILM = """export default async (ctx) => {
+  const { rect, frame } = ctx;
+  const p = await ctx.project({ size: "400x100", fps: 30, background: "#000000" });
+  const still = (property, value) => ({ property, keyframes: [{ at: 0, value }, { at: 0.01, value }] });
+  p.compose(frame({ x: 0, y: 0, width: 400, height: 100, layout: "none" }, [
+    // a bar blurred 5 px of the film
+    frame({ x: 50, y: 25, width: 50, height: 50, layout: "none", animate: [still("blur", 5)] }, [rect({ x: 0, y: 0, width: 50, height: 50, fill: "#ffffff" })]),
+    // a disc carrying a shader, drawn eight times its box
+    frame({ x: 290, y: 40, width: 20, height: 20, layout: "none", origin: "center", effects: [{ kind: "grain", params: { amount: 0 } }], animate: [still("scale", 4)] },
+      [rect({ x: 0, y: 0, width: 20, height: 20, fill: "#ffffff", radius: 10 })]),
+  ]), { at: 0, dur: 1 });
+};
+"""
+
+
+@pytest.mark.skipif(not NODE or shutil.which("ffmpeg") is None, reason="node, ffmpeg or the engine's libraries are not installed")
+def test_a_film_is_drawn_at_the_density_it_is_shown_at(tmp_path):
+    """A shader's picture is painted at the size the frame shows it, not at its box's, and `--scale 2` draws the film
+    twice its size with every length of it, a blur's too."""
+    import subprocess
+    import numpy as np
+    from PIL import Image
+    (tmp_path / "film").mkdir()
+    (tmp_path / "film" / "film.js").write_text(SHARP_FILM)
+    root = OWN.parent.parent
+    subprocess.run(["node", str(root / "runner" / "build.mjs"), str(tmp_path / "film"), "--project", str(tmp_path / "p")], check=True, capture_output=True)
+
+    def frame(scale):
+        out = tmp_path / f"x{scale}.mp4"
+        subprocess.run(["node", str(OWN), "render", str(tmp_path / "p"), "--out", str(out), "--range", "0.5:0.6", "--scale", str(scale), "--workers", "1"], check=True, capture_output=True)
+        png = tmp_path / f"x{scale}.png"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(out), "-frames:v", "1", str(png)], check=True)
+        return np.asarray(Image.open(png).convert("L")).astype(int)
+
+    one, two = frame(1), frame(2)
+    assert one.shape == (100, 400) and two.shape == (200, 800)
+    soft = lambda row: int(((row > 25) & (row < 230)).sum())
+    # the blur is as wide in the film at both sizes: twice the pixels at twice the size
+    assert abs(soft(two[100, :400]) - 2 * soft(one[50, :200])) <= 4, (soft(one[50, :200]), soft(two[100, :400]))
+    # the disc's edge, crossed slantwise, is a pixel or two at both sizes, never a box of 20 stretched to 80 (12 then)
+    assert soft(one[30, 200:]) <= 4 and soft(two[60, 400:]) <= 6, (soft(one[30, 200:]), soft(two[60, 400:]))

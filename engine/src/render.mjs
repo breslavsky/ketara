@@ -187,17 +187,20 @@ async function run(command, args) {
 }
 
 /** Frames `first` to `end` of the film (`end` not among them) into one file. What a window's process runs. */
-export async function renderWindow({ dir, out, first, end, draft = false, threads, bitrate, depth = 8, codec = "hevc", lossless = false, hw = null, hdr = null, onProgress }) {
+export async function renderWindow({ dir, out, first, end, draft = false, threads, bitrate, depth = 8, codec = "hevc", lossless = false, hw = null, hdr = null, scale = 1, onProgress }) {
   checkBitrate(bitrate);
+  checkScale(scale);
+  if (scale !== 1 && depth === 10) throw new Error("Node render: --scale draws on the 8-bit canvas; it cannot be used with --depth 10 yet");
   if (lossless && bitrate !== undefined) throw new Error("Node render: lossless and bitrate cannot be used together");
-  const doc = await readProject(dir), scene = doc.scenes[0], { fps, width, height } = scene, library = await canvasLibrary();
+  const doc = await readProject(dir), scene = doc.scenes[0], { fps } = scene, library = await canvasLibrary();
+  const width = Math.round(scene.width * scale), height = Math.round(scene.height * scale);
   const outW = draft ? halfEven(width) : width, outH = draft ? halfEven(height) : height;
   const fonts = createFonts(async (id) => {
     const asset = doc.assets.find((entry) => entry.id === id && entry.kind === "font");
     if (!asset) throw new Error(`native layout: unknown font asset "${id}"`);
     return readFile(assetFile(dir)(asset));
   });
-  const stage = { fonts, env: layoutEnv(doc, fonts, measuringContext), stills: new Map(), gpu: { shaders: null }, videos: createVideos(library) };
+  const stage = { fonts, env: layoutEnv(doc, fonts, measuringContext), stills: new Map(), gpu: { shaders: null }, videos: createVideos(library), scale };
   await mkdir(dirname(resolve(dir, out)), { recursive: true });
   // The canvas hands over RGBA with no colour said of it. Left so, ffmpeg would convert it by the BT.601 matrix and
   // write no tags, and every player would read the HD file as BT.709: reds warmer, greens lifted.
@@ -287,7 +290,12 @@ function planWindows({ duration, fps, count, range, out }) {
   });
 }
 
-/** `options`: `out`, `quality` ("draft" or "final"), `range`, `workers`, `shards`, `bitrate`, `onProgress(line)`. */
+/** A film drawn larger than it is laid out (`--scale 2`: a 1920x1080 film as 3840x2160): 1 to 4 times. */
+function checkScale(scale) {
+  if (!(typeof scale === "number" && Number.isFinite(scale) && scale >= 1 && scale <= 4)) throw new Error(`scale must be a number from 1 to 4, got ${scale}`);
+}
+
+/** `options`: `out`, `quality` ("draft" or "final"), `range`, `workers`, `shards`, `bitrate`, `scale`, `onProgress(line)`. */
 export async function renderProject(dir, options) {
   const doc = await readProject(dir), scene = doc.scenes[0], draft = options.quality === "draft", out = options.out;
   if (!/\.(mp4|mov|mkv)$/i.test(out)) throw new Error("a render writes .mp4, .mov or .mkv; a still is p.frame(time, file) in the film script");
@@ -297,6 +305,9 @@ export async function renderProject(dir, options) {
   if (options.accel !== undefined && !["auto", "cpu", "gpu"].includes(options.accel)) throw new Error("accel must be auto, cpu or gpu");
   if (options.codec !== undefined && !["hevc", "av1"].includes(options.codec)) throw new Error("codec must be hevc or av1");
   checkBitrate(options.bitrate);
+  const scale = options.scale ?? 1;
+  checkScale(scale);
+  if (scale !== 1 && options.depth === 10) throw new Error("Node render: --scale draws on the 8-bit canvas; it cannot be used with --depth 10 yet");
   const depth = options.depth ?? 8, codec = options.codec ?? "hevc", lossless = options.lossless === true;
   if (lossless && options.bitrate !== undefined) throw new Error("Node render: lossless and bitrate cannot be used together");
   if (lossless && depth !== 10) throw new Error("Node render: --lossless needs --depth 10");
@@ -313,7 +324,7 @@ export async function renderProject(dir, options) {
   await mkdir(dirname(outAbs), { recursive: true });
   // A window's process takes about 150 MB and a sixth of a megabyte for every thousand pixels of the frame.
   // At 10 bits x265 alone takes near a gigabyte at 1080p, and under four threads it stops paying for itself.
-  const pixels = scene.width * scene.height, byMemory = Math.floor((totalmem() / 1048576 - RESERVED_MEMORY_MB) / (depth === 10 ? 250 + (pixels * 0.7) / 1024 : 150 + (pixels * 0.17) / 1024));
+  const pixels = scene.width * scene.height * scale * scale, byMemory = Math.floor((totalmem() / 1048576 - RESERVED_MEMORY_MB) / (depth === 10 ? 250 + (pixels * 0.7) / 1024 : 150 + (pixels * 0.17) / 1024));
   const workers = Math.max(1, options.workers ?? Math.min(16, cores - 1, depth === 10 ? Math.floor(cores / 4) : Infinity, byMemory));
   const count = options.shards ?? Math.max(1, Math.ceil(totalFrames / FRAMES_PER_WINDOW), Math.min(workers, Math.floor(totalFrames / 120)));
   const windows = planWindows({ duration: scene.duration, fps: scene.fps, count, range: options.range ?? null, out }), inFlight = Math.min(workers, windows.length);
@@ -328,7 +339,7 @@ export async function renderProject(dir, options) {
       await new Promise((done, fail) => {
         const child = spawn(process.execPath, [launcher, "window", dir, "--first", String(window.first), "--end", String(window.end), "--out", window.part, ...(draft ? ["--quality", "draft"] : []),
           ...(depth === 10 ? ["--depth", "10", "--codec", codec] : []), ...(lossless ? ["--lossless"] : []), ...(hw ? ["--hw", hw] : []), ...(hdr ? ["--hdr", hdr] : []),
-          ...(options.bitrate === undefined ? [] : ["--bitrate", String(options.bitrate)]), "--threads", String(threads)], { stdio: ["ignore", "ignore", "pipe"] });
+          ...(options.bitrate === undefined ? [] : ["--bitrate", String(options.bitrate)]), ...(scale === 1 ? [] : ["--scale", String(scale)]), "--threads", String(threads)], { stdio: ["ignore", "ignore", "pipe"] });
         let said = "";
         child.stderr.on("data", (chunk) => {
           said += chunk.toString();

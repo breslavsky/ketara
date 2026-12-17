@@ -60,6 +60,9 @@ and its diff is read like code: `python -m bench renew` (`--only <film>` for one
 A render is H.264 at 8 bits in BT.709. `--depth 10` writes HEVC or AV1 at 10 bits, where the film's videos never
 pass the 8-bit canvas. `--hdr hlg` writes real HDR (HLG, BT.2020): an HDR video keeps its light and what is painted
 stands at the reference white. `--accel gpu` has the machine's own encoder write the file (VideoToolbox, NVENC).
+`--scale 2` draws a film laid out at 1920x1080 as 3840x2160: every length grows with it, a blur and a shadow too,
+and nothing is drawn small and stretched. A shader's picture is always painted at the size the frame shows it, so a
+node with a shader stays sharp under a zoom.
 
 ## Licence
 

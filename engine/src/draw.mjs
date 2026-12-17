@@ -12,6 +12,12 @@ const TWO_PI = Math.PI * 2, MISSING_MEDIA = "#242424", MISSING_FILL = "#3a3a3a",
 const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
 /** A length under a millionth of a pixel is written as 0: Skia cannot read `1e-7px`. */
 const cssPx = (v) => (Math.abs(v) < 1e-6 ? 0 : v);
+/** How many pixels of the canvas a pixel of the film is: 2 when a 1920x1080 film is drawn at 3840x2160. A canvas
+ *  filter works in the canvas's own pixels, whatever the matrix, so a film's blurs, shadows and feathers are
+ *  multiplied by it to look the same at any size (`setDensity`, once a frame, before its effects are made ready). */
+let density = 1;
+export const setDensity = (value) => { density = Number.isFinite(value) && value > 0 ? value : 1; };
+const filmPx = (v) => cssPx(v * density);
 const num = (v, fallback = 0) => (typeof v === "number" && Number.isFinite(v) ? v : fallback);
 
 // ---- effects as CSS filters
@@ -19,11 +25,11 @@ const num = (v, fallback = 0) => (typeof v === "number" && Number.isFinite(v) ? 
 const scalar = (term) => (params) => ({ cssFilter: term(num(params.value)) });
 /** An effect's kind to what the canvas does for it: a CSS filter term, or a shadow. */
 export const FILTERS = {
-  "layer-blur": scalar((v) => (cssPx(v) > 0 ? `blur(${v}px)` : "")),
-  blur: (params) => { const px = cssPx(num(params.px)); return { cssFilter: px > 0 ? `blur(${px}px)` : "" }; },
+  "layer-blur": scalar((v) => (filmPx(v) > 0 ? `blur(${filmPx(v)}px)` : "")),
+  blur: (params) => { const px = filmPx(num(params.px)); return { cssFilter: px > 0 ? `blur(${px}px)` : "" }; },
   brightness: scalar((v) => `brightness(${Math.max(v, 0)})`), contrast: scalar((v) => `contrast(${Math.max(v, 0)})`), grayscale: scalar((v) => `grayscale(${clamp01(v)})`),
   "hue-rotate": scalar((v) => `hue-rotate(${v}deg)`), invert: scalar((v) => `invert(${clamp01(v)})`), saturate: scalar((v) => `saturate(${Math.max(v, 0)})`), sepia: scalar((v) => `sepia(${clamp01(v)})`),
-  "drop-shadow": (params) => ({ shadow: { offsetX: cssPx(num(params.offsetX)), offsetY: cssPx(num(params.offsetY)), blur: Math.max(cssPx(num(params.blur)), 0), color: typeof params.color === "string" ? params.color : "#000000" } }),
+  "drop-shadow": (params) => ({ shadow: { offsetX: filmPx(num(params.offsetX)), offsetY: filmPx(num(params.offsetY)), blur: Math.max(filmPx(num(params.blur)), 0), color: typeof params.color === "string" ? params.color : "#000000" } }),
 };
 function hintFilter(hints) {
   let f = "";
@@ -81,17 +87,22 @@ class ShaderRefusal extends Error {
 /** A shader works on pixels, so whatever carries one and is no picture yet (a box, a group, a text) is painted
  *  first, alone, in its own box, and stands in the list as that picture: its matrix, opacity, blend, mask,
  *  stencil and all its effects stay on it. What it paints must lie inside its box, or the shader would cut it.
+ *  The box is painted as many pixels to its pixel as the matrices above it enlarge it on the frame (never fewer
+ *  than one, at most RASTER_MOST and RASTER_SIDE a side), so a shader under a zoom or in a film drawn larger stays
+ *  sharp; its picture says so (`density`), and the shader reads its size in the film's pixels.
  *  `draw(list)` paints a list on a canvas of its size and gives the canvas. */
+const RASTER_MOST = 8, RASTER_SIDE = 4096;
 export async function rasterizeShaderItems(list, draw, resolve, textBounds) {
-  const one = async (item) => {
+  const one = async (item, above = 1) => {
     let prepared = item;
+    const enlarged = above * scaleOf(item.transform);
     if (item.kind === "group" || item.kind === "motion-blur") {
       const children = [];
-      for (const child of item.children) children.push(await one(child));
+      for (const child of item.children) children.push(await one(child, enlarged));
       if (children.some((child, index) => child !== item.children[index])) prepared = { ...item, children };
     }
     if (prepared.matte) {
-      let stencil = await one(prepared.matte.item);
+      let stencil = await one(prepared.matte.item, above);
       if (treeHasShader(stencil)) [stencil] = await resolve([stencil]);
       if (stencil !== prepared.matte.item) prepared = { ...prepared, matte: { ...prepared.matte, item: stencil } };
     }
@@ -101,14 +112,15 @@ export async function rasterizeShaderItems(list, draw, resolve, textBounds) {
       throw new ShaderRefusal(`adjustment clip "${prepared.clipId}" is not supported`);
     }
     if (!Number.isFinite(prepared.width) || !Number.isFinite(prepared.height) || prepared.width <= 0 || prepared.height <= 0) throw new Error(`native shader: clip "${prepared.clipId}" has invalid raster size ${prepared.width}x${prepared.height}`);
-    const width = Math.max(1, Math.ceil(prepared.width)), height = Math.max(1, Math.ceil(prepared.height));
-    const [local] = await resolve([{ ...prepared, transform: { a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 }, opacity: 1, blendMode: "normal", effects: [], mask: null, matte: null }]);
+    const k = Math.max(1, Math.min(enlarged, RASTER_MOST, RASTER_SIDE / prepared.width, RASTER_SIDE / prepared.height));
+    const width = Math.max(1, Math.ceil(prepared.width * k)), height = Math.max(1, Math.ceil(prepared.height * k));
+    const [local] = await resolve([{ ...prepared, transform: { a: k, b: 0, c: 0, d: k, e: 0, f: 0 }, opacity: 1, blendMode: "normal", effects: [], mask: null, matte: null }]);
     const ink = itemBounds(local, { a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 }, textBounds);      // a text's ink is known: it is shaped
-    if (ink && ([ink.x, ink.y, ink.width, ink.height].some((value) => !Number.isFinite(value)) || ink.x < -1e-6 || ink.y < -1e-6 || ink.x + ink.width > prepared.width + 1e-6 || ink.y + ink.height > prepared.height + 1e-6))
+    if (ink && ([ink.x, ink.y, ink.width, ink.height].some((value) => !Number.isFinite(value)) || ink.x < -1e-6 * k || ink.y < -1e-6 * k || ink.x + ink.width > (prepared.width + 1e-6) * k || ink.y + ink.height > (prepared.height + 1e-6) * k))
       throw new ShaderRefusal(`clip "${prepared.clipId}" paints outside its ${prepared.width}x${prepared.height} raster box; clip or inset child, text, stroke, and effect overflow before applying a shader`);
     const native = draw({ width, height, time: list.time, background: { type: "solid", color: "rgba(0,0,0,0)" }, items: [local] });
     return { clipId: prepared.clipId, kind: "frame", transform: prepared.transform, width: prepared.width, height: prepared.height, opacity: prepared.opacity, blendMode: prepared.blendMode,
-      effects: prepared.effects, mask: prepared.mask, matte: prepared.matte, frame: { native, width, height }, radii: { tl: 0, tr: 0, br: 0, bl: 0 } };
+      effects: prepared.effects, mask: prepared.mask, matte: prepared.matte, frame: { native, width, height, density: k }, radii: { tl: 0, tr: 0, br: 0, bl: 0 } };
   };
   const items = [];
   for (const item of list.items) items.push(await one(item));
@@ -178,7 +190,7 @@ function clipToMask(box, mask, local) {
   if (!box || !mask || mask.invert || mask.shape === "path") return box;
   const r = (mask.rotation * Math.PI) / 180, cos = Math.cos(r), sin = Math.sin(r), w = Math.max(mask.width, 0), h = Math.max(mask.height, 0);
   const centred = { a: cos, b: sin, c: -sin, d: cos, e: mask.x - (cos * w - sin * h) / 2, f: mask.y - (sin * w + cos * h) / 2 };
-  return intersect(box, inflate(boxBounds(compose(local, centred), w, h), SPREAD * Math.max(mask.feather, 0) * filterScale(local)));
+  return intersect(box, inflate(boxBounds(compose(local, centred), w, h), SPREAD * Math.max(mask.feather, 0) * density * filterScale(local)));
 }
 /** What an item can paint, in the pixels of the canvas, under the matrix `m` it is drawn in; null for nothing. */
 function itemBounds(item, m, textBounds) {
@@ -310,7 +322,7 @@ export function paint(list, target, canvas, texts, look = null) {
   /** What is on the layer kept only inside the mask (outside it when inverted), through a blur when feathered. */
   function punchMask(sctx, mask) {
     sctx.save();
-    sctx.filter = cssPx(mask.feather) > 0 ? `blur(${mask.feather}px)` : "none";
+    sctx.filter = filmPx(mask.feather) > 0 ? `blur(${filmPx(mask.feather)}px)` : "none";
     sctx.globalCompositeOperation = mask.invert ? "destination-out" : "destination-in";
     sctx.fillStyle = "#ffffff";
     maskPath(sctx, mask);
@@ -414,7 +426,7 @@ export function paint(list, target, canvas, texts, look = null) {
       if ((!filter && looks.length === 0) || opacity <= 0) return;
       // Looks first, each over the whole of what is painted so far; the layer's box or mask says where the result shows.
       let graded = null;
-      for (const fx of looks) graded = look(fx.kind, graded ?? { native: ctx.canvas, width: ctx.canvas.width, height: ctx.canvas.height }, fx.params);
+      for (const fx of looks) graded = look(fx.kind, graded ?? { native: ctx.canvas, width: ctx.canvas.width, height: ctx.canvas.height, density }, fx.params);
       ctx.save();
       if (item.mask || boxed) {
         ctx.transform(m.a, m.b, m.c, m.d, m.e, m.f);

@@ -394,7 +394,10 @@ export function createShaders(library, texture) {
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
       gl.uniform1i(location("u_src"), 0);
-      gl.uniform2f(location("u_resolution"), frame.width, frame.height);
+      // in the film's pixels: a picture painted at two pixels to the film's says half its size, so a shader's own
+      // lengths (a grain's size, a bloom's radius) mean the same on it
+      const density = frame.density ?? 1;
+      gl.uniform2f(location("u_resolution"), frame.width / density, frame.height / density);
       if (ready) {
         const { floats, colors } = readyUniforms(ready.params, params);
         gl.uniform1f(location("u_time_ms"), time * 1e3);
@@ -421,7 +424,7 @@ export function createShaders(library, texture) {
       const read = library.createCanvas(frame.width, frame.height), out = library.createCanvas(frame.width, frame.height);
       read.getContext("2d").putImageData(new library.ImageData(upright(pixels, frame.width, frame.height), frame.width, frame.height), 0, 0);
       out.getContext("2d").drawImage(read, 0, 0);
-      return { native: out, width: frame.width, height: frame.height };
+      return { native: out, width: frame.width, height: frame.height, ...(frame.density ? { density: frame.density } : {}) };
     },
     dispose() {
       if (!native) return;
