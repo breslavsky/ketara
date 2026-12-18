@@ -82,7 +82,7 @@ const html = `<!doctype html>
 <body>
 <header class="bar">
   <a class="logo" href="./">ketara</a>
-  <nav><a href="#reel">Showreel</a><a href="#examples">Examples</a><a href="#how">How it works</a><a href="#same">Same pixels</a><a href="https://github.com/breslavsky/ketara">GitHub</a></nav>
+  <nav><a href="#reel">Showreel</a><a href="#examples">Examples</a><a href="#compare">Compared</a><a href="#agents">Agents</a><a href="#how">How it works</a><a href="#same">Same pixels</a><a href="https://github.com/breslavsky/ketara">GitHub</a></nav>
 </header>
 
 <main>
@@ -122,6 +122,26 @@ const html = `<!doctype html>
   </ol>
 </section>
 
+<section class="section" id="compare">
+  <h2>No browser<br>in the loop.</h2>
+  <p class="sub">Remotion and HyperFrames draw each frame in a headless Chrome. Ketara draws it with Skia from Node.</p>
+  <div class="table"><table>
+    <tr><th></th><th>Ketara</th><th>HyperFrames</th><th>Remotion</th></tr>
+    <tr><td>A film is</td><td>one script of native nodes, timing as data</td><td>an HTML page with CSS and GSAP</td><td>React components</td></tr>
+    <tr><td>Frames drawn by</td><td>Skia, from Node</td><td>headless Chrome</td><td>headless Chrome</td></tr>
+    <tr><td>Checked before the render</td><td>text out of the frame or its card, motion past its life, a click beside its button; every frame read for unreadable text</td><td>a check of the page</td><td>TypeScript's types</td></tr>
+    <tr><td>Shows</td><td>its own nodes, video, GLSL shaders</td><td>anything a page can</td><td>anything a page can</td></tr>
+    <tr><td>Licence</td><td>MIT</td><td>Apache-2.0</td><td>free up to three people, paid beyond</td></tr>
+    <tr class="race"><td>10 s at 1080p, M4 Pro</td><td><b>3.8 s · 1.6 GB</b></td><td>10.9 s · 4.0 GB</td><td>not measured</td></tr>
+  </table></div>
+  <p class="sub">The last row is <a href="https://github.com/breslavsky/ketara/tree/main/docs/race">the race</a>: the same film written for each, three rounds, its files and commands. A film made of web things (a page's own DOM, a library that draws in a canvas) belongs to a browser engine.</p>
+</section>
+
+<section class="section" id="agents">
+  <h2>Made for agents.</h2>
+  <p class="sub">An agent installs it, writes the film and mends what the runner refuses, all from a shell: <a href="https://github.com/breslavsky/ketara/blob/main/AGENTS.md">AGENTS.md</a> says how, <a href="https://github.com/breslavsky/ketara/blob/main/docs/KIT.md">docs/KIT.md</a> is everything a film is made of, and <a href="https://github.com/breslavsky/ketara/tree/main/skills/ketara">a skill</a> brings both into Claude Code. For a model: <a href="llms.txt">llms.txt</a>.</p>
+</section>
+
 <section class="section" id="same">
   <h2>The same pixels,<br>every time.</h2>
   <p class="sub">A bench of 41 films and 153 small cases holds the engine. On an Apple silicon Mac a fresh clone equals the reference to the byte of every document and the pixel of every frame.</p>
@@ -133,4 +153,5 @@ const html = `<!doctype html>
 </body>
 </html>`;
 fs.writeFileSync(path.join(dist, "index.html"), html);
+fs.copyFileSync(path.join(here, "llms.txt"), path.join(dist, "llms.txt"));
 console.log(`site/dist: ${examples.length} examples, ${examples.reduce((n, e) => n + e.files.length, 0)} films`);

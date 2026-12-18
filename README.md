@@ -44,6 +44,25 @@ Each is a film of the bench, drawn by this engine; a click opens its script. Mor
   </tr>
 </table>
 
+## Compared with Remotion and HyperFrames
+
+All three make a video from code. Remotion and HyperFrames draw each frame in a headless Chrome; Ketara has no
+browser in it.
+
+| | Ketara | HyperFrames | Remotion |
+| --- | --- | --- | --- |
+| A film is | one JavaScript script of native nodes, its timing and animation as data | an HTML page: CSS, and GSAP or another animation it can seek | React components that draw the frame `useCurrentFrame()` gives |
+| Frames are drawn by | Skia, from Node | headless Chrome, one seeked and captured frame at a time | headless Chrome, one captured frame at a time |
+| Layout and text | Yoga (flexbox) and HarfBuzz, measured before a frame is drawn | the browser's | the browser's |
+| What it can show | its own nodes: text, shapes, paths, pictures, video, GLSL shaders | whatever a page can: the DOM, Three.js, Lottie, canvas | whatever a page can, through React |
+| Before the render | the runner refuses a text out of the frame or out of its card, a motion longer than its node's life, a click beside its button; `review` reads the built frames for text that cannot be read | a check of the page | TypeScript's types |
+| Licence | MIT | Apache-2.0 | its own: free for individuals and teams of up to three, a paid company licence beyond |
+| One film, ten seconds at 1080p, on an Apple M4 Pro | **3.8 s, 1.6 GB** | 10.9 s, 4.0 GB | not measured |
+
+The last row is [the race](docs/race/): the same film written for each, three rounds, with its files and commands.
+Pick a browser engine for a film made of web things (a page's own DOM, a JavaScript library that draws in a canvas);
+pick Ketara for motion graphics that must render fast, on a server with no browser, and the same every time.
+
 ## Run it
 
 Node 24, `ffmpeg` and `ffprobe` on the path.

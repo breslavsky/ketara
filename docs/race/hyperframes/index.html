@@ -1,0 +1,62 @@
+<!doctype html>
+<!-- The race scene, HyperFrames' side: the same scene as ../ketara/film.js, from the same numbers (../scene.json). -->
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+@font-face { font-family: Geist; src: url(assets/fonts/geist-all-normal.woff2) format("woff2"); font-weight: 100 900; }
+@font-face { font-family: GeistMono; src: url(assets/fonts/geist-mono-all-normal.woff2) format("woff2"); font-weight: 100 900; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0c0c0a; }
+#root { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+.tile, .bar { position: absolute; }
+.tile { border-radius: 14px; }
+.bar { border-radius: 8px; transform-origin: 50% 100%; }
+.line { position: absolute; left: 1040px; height: 143px; overflow: hidden; font: 700 110px/1.3 Geist; color: #f4f1ea; white-space: nowrap; }
+.line span { display: inline-block; }
+#count { position: absolute; left: 1040px; top: 440px; font: 500 120px/1.3 GeistMono; color: #d4ff3a; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1920" data-height="1080">
+  <div id="all" class="clip" data-start="0" data-duration="10" style="position:absolute;inset:0"></div>
+</div>
+<script>
+const S = { w: 1920, h: 1080, fps: 30, dur: 10, colors: ["#d4ff3a", "#ff3d7f", "#5b8cff", "#f4f1ea"],
+  grid: { x: 120, y: 200, cols: 8, rows: 6, size: 64, gap: 28 }, title: ["Same film.", "Two engines."], count: 1000000,
+  bars: [0.35, 0.6, 0.45, 0.8, 0.55, 0.9, 0.7, 1.0, 0.65, 0.85, 0.5, 0.95] };
+const bez = (x1, y1, x2, y2) => (s) => { const f = (u, a, b) => 3 * a * u * (1 - u) ** 2 + 3 * b * u * u * (1 - u) + u ** 3;
+  let lo = 0, hi = 1; for (let n = 0; n < 30; n++) { const m = (lo + hi) / 2; (f(m, x1, x2) < s ? (lo = m) : (hi = m)); } return f((lo + hi) / 2, y1, y2); };
+const OUT = bez(0.16, 1, 0.3, 1), INOUT = bez(0.645, 0.045, 0.355, 1), COUNT = bez(0.12, 0.9, 0.2, 1);
+const all = document.getElementById("all"), tl = gsap.timeline({ paused: true }), G = S.grid;
+for (let r = 0; r < G.rows; r++) for (let c = 0; c < G.cols; c++) {
+  const i = r * G.cols + c, t0 = 0.2 + i * 0.02, el = document.createElement("div");
+  el.className = "tile"; Object.assign(el.style, { left: G.x + c * (G.size + G.gap) + "px", top: G.y + r * (G.size + G.gap) + "px", width: G.size + "px", height: G.size + "px", background: S.colors[i % 4] });
+  all.appendChild(el);
+  tl.fromTo(el, { scale: 0 }, { scale: 1, duration: 0.6, ease: OUT }, t0);
+  tl.fromTo(el, { rotation: 0 }, { rotation: 180, duration: 2, ease: INOUT }, t0);
+  tl.to(el, { x: 260 + c * 20, duration: 1.6, ease: INOUT }, 4 + r * 0.08);
+  tl.to(el, { x: 0, duration: 1.8, ease: INOUT }, 5.6 + r * 0.08);
+}
+S.bars.forEach((v, i) => {
+  const el = document.createElement("div"); el.className = "bar";
+  Object.assign(el.style, { left: 1040 + i * 64 + "px", top: 680 + "px", width: "44px", height: "300px", background: S.colors[i % 3] });
+  all.appendChild(el);
+  tl.fromTo(el, { scaleY: 0 }, { scaleY: v, duration: 0.8, ease: OUT }, 2 + i * 0.05);
+});
+S.title.forEach((text, j) => {
+  const line = document.createElement("div"); line.className = "line"; line.style.top = 150 + j * 130 + "px";
+  line.innerHTML = text.split(" ").map((w) => `<span>${w}</span>`).join(" "); all.appendChild(line);
+  tl.fromTo(line.querySelectorAll("span"), { y: 143 }, { y: 0, duration: 0.7, ease: OUT, stagger: 0.7 * 0.4 }, 0.5 + j * 0.2);
+});
+const count = document.createElement("div"); count.id = "count"; count.textContent = "0"; all.appendChild(count);
+count.style.opacity = 0; tl.set(count, { opacity: 1 }, 1);
+const n = { v: 0 };
+tl.to(n, { v: S.count, duration: 5, ease: COUNT, onUpdate: () => { count.textContent = Math.round(n.v).toLocaleString("en-US"); } }, 1);
+tl.to(all, { opacity: 0, duration: 0.8, ease: INOUT }, S.dur - 0.8);
+window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl;
+</script>
+</body>
+</html>
