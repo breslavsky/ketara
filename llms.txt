@@ -1,0 +1,20 @@
+# Ketara
+
+> An open motion-graphics engine (MIT): a video is one JavaScript script of native nodes (frames, text, shapes, paths, pictures, video) with timing and animation as data, drawn frame by frame by Skia from Node and encoded by ffmpeg. No browser, no DOM.
+
+Install: Node 24, ffmpeg and ffprobe on the path; `git clone https://github.com/breslavsky/ketara && cd ketara && (cd engine && npm ci)`.
+Make a film: `cp -RL bench/project my-film`, write `my-film/film.js`, `node runner/build.mjs my-film --project /tmp/my-film --frames 1,4`, `node engine/engine.mjs render /tmp/my-film --out /tmp/my-film/film.mp4`, `node engine/engine.mjs review /tmp/my-film`.
+
+## Docs
+
+- [AGENTS.md](https://github.com/breslavsky/ketara/blob/main/AGENTS.md): install, commands, what the build prints and how to mend a refusal, render options
+- [docs/KIT.md](https://github.com/breslavsky/ketara/blob/main/docs/KIT.md): the film script's contract, a whole example, every piece of the kit and its moves, raw nodes, what goes wrong
+- [skills/ketara](https://github.com/breslavsky/ketara/tree/main/skills/ketara): a Claude Code skill
+- [README](https://github.com/breslavsky/ketara#readme): what it is, the comparison with Remotion and HyperFrames, colour and files
+
+## Examples
+
+- [examples/launch/film.js](https://github.com/breslavsky/ketara/blob/main/examples/launch/film.js): a 16 s vertical launch film
+- [examples/wrapped/film.js](https://github.com/breslavsky/ketara/blob/main/examples/wrapped/film.js): one film per member from a table
+- [examples/co2/film.js](https://github.com/breslavsky/ketara/blob/main/examples/co2/film.js): a chart from real data
+- [examples/reel/film.js](https://github.com/breslavsky/ketara/blob/main/examples/reel/film.js): the 73 s showreel (its media is not in the repository)

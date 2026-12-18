@@ -85,3 +85,12 @@ dt { color: var(--muted); } dd { margin: 0; } dd b { color: var(--hot); }
   .card-9x16 .frames video, #wrapped .frames video { height: auto; width: 30%; }
   .card .frames video:only-child { width: 70%; }
 }
+
+.table { overflow-x: auto; margin: 28px 0; border: 1px solid var(--line); border-radius: 16px; }
+.table table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.table th, .table td { padding: 14px 18px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.table th { font: 600 13px var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.table th:nth-child(2), .table td:nth-child(2) { color: var(--ink); background: color-mix(in srgb, var(--hot) 8%, transparent); }
+.table td:first-child { color: var(--muted); width: 22%; }
+.table tr:last-child td { border-bottom: 0; }
+.table .race b { color: var(--hot); }
