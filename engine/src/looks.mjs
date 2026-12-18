@@ -18,6 +18,14 @@ uniform float u_time_ms;
 #define TIME (u_time_ms / 1000.0)
 #define POS (v_uv * u_resolution)
 vec4 src(vec2 p) { return texture(u_src, clamp(p, vec2(0.5), u_resolution - 0.5) / u_resolution); }
+// The picture about a point read from its smaller copy whose pixel is \`spread\` film pixels wide. Its colour is taken
+// as it comes: a copy averages transparent pixels as black, so it is already multiplied by its alpha.
+vec4 spread(vec2 p, float spread) {
+  float lod = log2(max(spread * float(textureSize(u_src, 0).x) / u_resolution.x, 1.0));
+  return textureLod(u_src, clamp(p, vec2(0.5), u_resolution - 0.5) / u_resolution, lod);
+}
+// How far apart 48 samples lie on a disc of this radius: each holds an equal share of its area.
+float apart(float radius) { return radius * 1.6 * 0.2558; }
 vec4 pre(vec4 c) { return vec4(c.rgb * c.a, c.a); }
 float h2(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float vnoise(vec3 p) {
@@ -35,7 +43,7 @@ vec4 soft(vec2 p, float radius) {
   for (int i = 0; i < 48; i++) {
     float f = (float(i) + 0.5) / 48.0, a = float(i) * 2.39996323;
     float w = exp(-3.0 * f);
-    sum += pre(src(p + vec2(cos(a), sin(a)) * sqrt(f) * radius * 1.6)) * w;
+    sum += spread(p + vec2(cos(a), sin(a)) * sqrt(f) * radius * 1.6, apart(radius)) * w;
     total += w;
   }
   return sum / total;
@@ -132,8 +140,11 @@ vec4 hot(vec2 p) { vec4 c = pre(src(p)); return vec4(max(c.rgb - u_threshold * c
 void main() {
   vec3 sum = vec3(0.0);
   float total = 0.0;
-  for (int i = 0; i < 48; i++) {
-    float f = (float(i) + 0.5) / 48.0, a = float(i) * 2.39996323, w = exp(-3.0 * f);
+  // the light is cut at its threshold pixel by pixel, so no smaller copy holds it: each pixel turns its spiral of
+  // samples by an angle of its own instead, and the picture's copies the samples would show melt into one halo
+  float turn = h2(floor(POS)) * 6.2831853;
+  for (int i = 0; i < 64; i++) {
+    float f = (float(i) + 0.5) / 64.0, a = float(i) * 2.39996323 + turn, w = exp(-3.0 * f);
     sum += hot(POS + vec2(cos(a), sin(a)) * sqrt(f) * u_radius * 1.6).rgb * w;
     total += w;
   }
