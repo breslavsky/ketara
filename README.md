@@ -1,10 +1,16 @@
 # Ketara
 
+<p align="center">
+  <a href="https://breslavsky.github.io/ketara/#reel"><img src="docs/media/reel.webp" width="720" alt="The showreel of Ketara"></a>
+  <br>
+  <sub>The showreel: 73 seconds cut on the hits of its track, footage, shaders, chrome type and 3D, every frame drawn by Ketara from <a href="examples/reel/film.js">one script</a>. <a href="https://breslavsky.github.io/ketara/#reel">Watch it with sound</a>, or <a href="https://github.com/breslavsky/ketara/releases/tag/v0.1.0">in 4K</a>.</sub>
+</p>
+
 A motion-graphics engine. A film is one script of native nodes (frames, text, shapes, paths, pictures, video) with
 its timing and animation as data; Ketara compiles it and draws every frame with Skia from Node. There is no browser
 in it and no page: a ten-second film in 1080p renders in a few seconds on a laptop.
 
-It is the engine of Motion Fab's Pure Motion template, where an AI agent writes the film script. This repository
+It is the engine of [Motion Fab](https://motionfab.app)'s Pure Motion template, where an AI agent writes the film script. This repository
 holds everything that decides what such a film looks like, so a clone draws the same pictures:
 
 | Folder | What |
@@ -14,6 +20,29 @@ holds everything that decides what such a film looks like, so a clone draws the 
 | `runner/film.mjs` | How Motion Fab builds a film script: it decides where the project goes and which frames are drawn, measures what the layout placed so a pointer can aim at a button, mends plain slips of timing, and refuses a film whose text cannot be read where it stands. |
 | `bench/` | What holds all of the above: a corpus of films, small cases (mostly mistakes, held by the words of their refusals), rendered files, and the reference they are compared with. |
 | `tests/` | The bench as tests. |
+
+## Examples
+
+Each is a film of the bench, drawn by this engine; a click opens its script. More on [the page](https://breslavsky.github.io/ketara/).
+
+<table>
+  <tr>
+    <td width="50%"><a href="bench/project/film.js"><img src="docs/media/starter.webp" alt="starter"></a><br><sub>The starting film: one window under one camera, typed words, chips the engine lays out in a row, steps that tick off, a count, all on the beats of a 122 BPM track. <a href="bench/project/film.js"><code>film.js</code></a></sub></td>
+    <td width="50%"><a href="bench/corpus/moves.js"><img src="docs/media/moves.webp" alt="moves"></a><br><sub>The moves of <code>kit/fx.js</code>: an echo, a whip, a glitch, a bar that becomes the next ground, chrome type cut in two, a side camera, shards. <a href="bench/corpus/moves.js"><code>moves.js</code></a></sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="bench/corpus/kit-shapes.js"><img src="docs/media/kit-shapes.webp" alt="kit-shapes"></a><br><sub>A shape that turns into the next, and a cloud of dots that goes from form to form. <a href="bench/corpus/kit-shapes.js"><code>kit-shapes.js</code></a></sub></td>
+    <td width="50%"><a href="bench/corpus/counts.js"><img src="docs/media/counts.webp" alt="counts"></a><br><sub>Films drawn from numbers: a count with its thousands parted, a line that draws itself, a scene that opens through an iris. <a href="bench/corpus/counts.js"><code>counts.js</code></a></sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="bench/corpus/morphs.js"><img src="docs/media/morphs.webp" alt="morphs"></a><br><sub>One path into another whose commands are not the same: a star into a circle, a circle into a ring, a tick into a cross. <a href="bench/corpus/morphs.js"><code>morphs.js</code></a></sub></td>
+    <td width="50%"><a href="bench/corpus/languages.js"><img src="docs/media/languages.webp" alt="languages"></a><br><sub>Russian, German, French and Spanish, and Arabic set from the right, with a Latin name inside a line. <a href="bench/corpus/languages.js"><code>languages.js</code></a></sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="bench/corpus/text-motion.js"><img src="docs/media/text-motion.webp" alt="text-motion"></a><br><sub>A text that comes in by its letters, its words and its lines. <a href="bench/corpus/text-motion.js"><code>text-motion.js</code></a></sub></td>
+    <td width="50%"><a href="bench/corpus/kit-ui.js"><img src="docs/media/kit-ui.webp" alt="kit-ui"></a><br><sub>An interface laid out by the engine: the pointer drags the slider and clicks the button where the layout put them. <a href="bench/corpus/kit-ui.js"><code>kit-ui.js</code></a></sub></td>
+  </tr>
+</table>
 
 ## Run it
 

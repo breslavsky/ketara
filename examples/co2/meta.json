@@ -1,0 +1,1 @@
+{ "title": "Mauna Loa CO₂", "kind": "Data stories", "brief": "Turn NOAA's Mauna Loa carbon dioxide file into a chart for a feed.", "size": "1080×1350", "ratio": "4:5", "seconds": 19, "render": 8.4, "review": 0, "poster": 16.5, "source": "NOAA GML and Scripps, gml.noaa.gov/ccgg/trends", "pieces": ["k.draw", "k.count", "k.wipe", "k.backdrop"] }

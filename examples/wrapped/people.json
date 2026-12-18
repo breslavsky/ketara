@@ -1,0 +1,5 @@
+[
+  { "id": "amara", "name": "Amara", "km": 1284, "streak": 41, "runs": 212, "early": 96, "day": "Saturday", "title": "Trail Fox", "shape": "star", "accent": "#ff6b3d", "ground": "#1a0f0b" },
+  { "id": "kenji", "name": "Kenji", "km": 642, "streak": 18, "runs": 120, "early": 14, "day": "Sunday", "title": "Night Owl", "shape": "hexagon", "accent": "#7c8cff", "ground": "#0d0f1f" },
+  { "id": "lena", "name": "Lena", "km": 2031, "streak": 77, "runs": 301, "early": 188, "day": "Tuesday", "title": "Sunrise Machine", "shape": "flower", "accent": "#3ee08f", "ground": "#08160f" }
+]

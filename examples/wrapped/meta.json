@@ -1,0 +1,1 @@
+{ "title": "One film per member", "kind": "One video per customer", "brief": "Make every member of the running club their year in review, from this table.", "size": "1080×1920", "ratio": "9:16", "seconds": 12, "render": 10.5, "review": 0, "poster": 3.5, "films": ["amara", "kenji", "lena"], "pieces": ["k.count", "k.card", "k.item", "k.shapes", "k.backdrop", "x.whip", "x.bar"] }

@@ -1,0 +1,15 @@
+{"label": "hf-w2", "seconds": 11.18, "peakMB": 1621, "load": 8.9, "ok": true}
+{"label": "ketara-build", "seconds": 0.99, "peakMB": 1, "load": 8.8, "ok": true}
+{"label": "ketara-w2", "seconds": 3.74, "peakMB": 1537, "load": 8.8, "ok": true}
+{"label": "hf-auto", "seconds": 12.45, "peakMB": 3984, "load": 9.3, "ok": true}
+{"label": "ketara-auto", "seconds": 5.98, "peakMB": 1604, "load": 10.9, "ok": true}
+{"label": "hf-w2", "seconds": 11.44, "peakMB": 1648, "load": 12.0, "ok": true}
+{"label": "ketara-build", "seconds": 0.32, "peakMB": 112, "load": 11.6, "ok": true}
+{"label": "ketara-w2", "seconds": 4.41, "peakMB": 1545, "load": 11.6, "ok": true}
+{"label": "hf-auto", "seconds": 10.53, "peakMB": 4088, "load": 12.2, "ok": true}
+{"label": "ketara-auto", "seconds": 3.28, "peakMB": 1574, "load": 11.2, "ok": true}
+{"label": "hf-w2", "seconds": 11.24, "peakMB": 1617, "load": 11.4, "ok": true}
+{"label": "ketara-build", "seconds": 0.32, "peakMB": 120, "load": 11.5, "ok": true}
+{"label": "ketara-w2", "seconds": 3.3, "peakMB": 1577, "load": 11.5, "ok": true}
+{"label": "hf-auto", "seconds": 10.92, "peakMB": 4053, "load": 11.7, "ok": true}
+{"label": "ketara-auto", "seconds": 3.46, "peakMB": 1597, "load": 14.9, "ok": true}

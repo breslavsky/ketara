@@ -1,0 +1,213 @@
+{
+ "track": "assets/audio/nu-disco-promo-from-drop-16s.m4a",
+ "sha1": "102fa494679a719ab91596004309543dcdc6ae2b",
+ "from": 0.0,
+ "length": 16.0,
+ "fps": 30.0,
+ "bpm": 122.0,
+ "beat": 0.4918,
+ "places": [
+  {
+   "n": 0,
+   "start": 0.0,
+   "end": 1.9333,
+   "role": "hit",
+   "on": "start",
+   "strength": null
+  },
+  {
+   "n": 1,
+   "start": 1.9333,
+   "end": 3.9333,
+   "role": "hit",
+   "on": "hit",
+   "strength": 0.78
+  },
+  {
+   "n": 2,
+   "start": 3.9333,
+   "end": 7.3667,
+   "role": "hit",
+   "on": "hit",
+   "strength": 0.79
+  },
+  {
+   "n": 3,
+   "start": 7.3667,
+   "end": 9.8,
+   "role": "hit",
+   "on": "hit",
+   "strength": 0.74
+  },
+  {
+   "n": 4,
+   "start": 9.8,
+   "end": 13.7667,
+   "role": "hit",
+   "on": "hit",
+   "strength": 0.77
+  },
+  {
+   "n": 5,
+   "start": 13.7667,
+   "end": 16.0,
+   "role": "hit",
+   "on": "hit",
+   "strength": 0.7
+  }
+ ],
+ "kicks": [
+  {
+   "t": 0.2333,
+   "strength": 0.38,
+   "kind": "top"
+  },
+  {
+   "t": 0.5,
+   "strength": 0.62,
+   "kind": "low"
+  },
+  {
+   "t": 0.9667,
+   "strength": 0.62,
+   "kind": "low"
+  },
+  {
+   "t": 1.4667,
+   "strength": 0.56,
+   "kind": "full"
+  },
+  {
+   "t": 2.4333,
+   "strength": 0.63,
+   "kind": "full"
+  },
+  {
+   "t": 2.9333,
+   "strength": 0.65,
+   "kind": "full"
+  },
+  {
+   "t": 3.4333,
+   "strength": 0.59,
+   "kind": "low"
+  },
+  {
+   "t": 4.4333,
+   "strength": 0.65,
+   "kind": "full"
+  },
+  {
+   "t": 4.9,
+   "strength": 0.61,
+   "kind": "low"
+  },
+  {
+   "t": 5.4,
+   "strength": 0.66,
+   "kind": "full"
+  },
+  {
+   "t": 5.9,
+   "strength": 0.75,
+   "kind": "full"
+  },
+  {
+   "t": 6.4,
+   "strength": 0.7,
+   "kind": "full"
+  },
+  {
+   "t": 6.8667,
+   "strength": 0.66,
+   "kind": "full"
+  },
+  {
+   "t": 7.6,
+   "strength": 0.31,
+   "kind": "top"
+  },
+  {
+   "t": 7.8667,
+   "strength": 0.72,
+   "kind": "full"
+  },
+  {
+   "t": 8.3333,
+   "strength": 0.58,
+   "kind": "full"
+  },
+  {
+   "t": 8.8333,
+   "strength": 0.61,
+   "kind": "low"
+  },
+  {
+   "t": 9.3333,
+   "strength": 0.64,
+   "kind": "full"
+  },
+  {
+   "t": 10.3333,
+   "strength": 0.66,
+   "kind": "full"
+  },
+  {
+   "t": 10.8,
+   "strength": 0.62,
+   "kind": "low"
+  },
+  {
+   "t": 11.3,
+   "strength": 0.61,
+   "kind": "full"
+  },
+  {
+   "t": 11.8,
+   "strength": 0.7,
+   "kind": "full"
+  },
+  {
+   "t": 12.2667,
+   "strength": 0.61,
+   "kind": "full"
+  },
+  {
+   "t": 12.7667,
+   "strength": 0.63,
+   "kind": "full"
+  },
+  {
+   "t": 13.2667,
+   "strength": 0.61,
+   "kind": "full"
+  },
+  {
+   "t": 14.2333,
+   "strength": 0.7,
+   "kind": "full"
+  },
+  {
+   "t": 14.7333,
+   "strength": 0.62,
+   "kind": "full"
+  },
+  {
+   "t": 15.2333,
+   "strength": 0.77,
+   "kind": "full"
+  },
+  {
+   "t": 15.7333,
+   "strength": 0.71,
+   "kind": "full"
+  }
+ ],
+ "gaps": [
+  {
+   "from": 0.0,
+   "to": 0.2333
+  }
+ ],
+ "sounds": []
+}

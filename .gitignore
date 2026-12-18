@@ -3,3 +3,10 @@ __pycache__/
 *.pyc
 .DS_Store
 .pytest_cache/
+
+# a film's own media that is not ours to publish (generated footage, a track): the script is here, the files are not
+examples/reel/assets/footage/
+examples/reel/assets/audio/
+examples/reel/assets/video/
+# the site as built: GitHub Pages serves it from the branch gh-pages
+site/dist/

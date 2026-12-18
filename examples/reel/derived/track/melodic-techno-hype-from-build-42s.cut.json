@@ -1,0 +1,922 @@
+{
+ "track": "derived/library/music/melodic-techno-hype-from-build-42s.m4a",
+ "sha1": "c1d494dfc007e07991d93261f25fb8a8fc8fff55",
+ "from": 0.0,
+ "length": 42.0,
+ "fps": 30.0,
+ "bpm": 124.0,
+ "beat": 0.4839,
+ "places": [
+  {
+   "n": 0,
+   "start": 0.0,
+   "end": 3.1333,
+   "role": "hit",
+   "on": "start",
+   "strength": null
+  },
+  {
+   "n": 1,
+   "start": 3.1333,
+   "end": 5.5667,
+   "role": "hit",
+   "on": "hit",
+   "strength": 0.93
+  },
+  {
+   "n": 2,
+   "start": 5.5667,
+   "end": 8.4667,
+   "role": "hit",
+   "on": "hit",
+   "strength": 0.94
+  },
+  {
+   "n": 3,
+   "start": 8.4667,
+   "end": 13.4667,
+   "role": "hit",
+   "on": "hit",
+   "strength": 1.07
+  },
+  {
+   "n": 4,
+   "start": 13.4667,
+   "end": 15.4667,
+   "role": "build",
+   "on": "quiet",
+   "strength": null
+  },
+  {
+   "n": 5,
+   "start": 15.4667,
+   "end": 20.8,
+   "role": "hit",
+   "on": "entry",
+   "strength": null,
+   "entry": true
+  },
+  {
+   "n": 6,
+   "start": 20.8,
+   "end": 23.7,
+   "role": "hit",
+   "on": "hit",
+   "strength": 0.87
+  },
+  {
+   "n": 7,
+   "start": 23.7,
+   "end": 28.5333,
+   "role": "hit",
+   "on": "hit",
+   "strength": 0.83
+  },
+  {
+   "n": 8,
+   "start": 28.5333,
+   "end": 32.1667,
+   "role": "hit",
+   "on": "hit",
+   "strength": 0.7
+  },
+  {
+   "n": 9,
+   "start": 32.1667,
+   "end": 34.6,
+   "role": "hit",
+   "on": "hit",
+   "strength": 0.74
+  },
+  {
+   "n": 10,
+   "start": 34.6,
+   "end": 38.4667,
+   "role": "hit",
+   "on": "hit",
+   "strength": 0.62
+  },
+  {
+   "n": 11,
+   "start": 38.4667,
+   "end": 42.0,
+   "role": "hit",
+   "on": "hit",
+   "strength": 0.67
+  }
+ ],
+ "kicks": [
+  {
+   "t": 0.2333,
+   "strength": 0.73,
+   "kind": "top"
+  },
+  {
+   "t": 0.4667,
+   "strength": 0.49,
+   "kind": "top"
+  },
+  {
+   "t": 0.7,
+   "strength": 0.86,
+   "kind": "top"
+  },
+  {
+   "t": 1.2,
+   "strength": 1.08,
+   "kind": "top"
+  },
+  {
+   "t": 1.4333,
+   "strength": 0.7,
+   "kind": "top"
+  },
+  {
+   "t": 1.6667,
+   "strength": 0.89,
+   "kind": "top"
+  },
+  {
+   "t": 1.9333,
+   "strength": 0.73,
+   "kind": "top"
+  },
+  {
+   "t": 2.1667,
+   "strength": 0.97,
+   "kind": "top"
+  },
+  {
+   "t": 2.4,
+   "strength": 0.64,
+   "kind": "top"
+  },
+  {
+   "t": 2.6667,
+   "strength": 1.12,
+   "kind": "top"
+  },
+  {
+   "t": 2.8667,
+   "strength": 0.75,
+   "kind": "top"
+  },
+  {
+   "t": 3.3667,
+   "strength": 0.55,
+   "kind": "top"
+  },
+  {
+   "t": 3.6,
+   "strength": 0.55,
+   "kind": "top"
+  },
+  {
+   "t": 3.8667,
+   "strength": 0.88,
+   "kind": "low"
+  },
+  {
+   "t": 4.1,
+   "strength": 1.06,
+   "kind": "top"
+  },
+  {
+   "t": 4.3333,
+   "strength": 0.67,
+   "kind": "top"
+  },
+  {
+   "t": 4.5667,
+   "strength": 1.05,
+   "kind": "top"
+  },
+  {
+   "t": 4.8333,
+   "strength": 0.93,
+   "kind": "top"
+  },
+  {
+   "t": 5.0667,
+   "strength": 1.15,
+   "kind": "top"
+  },
+  {
+   "t": 5.3,
+   "strength": 0.81,
+   "kind": "low"
+  },
+  {
+   "t": 5.8,
+   "strength": 0.57,
+   "kind": "top"
+  },
+  {
+   "t": 6.0333,
+   "strength": 0.7,
+   "kind": "top"
+  },
+  {
+   "t": 6.2667,
+   "strength": 1.02,
+   "kind": "top"
+  },
+  {
+   "t": 6.5333,
+   "strength": 0.88,
+   "kind": "top"
+  },
+  {
+   "t": 6.7667,
+   "strength": 0.88,
+   "kind": "top"
+  },
+  {
+   "t": 7.0,
+   "strength": 0.83,
+   "kind": "top"
+  },
+  {
+   "t": 7.2333,
+   "strength": 1.1,
+   "kind": "top"
+  },
+  {
+   "t": 7.4667,
+   "strength": 0.86,
+   "kind": "top"
+  },
+  {
+   "t": 7.7333,
+   "strength": 0.75,
+   "kind": "top"
+  },
+  {
+   "t": 7.9667,
+   "strength": 0.83,
+   "kind": "top"
+  },
+  {
+   "t": 8.2,
+   "strength": 0.51,
+   "kind": "top"
+  },
+  {
+   "t": 8.7,
+   "strength": 0.65,
+   "kind": "top"
+  },
+  {
+   "t": 8.9333,
+   "strength": 0.82,
+   "kind": "top"
+  },
+  {
+   "t": 9.1667,
+   "strength": 0.95,
+   "kind": "low"
+  },
+  {
+   "t": 9.4333,
+   "strength": 0.71,
+   "kind": "top"
+  },
+  {
+   "t": 9.6667,
+   "strength": 0.97,
+   "kind": "top"
+  },
+  {
+   "t": 9.9,
+   "strength": 0.77,
+   "kind": "top"
+  },
+  {
+   "t": 10.1333,
+   "strength": 0.46,
+   "kind": "top"
+  },
+  {
+   "t": 10.3667,
+   "strength": 0.85,
+   "kind": "top"
+  },
+  {
+   "t": 10.6333,
+   "strength": 0.95,
+   "kind": "top"
+  },
+  {
+   "t": 10.8667,
+   "strength": 0.65,
+   "kind": "top"
+  },
+  {
+   "t": 11.1,
+   "strength": 0.76,
+   "kind": "top"
+  },
+  {
+   "t": 11.3667,
+   "strength": 0.54,
+   "kind": "top"
+  },
+  {
+   "t": 11.6,
+   "strength": 0.82,
+   "kind": "top"
+  },
+  {
+   "t": 11.8333,
+   "strength": 0.57,
+   "kind": "top"
+  },
+  {
+   "t": 12.0667,
+   "strength": 0.84,
+   "kind": "top"
+  },
+  {
+   "t": 12.3333,
+   "strength": 0.64,
+   "kind": "top"
+  },
+  {
+   "t": 12.5667,
+   "strength": 0.62,
+   "kind": "top"
+  },
+  {
+   "t": 12.6667,
+   "strength": 0.43,
+   "kind": "top"
+  },
+  {
+   "t": 12.8,
+   "strength": 0.65,
+   "kind": "top"
+  },
+  {
+   "t": 13.0333,
+   "strength": 1.02,
+   "kind": "top"
+  },
+  {
+   "t": 13.2667,
+   "strength": 0.49,
+   "kind": "top"
+  },
+  {
+   "t": 14.2667,
+   "strength": 0.34,
+   "kind": "top"
+  },
+  {
+   "t": 14.6333,
+   "strength": 0.33,
+   "kind": "top"
+  },
+  {
+   "t": 15.2333,
+   "strength": 0.39,
+   "kind": "top"
+  },
+  {
+   "t": 15.7,
+   "strength": 0.91,
+   "kind": "top"
+  },
+  {
+   "t": 15.9667,
+   "strength": 0.87,
+   "kind": "top"
+  },
+  {
+   "t": 16.2,
+   "strength": 0.71,
+   "kind": "top"
+  },
+  {
+   "t": 16.3,
+   "strength": 0.45,
+   "kind": "top"
+  },
+  {
+   "t": 16.4333,
+   "strength": 0.44,
+   "kind": "top"
+  },
+  {
+   "t": 16.6667,
+   "strength": 0.97,
+   "kind": "top"
+  },
+  {
+   "t": 16.8,
+   "strength": 0.84,
+   "kind": "top"
+  },
+  {
+   "t": 16.9333,
+   "strength": 0.98,
+   "kind": "top"
+  },
+  {
+   "t": 17.1667,
+   "strength": 0.73,
+   "kind": "top"
+  },
+  {
+   "t": 17.3667,
+   "strength": 0.53,
+   "kind": "top"
+  },
+  {
+   "t": 17.8667,
+   "strength": 1.13,
+   "kind": "top"
+  },
+  {
+   "t": 18.1333,
+   "strength": 0.62,
+   "kind": "top"
+  },
+  {
+   "t": 18.3667,
+   "strength": 0.69,
+   "kind": "top"
+  },
+  {
+   "t": 18.6,
+   "strength": 1.2,
+   "kind": "top"
+  },
+  {
+   "t": 18.8667,
+   "strength": 0.78,
+   "kind": "top"
+  },
+  {
+   "t": 19.1,
+   "strength": 0.56,
+   "kind": "top"
+  },
+  {
+   "t": 19.2,
+   "strength": 0.46,
+   "kind": "top"
+  },
+  {
+   "t": 19.5667,
+   "strength": 0.81,
+   "kind": "top"
+  },
+  {
+   "t": 19.8333,
+   "strength": 0.94,
+   "kind": "top"
+  },
+  {
+   "t": 20.1667,
+   "strength": 0.6,
+   "kind": "top"
+  },
+  {
+   "t": 20.5667,
+   "strength": 0.92,
+   "kind": "top"
+  },
+  {
+   "t": 20.6667,
+   "strength": 0.81,
+   "kind": "top"
+  },
+  {
+   "t": 21.0333,
+   "strength": 0.59,
+   "kind": "top"
+  },
+  {
+   "t": 21.1667,
+   "strength": 0.45,
+   "kind": "top"
+  },
+  {
+   "t": 21.5333,
+   "strength": 1.0,
+   "kind": "top"
+  },
+  {
+   "t": 21.7333,
+   "strength": 1.0,
+   "kind": "top"
+  },
+  {
+   "t": 22.0,
+   "strength": 0.48,
+   "kind": "top"
+  },
+  {
+   "t": 22.2333,
+   "strength": 0.59,
+   "kind": "top"
+  },
+  {
+   "t": 22.4667,
+   "strength": 0.92,
+   "kind": "top"
+  },
+  {
+   "t": 22.6,
+   "strength": 0.77,
+   "kind": "top"
+  },
+  {
+   "t": 22.7333,
+   "strength": 0.83,
+   "kind": "top"
+  },
+  {
+   "t": 22.9667,
+   "strength": 0.73,
+   "kind": "top"
+  },
+  {
+   "t": 23.1,
+   "strength": 0.53,
+   "kind": "top"
+  },
+  {
+   "t": 23.4667,
+   "strength": 1.1,
+   "kind": "top"
+  },
+  {
+   "t": 23.9333,
+   "strength": 0.53,
+   "kind": "top"
+  },
+  {
+   "t": 24.0667,
+   "strength": 0.48,
+   "kind": "top"
+  },
+  {
+   "t": 24.1667,
+   "strength": 0.46,
+   "kind": "top"
+  },
+  {
+   "t": 24.4333,
+   "strength": 0.87,
+   "kind": "top"
+  },
+  {
+   "t": 24.6667,
+   "strength": 1.01,
+   "kind": "top"
+  },
+  {
+   "t": 24.9,
+   "strength": 0.56,
+   "kind": "top"
+  },
+  {
+   "t": 25.0333,
+   "strength": 0.48,
+   "kind": "top"
+  },
+  {
+   "t": 25.3667,
+   "strength": 0.92,
+   "kind": "top"
+  },
+  {
+   "t": 25.5,
+   "strength": 0.7,
+   "kind": "top"
+  },
+  {
+   "t": 25.6333,
+   "strength": 0.9,
+   "kind": "top"
+  },
+  {
+   "t": 25.8667,
+   "strength": 0.63,
+   "kind": "top"
+  },
+  {
+   "t": 26.0,
+   "strength": 0.49,
+   "kind": "top"
+  },
+  {
+   "t": 26.1,
+   "strength": 0.45,
+   "kind": "top"
+  },
+  {
+   "t": 26.3667,
+   "strength": 0.89,
+   "kind": "top"
+  },
+  {
+   "t": 26.4667,
+   "strength": 0.87,
+   "kind": "top"
+  },
+  {
+   "t": 26.6,
+   "strength": 0.89,
+   "kind": "top"
+  },
+  {
+   "t": 26.8333,
+   "strength": 0.53,
+   "kind": "top"
+  },
+  {
+   "t": 26.9667,
+   "strength": 0.4,
+   "kind": "top"
+  },
+  {
+   "t": 27.0667,
+   "strength": 0.39,
+   "kind": "top"
+  },
+  {
+   "t": 27.3333,
+   "strength": 0.88,
+   "kind": "top"
+  },
+  {
+   "t": 27.4667,
+   "strength": 0.63,
+   "kind": "top"
+  },
+  {
+   "t": 27.5667,
+   "strength": 0.64,
+   "kind": "top"
+  },
+  {
+   "t": 27.8,
+   "strength": 0.61,
+   "kind": "top"
+  },
+  {
+   "t": 27.9333,
+   "strength": 0.46,
+   "kind": "top"
+  },
+  {
+   "t": 28.3,
+   "strength": 0.82,
+   "kind": "top"
+  },
+  {
+   "t": 28.4,
+   "strength": 0.7,
+   "kind": "top"
+  },
+  {
+   "t": 28.9,
+   "strength": 0.54,
+   "kind": "top"
+  },
+  {
+   "t": 29.2667,
+   "strength": 0.62,
+   "kind": "top"
+  },
+  {
+   "t": 29.4,
+   "strength": 0.64,
+   "kind": "top"
+  },
+  {
+   "t": 29.5,
+   "strength": 0.4,
+   "kind": "top"
+  },
+  {
+   "t": 29.7333,
+   "strength": 0.52,
+   "kind": "top"
+  },
+  {
+   "t": 29.8667,
+   "strength": 0.42,
+   "kind": "top"
+  },
+  {
+   "t": 30.2333,
+   "strength": 0.74,
+   "kind": "top"
+  },
+  {
+   "t": 30.3667,
+   "strength": 0.59,
+   "kind": "top"
+  },
+  {
+   "t": 30.4667,
+   "strength": 0.42,
+   "kind": "top"
+  },
+  {
+   "t": 30.7,
+   "strength": 0.6,
+   "kind": "top"
+  },
+  {
+   "t": 31.2,
+   "strength": 0.48,
+   "kind": "top"
+  },
+  {
+   "t": 31.3,
+   "strength": 0.46,
+   "kind": "top"
+  },
+  {
+   "t": 31.4333,
+   "strength": 0.51,
+   "kind": "top"
+  },
+  {
+   "t": 31.6667,
+   "strength": 0.49,
+   "kind": "top"
+  },
+  {
+   "t": 31.8,
+   "strength": 0.35,
+   "kind": "top"
+  },
+  {
+   "t": 31.9333,
+   "strength": 0.36,
+   "kind": "top"
+  },
+  {
+   "t": 32.4,
+   "strength": 0.56,
+   "kind": "top"
+  },
+  {
+   "t": 32.6667,
+   "strength": 0.52,
+   "kind": "top"
+  },
+  {
+   "t": 32.7667,
+   "strength": 0.51,
+   "kind": "top"
+  },
+  {
+   "t": 33.1333,
+   "strength": 0.7,
+   "kind": "top"
+  },
+  {
+   "t": 33.2667,
+   "strength": 0.59,
+   "kind": "top"
+  },
+  {
+   "t": 33.3667,
+   "strength": 0.63,
+   "kind": "top"
+  },
+  {
+   "t": 33.6,
+   "strength": 0.59,
+   "kind": "top"
+  },
+  {
+   "t": 34.1,
+   "strength": 0.75,
+   "kind": "top"
+  },
+  {
+   "t": 34.2333,
+   "strength": 0.72,
+   "kind": "top"
+  },
+  {
+   "t": 35.0667,
+   "strength": 0.75,
+   "kind": "top"
+  },
+  {
+   "t": 35.1667,
+   "strength": 0.65,
+   "kind": "top"
+  },
+  {
+   "t": 35.3,
+   "strength": 0.6,
+   "kind": "top"
+  },
+  {
+   "t": 35.5667,
+   "strength": 0.52,
+   "kind": "top"
+  },
+  {
+   "t": 36.0333,
+   "strength": 0.72,
+   "kind": "top"
+  },
+  {
+   "t": 36.2667,
+   "strength": 0.64,
+   "kind": "top"
+  },
+  {
+   "t": 36.5333,
+   "strength": 0.53,
+   "kind": "top"
+  },
+  {
+   "t": 37.0,
+   "strength": 0.74,
+   "kind": "top"
+  },
+  {
+   "t": 37.1333,
+   "strength": 0.71,
+   "kind": "top"
+  },
+  {
+   "t": 37.4667,
+   "strength": 0.78,
+   "kind": "top"
+  },
+  {
+   "t": 37.9667,
+   "strength": 0.8,
+   "kind": "top"
+  },
+  {
+   "t": 38.2,
+   "strength": 0.61,
+   "kind": "top"
+  },
+  {
+   "t": 38.9333,
+   "strength": 0.75,
+   "kind": "top"
+  },
+  {
+   "t": 39.0667,
+   "strength": 0.59,
+   "kind": "top"
+  },
+  {
+   "t": 39.1667,
+   "strength": 0.54,
+   "kind": "top"
+  },
+  {
+   "t": 39.4333,
+   "strength": 0.56,
+   "kind": "top"
+  },
+  {
+   "t": 39.9,
+   "strength": 0.88,
+   "kind": "top"
+  },
+  {
+   "t": 40.3667,
+   "strength": 0.64,
+   "kind": "top"
+  },
+  {
+   "t": 40.8667,
+   "strength": 0.72,
+   "kind": "top"
+  },
+  {
+   "t": 41.1,
+   "strength": 0.53,
+   "kind": "top"
+  },
+  {
+   "t": 41.3667,
+   "strength": 0.44,
+   "kind": "top"
+  },
+  {
+   "t": 41.8333,
+   "strength": 0.61,
+   "kind": "top"
+  }
+ ],
+ "gaps": [],
+ "sounds": []
+}
