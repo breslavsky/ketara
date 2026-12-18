@@ -176,7 +176,10 @@ def test_a_film_is_drawn_at_the_density_it_is_shown_at(tmp_path):
 
     one, two = frame(1), frame(2)
     assert one.shape == (100, 400) and two.shape == (200, 800)
-    soft = lambda row: int(((row > 25) & (row < 230)).sum())
+
+    def soft(row):
+        return int(((row > 25) & (row < 230)).sum())
+
     # the blur is as wide in the film at both sizes: twice the pixels at twice the size
     assert abs(soft(two[100, :400]) - 2 * soft(one[50, :200])) <= 4, (soft(one[50, :200]), soft(two[100, :400]))
     # the disc's edge, crossed slantwise, is a pixel or two at both sizes, never a box of 20 stretched to 80 (12 then)
