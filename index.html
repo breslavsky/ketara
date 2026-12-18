@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ketara · motion graphics as one script</title>
+<meta name="description" content="An open motion-graphics engine: a film is one script of native nodes, drawn by Skia from Node, no browser.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <a class="logo" href="./">ketara</a>
+  <nav><a href="#reel">Showreel</a><a href="#examples">Examples</a><a href="#how">How it works</a><a href="#same">Same pixels</a><a href="https://github.com/breslavsky/ketara">GitHub</a></nav>
+</header>
+
+<main>
+<section class="reel" id="reel">
+  <video src="media/reel.mp4" poster="media/reel.jpg" controls playsinline preload="metadata"></video>
+  <p class="reel-about">The showreel: 73 seconds cut on the hits of its track, footage, shaders, chrome type and 3D. Every frame drawn by Ketara from <a href="https://github.com/breslavsky/ketara/blob/main/examples/reel/film.js">one script</a>.</p>
+</section>
+
+<section class="hero">
+  <div class="pitch">
+    <p class="tag">Open source · MIT</p>
+    <h1><span>Motion graphics,</span><span class="hot">written as one script.</span></h1>
+    <p class="lede">Type, interfaces, charts and footage as native nodes with their timing as data. Ketara draws every frame with Skia from Node: no browser, no page, the same pixels on every Mac.</p>
+    <div class="install"><code>git clone https://github.com/breslavsky/ketara && cd ketara/engine && npm ci</code></div>
+    <p class="links"><a class="button" href="https://github.com/breslavsky/ketara#run-it">Run your first film</a><a href="#examples">See the examples</a></p>
+  </div>
+  <figure class="pair">
+    <div class="code"><p class="file">examples/launch/film.js <span>excerpt</span></p><pre><i class="w">const</i> done = <i class="k">u.check</i>({ x: W / <i class="n">2</i> - <i class="n">70</i>, y: <i class="n">1450</i>, size: <i class="n">140</i>, at: t2(<i class="n">13</i>), bg: <i class="s">&quot;#111216&quot;</i>, color: C.lime, clicked: true });
+<i class="w">const</i> today = <i class="k">k.morph</i>([
+  { at: <i class="n">0</i>, card: <i class="k">u.pill</i>(<i class="s">&quot;Time for your run&quot;</i>, { icon: <i class="s">&quot;bell&quot;</i>, role: <i class="s">&quot;body&quot;</i>, bg: <i class="s">&quot;#111216&quot;</i>, color: <i class="s">&quot;#ffffff&quot;</i> }) },
+  { at: t2(<i class="n">10</i>), turn: <i class="n">0.4</i>, card: <i class="k">u.card</i>([
+    <i class="k">u.T</i>(<i class="s">&quot;Today&quot;</i>, { role: <i class="s">&quot;title&quot;</i>, hug: true }),
+    <i class="k">u.item</i>(<i class="s">&quot;Run&quot;</i>, <i class="s">&quot;5 km&quot;</i>, { icon: <i class="s">&quot;footprints&quot;</i>, iconSize: <i class="n">56</i>, iconColor: <i class="s">&quot;#111216&quot;</i>, leftRole: <i class="s">&quot;body&quot;</i>, rightRole: <i class="s">&quot;body&quot;</i> }),
+    <i class="k">u.item</i>(<i class="s">&quot;Read&quot;</i>, <i class="s">&quot;20 pages&quot;</i>, { icon: <i class="s">&quot;book-open&quot;</i>, iconSize: <i class="n">56</i>, iconColor: <i class="s">&quot;#111216&quot;</i>, leftRole: <i class="s">&quot;body&quot;</i>, rightRole: <i class="s">&quot;body&quot;</i> }),
+    <i class="k">u.item</i>(<i class="s">&quot;Phone down&quot;</i>, <i class="s">&quot;11 pm&quot;</i>, { icon: <i class="s">&quot;smartphone&quot;</i>, iconSize: <i class="n">56</i>, iconColor: <i class="s">&quot;#111216&quot;</i>, leftRole: <i class="s">&quot;body&quot;</i>, rightRole: <i class="s">&quot;body&quot;</i> }),
+  ], { w: <i class="n">880</i>, padding: <i class="n">56</i>, gap: <i class="n">34</i>, bg: <i class="s">&quot;#ffffff&quot;</i>, radius: <i class="n">52</i> }) },
+], { shadow: <i class="s">&quot;#00000055&quot;</i> });
+p.compose(<i class="k">k.scene</i>([
+  <i class="k">k.T</i>(<i class="s">&quot;One tap.&quot;</i>, { x: PAD, y: <i class="n">300</i>, size: <i class="n">130</i>, color: <i class="s">&quot;#111216&quot;</i> }),
+  today,
+  done,
+  <i class="k">k.cursor</i>([{ click: done }], { w: W, h: H, pointer: <i class="s">&quot;finger&quot;</i>, leave: len(<i class="n">2</i>) - <i class="n">0.3</i> }),
+], { w: W, h: H, bg: C.lime, dur: len(<i class="n">2</i>) }), { at: P[<i class="n">2</i>], dur: len(<i class="n">2</i>), name: <i class="s">&quot;today&quot;</i> });</pre></div>
+    <div class="shot"><video class="play hero-video" src="media/launch.mp4" poster="media/launch.jpg" muted loop playsinline preload="none"></video></div>
+    <figcaption><b>12.0 s</b> to render these 16 seconds at 1080×1920, on an Apple M4 Pro's CPU.</figcaption>
+  </figure>
+</section>
+
+<section class="section" id="examples">
+  <h2>Written by hand,<br>with the kit.</h2>
+  <p class="sub">Each film is one <code>film.js</code> composed from the kit's pieces, its scenes laid on the beats of a track. The brief in a sentence, the film, and what it took.</p>
+  
+  <article class="card card-9x16" id="launch">
+    <div class="frames"><video class="play" src="media/launch.mp4" poster="media/launch.jpg" muted loop playsinline preload="none"></video></div>
+    <div class="about">
+      <p class="kind">Launch films</p>
+      <p class="brief">“A launch film for a habit tracker: the promise, the slip, one tap, the streak, the name.”</p>
+      <dl>
+        <div><dt>frame</dt><dd>9:16 · 1080×1920 · 16 s</dd></div>
+        <div><dt>rendered in</dt><dd><b>12.0 s</b></dd></div>
+        <div><dt>review</dt><dd>0 findings</dd></div>
+      </dl>
+      <p class="pieces"><code>k.morph</code> <code>k.cursor</code> <code>k.count</code> <code>k.draw</code> <code>k.icons</code> <code>k.backdrop</code> <code>x.whip</code> <code>x.bar</code></p>
+      <a class="script" href="https://github.com/breslavsky/ketara/blob/main/examples/launch/film.js">the script →</a>
+    </div>
+  </article>
+  <article class="card card-9x16" id="wrapped">
+    <div class="frames"><video class="play" src="media/wrapped-amara.mp4" poster="media/wrapped-amara.jpg" muted loop playsinline preload="none"></video><video class="play" src="media/wrapped-kenji.mp4" poster="media/wrapped-kenji.jpg" muted loop playsinline preload="none"></video><video class="play" src="media/wrapped-lena.mp4" poster="media/wrapped-lena.jpg" muted loop playsinline preload="none"></video></div>
+    <div class="about">
+      <p class="kind">One video per customer</p>
+      <p class="brief">“Make every member of the running club their year in review, from this table.”</p>
+      <dl>
+        <div><dt>frame</dt><dd>9:16 · 1080×1920 · 12 s</dd></div>
+        <div><dt>rendered in</dt><dd><b>10.5 s</b> a film</dd></div>
+        <div><dt>review</dt><dd>0 findings</dd></div>
+      </dl>
+      <p class="pieces"><code>k.count</code> <code>k.card</code> <code>k.item</code> <code>k.shapes</code> <code>k.backdrop</code> <code>x.whip</code> <code>x.bar</code></p>
+      <a class="script" href="https://github.com/breslavsky/ketara/blob/main/examples/wrapped/film.js">the script →</a>
+    </div>
+  </article>
+  <article class="card card-4x5" id="co2">
+    <div class="frames"><video class="play" src="media/co2.mp4" poster="media/co2.jpg" muted loop playsinline preload="none"></video></div>
+    <div class="about">
+      <p class="kind">Data stories</p>
+      <p class="brief">“Turn NOAA's Mauna Loa carbon dioxide file into a chart for a feed.”</p>
+      <dl>
+        <div><dt>frame</dt><dd>4:5 · 1080×1350 · 19 s</dd></div>
+        <div><dt>rendered in</dt><dd><b>8.4 s</b></dd></div>
+        <div><dt>review</dt><dd>0 findings</dd></div>
+      </dl>
+      <p class="pieces"><code>k.draw</code> <code>k.count</code> <code>k.wipe</code> <code>k.backdrop</code></p>
+      <a class="script" href="https://github.com/breslavsky/ketara/blob/main/examples/co2/film.js">the script →</a>
+    </div>
+  </article>
+</section>
+
+<section class="section" id="how">
+  <h2>A script in,<br>a film out.</h2>
+  <ol class="steps">
+    <li><b>build</b><span>The script runs once and declares scenes: trees of frames, text, shapes, paths, pictures and video, with their animation as data.</span></li>
+    <li><b>check</b><span>The runner measures what the layout placed: a pointer aims at the button itself, and a text out of its card is refused with what to change.</span></li>
+    <li><b>review</b><span>The built film's frames are read for text nobody can read, texts on each other and flashing.</span></li>
+    <li><b>render</b><span>Every frame drawn by Skia, encoded by ffmpeg: H.264, HEVC at 10 bits, or HDR.</span></li>
+  </ol>
+</section>
+
+<section class="section" id="same">
+  <h2>The same pixels,<br>every time.</h2>
+  <p class="sub">A bench of 41 films and 153 small cases holds the engine. On an Apple silicon Mac a fresh clone equals the reference to the byte of every document and the pixel of every frame.</p>
+</section>
+</main>
+
+<footer class="foot"><span>ketara</span><a href="https://github.com/breslavsky/ketara">github.com/breslavsky/ketara</a></footer>
+<script src="site.js"></script>
+</body>
+</html>
